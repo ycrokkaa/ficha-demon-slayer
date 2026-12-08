@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700"};
+window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700", "caverna": "M+PLUS+Rounded+1c:wght@500;800"};
 window.carregaFonte=function(t){var q=TEMA_FONTES[t];if(!q||document.getElementById('fonte-'+t))return;var l=document.createElement('link');l.id='fonte-'+t;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)};
 try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
 </script>
@@ -101,6 +101,36 @@ try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-mo
 [data-tema=yozakura] .brand p,[data-tema=yozakura] #status{opacity:1;background:#0b090cb3;border-radius:6px;padding:1px 8px;display:inline-block}
 [data-tema=yozakura] .plate small{color:#ff9fcb}
 [data-tema=yozakura] .seal{border-radius:6px}
+[data-tema=caverna]{color-scheme:dark;--bg:#040a14;--paper:#0a1624;--ink:#d8f6ff;--mute:#82a9c0;--line:#18374d;--red:#3fe0ff;--redbg:#06293a;--ind:#8fb4ff;--field:#06101b;--onred:#021018;
+ --acc2:#ffd86b;--onacc2:#1a1400;--hd:#051322;--hdink:#dff8ff;--hdacc:#3fe0ff;--hdshadow:#0a6c8a;--gold:#8ff0ff;--frA:#08324a;--frB:#0a1624;--display:"M PLUS Rounded 1c",sans-serif;--r1:14px;--r2:20px;
+ --bgimg:radial-gradient(ellipse 120% 55% at 50% 112%,#0e5a7a66,transparent 62%);
+ --herobg:linear-gradient(180deg,#05101e,#0a2c43 70%,#0f5a73);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M20 17 L21.25 20.75 L25 22 L21.25 23.25 L20 27 L18.75 23.25 L15 22 L18.75 20.75Z' fill='%239ff6ff'/%3E%3Cpath d='M100 66.5 L100.875 69.125 L103.5 70 L100.875 70.875 L100 73.5 L99.125 70.875 L96.5 70 L99.125 69.125Z' fill='%239ff6ff'/%3E%3Cellipse cx='64.0' cy='100.0' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='67.8' cy='102.8' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='66.4' cy='107.2' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='61.6' cy='107.2' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='60.2' cy='102.8' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cline x1='64' y1='108' x2='64' y2='116.8' stroke='%237ff3ff' stroke-width='1'/%3E%3Ccircle cx='46' cy='40' r='1.1' fill='%23cfffff'/%3E%3Ccircle cx='120' cy='24' r='0.9' fill='%23cfffff'/%3E%3Ccircle cx='8' cy='84' r='0.8' fill='%23cfffff'/%3E%3Ccircle cx='84' cy='10' r='0.7' fill='%23cfffff'/%3E%3Ccircle cx='30' cy='120' r='1.6' fill='%23ffe27a'/%3E%3Ccircle cx='118' cy='116' r='1.3' fill='%23ffe27a'/%3E%3Ccircle cx='76' cy='54' r='1.2' fill='%23ffe27a'/%3E%3C/svg%3E");--patsize:140px 140px;--patop:.6;--hdline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cpath d='M0 9 Q15 1 30 9 T60 9 T90 9 T120 9 V16 H0Z' fill='%233fe0ff' fill-opacity='.55'/%3E%3Cpath d='M0 12 Q15 5 30 12 T60 12 T90 12 T120 12 V16 H0Z' fill='%230b6f8f'/%3E%3C/svg%3E") repeat-x 0 0/120px 16px;--shadow:0 0 0 1px #3fe0ff14,0 10px 30px #0008,0 0 24px #3fe0ff14;--vitline:#155a74}
+[data-tema=caverna] header::after{height:16px;animation:cdOnda 6s linear infinite}
+[data-tema=caverna] .tprev::after{height:8px;background-size:60px 8px}
+@keyframes cdOnda{to{background-position-x:120px}}
+@keyframes cdBrilho{0%{opacity:.35}50%{opacity:.75}100%{opacity:.35}}
+@keyframes cdCorre{to{background-position-x:24px}}
+@keyframes cdCai{to{background-position:0 0,0 0}}
+[data-tema=caverna] header::before,[data-tema=caverna] .hero::after{animation:cdBrilho 7s ease-in-out infinite}
+[data-tema=caverna] .p{border:1px solid #1d4a63;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%233fe0ff' stroke-opacity='.16' stroke-width='1.2'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='12'/%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom left/40px 20px}
+[data-tema=caverna] .p>h2{padding-bottom:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 4 Q10 0 20 4 T40 4' fill='none' stroke='%233fe0ff' stroke-opacity='.55' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x bottom left/40px 8px;text-shadow:0 0 12px #3fe0ff66}
+[data-tema=caverna] .p>h2::before{content:"≋";width:auto;height:auto;background:none;color:#3fe0ff;font-size:1.05em;text-shadow:0 0 10px #3fe0ff}
+[data-tema=caverna] .brand h1,[data-tema=caverna] .hero h2{text-shadow:0 0 16px #3fe0ff88,2px 2px 0 #0a6c8a}
+[data-tema=caverna] .hero{border-color:#2aa9c9;box-shadow:0 0 30px #3fe0ff26,inset 0 -40px 60px #3fe0ff14}
+[data-tema=caverna] .hero h2::after{content:" ✦";color:#ffd86b;text-shadow:0 0 12px #ffd86b}
+[data-tema=caverna] button.pri,[data-tema=caverna] .tbtn{box-shadow:0 0 14px #3fe0ff55}
+[data-tema=caverna] input:focus,[data-tema=caverna] select:focus,[data-tema=caverna] textarea:focus{box-shadow:0 0 0 2px #3fe0ff44,0 0 16px #3fe0ff44}
+[data-tema=caverna] .bar{height:10px;border-radius:999px;background:#0b2233}
+[data-tema=caverna] .bar i{border-radius:999px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 5 Q6 1 12 5 T24 5' fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='1.6'/%3E%3C/svg%3E");background-size:24px 10px;animation:cdCorre 1.6s linear infinite;box-shadow:0 0 12px #3fe0ff77}
+[data-tema=caverna] .frame .tsuba{background:#0a1624;border-color:#3fe0ff;box-shadow:0 0 10px #3fe0ff88;display:grid;place-items:center;border-radius:50%}
+[data-tema=caverna] .frame .tsuba::before{content:"≋";color:#7ff3ff;font-size:15px;line-height:1}
+[data-tema=caverna] .hkanji{color:#7ff3ff;opacity:.18;text-shadow:0 0 24px #3fe0ff}
+[data-tema=caverna] .chars button,[data-tema=caverna] .chars select{background:#040a14b3}
+[data-tema=caverna] .brand p,[data-tema=caverna] #status{opacity:1;background:#040a14b3;border-radius:999px;padding:1px 8px;display:inline-block}
+[data-tema=caverna] .seal{border-radius:50%;box-shadow:0 0 10px #3fe0ff55}
+[data-tema=caverna] .plate small{color:#7ff3ff}
+@media (prefers-reduced-motion:reduce){[data-tema=caverna] *,[data-tema=caverna] *::before,[data-tema=caverna] *::after{animation:none!important}}
 [data-tema=trovao] .p{border:2px solid var(--ink)}
 [data-tema=contraste] .hkanji,[data-tema=contraste] .kanji{display:none}
 [data-tema=pergaminho] .p{border-style:double;border-width:3px}
@@ -1290,6 +1320,7 @@ const TEMAS=[
  {id:'pergaminho',nome:'Pergaminho Antigo',k:'巻',d:'Papel envelhecido, molduras duplas e serifa clássica.',pad:'Casco de tartaruga (kikkō)'},
  {id:'fofo',nome:'Sakura Fofinho',k:'桜',d:'Rosa, florzinhas de sakura e estrelinhas, cantos bem redondos e letras gordinhas.',pad:'Sakuras e estrelinhas'},
  {id:'yozakura',nome:'Noite Rosa',k:'兎',d:'Preto com rosa neon brilhando, letra de terminal, coraçõezinhos em pixel e margaridas.',pad:'Corações em pixel e margaridas'},
+ {id:'caverna',nome:'Cachoeira Luminosa',k:'滝',d:'Caverna escura com água azul que brilha, vaga-lumes, cristais e ondas que se mexem.',pad:'Ondas seigaiha, cristais e vaga-lumes'},
  {id:'contraste',nome:'Alto contraste',k:'視',d:'Preto, branco e amarelo, bordas grossas e sem padrões. Para leitura fácil.',pad:'Sem padrão'},
 ];
 const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'washi';
