@@ -25,6 +25,13 @@ O Supabase **não hospeda o HTML** (o Storage dele entrega .html como texto puro
 
 Sem `config.js` preenchido, o site continua funcionando sem login, salvando só no navegador.
 
+## Campanhas e escudo do mestre
+- Na aba **Campanhas**, quem cria a campanha vira o mestre dela e recebe um **link de convite**.
+- Quem abre o link entra com o Google e escolhe qual ficha entra na campanha.
+- Só o mestre vê o **escudo**: vida, PE, Defesa, TRs e exaustão das fichas ao vivo (atualiza a cada 10 s), rastreador de iniciativa com contagem até o sol raiar, calculadora da CD do Golpe Final e as regras rápidas (condições, ferimentos, exaustão, Portas da Morte, regeneração de Oni).
+- O mestre só **lê** as fichas; não consegue editar. Isso é garantido pelo banco (RLS), não só pela tela.
+- Atualizou o site? Rode o `supabase.sql` inteiro de novo: ele é seguro para rodar mais de uma vez e cria as tabelas novas.
+
 ## Como o salvamento funciona
 - A ficha salva sozinha 0,7 s depois de cada mudança, no navegador e no banco.
 - Ao entrar pela primeira vez, as fichas que já estavam no navegador vão para a conta.

@@ -103,6 +103,24 @@ td select{padding:3px;width:76px}
 .card>summary b{flex:1 1 200px}
 .card .body{padding:0 12px 12px;white-space:pre-line;font-size:15px}
 .card.have{border-color:var(--red)}
+/* campanhas e escudo */
+.pjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pj{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:12px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.pjh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pjh b{font:17px/1.1 "Dela Gothic One",system-ui}
+.pjv{display:flex;justify-content:space-between;font-size:14px}.pjv b{font-variant-numeric:tabular-nums}
+.pjs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.pjs b{color:var(--ink)}
+.code{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px dashed var(--red);border-radius:10px;background:var(--redbg)}
+.code span{font-weight:700;font-size:13px}.code code{flex:1 1 260px;word-break:break-all;font-size:13px}
+.shield{border-top:4px solid var(--ind)}
+table.ini{width:100%;margin-top:10px}table.ini td input{width:100%}table.ini td:first-child input{width:64px}
+.gfcd{font:28px/1.1 "Dela Gothic One",system-ui;margin:12px 0 4px}.gfcd b{color:var(--red)}
+h3.cg{font-size:15px;margin:12px 0 6px;color:var(--k)}h3.cg:first-child{margin-top:0}
+dl.conds{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px}
+dl.conds dt{font-weight:700}dl.conds dd{margin:0;color:var(--ink)}
+@media(max-width:600px){dl.conds{grid-template-columns:1fr}dl.conds dd{margin-bottom:6px}}
+.escudo table{border-collapse:collapse}.escudo .body table{width:100%;font-size:14px;margin:8px 0}.escudo .body th,.escudo .body td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+ul.joga{margin:6px 0 0;padding-left:18px}ul.joga li{margin:4px 0}
 /* cartões de habilidade */
 .hab{--k:var(--mute);--kb:transparent;border:1px solid var(--line);border-left:5px solid var(--k);border-radius:12px;background:var(--paper);box-shadow:0 1px 0 var(--line);transition:box-shadow .15s,transform .15s}
 .hab:hover{box-shadow:0 4px 14px light-dark(#0000001a,#0006)}
@@ -183,11 +201,12 @@ dialog::backdrop{background:#0008}
     </div>
   </div>
   <nav id="nav">
-    <a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#respiracoes">Respirações e Kekkijutsu</a><a href="#treinamentos">Treinamentos</a><a href="#registro">Registro e inventário</a>
+    <a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#respiracoes">Respirações e Kekkijutsu</a><a href="#treinamentos">Treinamentos</a><a href="#registro">Registro e inventário</a><a href="#campanhas">Campanhas</a>
   </nav>
 </header>
 <main id="main"><p class="muted">Carregando o livro…</p></main>
 
+<dialog id="dlgConv"></dialog>
 <dialog id="dlgLogin">
   <h2>Entre para salvar suas fichas</h2>
   <p>Com a conta Google, suas fichas ficam guardadas no banco e aparecem em qualquer aparelho em que você entrar.</p>
@@ -374,7 +393,8 @@ function claudeBackend(c,id){const col=()=>c.collection('data/users/'+id+'/ficha
   del:f=>col().doc(f.id).set({...docOf(f),updated:Date.now(),apagada:true}),
   list:async()=>{const snap=await col().get();const docs=snap.docs||snap||[];return docs.map(d=>{const x=d.data?d.data():d;if(!x||!x.json)return null;try{return{f:JSON.parse(x.json),apagada:!!x.apagada,updated:+x.updated||0}}catch(e){return null}}).filter(Boolean)}}}
 function supaBackend(sb,uid){const T=()=>sb.from('fichas');const ok=({error})=>{if(error)throw error};return{nome:'sua conta Google',
-  save:async f=>ok(await T().upsert({user_id:uid,id:f.id,nome:f.nome||'',dados:f,updated:f.updated||Date.now(),apagada:false})),
+  save:async f=>{const row={user_id:uid,id:f.id,nome:f.nome||'',dados:f,updated:f.updated||Date.now(),apagada:false,campanha_id:/^[0-9a-f-]{36}$/i.test(f.campId||'')?f.campId:null};
+    let r=await T().upsert(row);if(r.error&&r.error.code==='23503'){row.campanha_id=null;r=await T().upsert(row);status('a campanha desta ficha não existe mais')}ok(r)},
   del:async f=>ok(await T().upsert({user_id:uid,id:f.id,nome:f.nome||'',dados:{id:f.id},updated:Date.now(),apagada:true})),
   list:async()=>{const {data,error}=await T().select('id,dados,updated,apagada');if(error)throw error;
     return (data||[]).map(r=>({f:{...(r.dados||{}),id:r.id},apagada:!!r.apagada,updated:+r.updated||0}))}}}
@@ -426,10 +446,13 @@ async function onSession(ses){
     acct(`${md.avatar_url?`<img src="${esc(md.avatar_url)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((md.full_name||md.name||u.email||'').split(' ')[0])}</span><button class="sm" id="bOut">Sair</button>`);
     $('#dlgLogin').open&&$('#dlgLogin').close();
     await syncRemote();
+    await handleInvite();
+    if(route()==='campanhas')enterCamp();
   }else{
     RB=null;
     acct(`<button class="sm pri" id="bIn">Entrar com Google</button>`);
-    if(!localStorage.getItem('cd-semconta'))$('#dlgLogin').showModal();
+    if(!localStorage.getItem('cd-semconta')||localStorage.getItem('cd-convite'))$('#dlgLogin').showModal();
+    CAMPS=null;campTimer(false);
     status('sem conta: salvo só neste navegador');
   }
 }
@@ -451,7 +474,8 @@ const route=()=>(location.hash||'#ficha').slice(1);
 function render(){
   C=calc(S);const r=route();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
-  $('#main').innerHTML=({ficha:vFicha,habilidades:vHabs,respiracoes:vResp,treinamentos:vTrein,registro:vReg}[r]||vFicha)();
+  $('#main').innerHTML=({ficha:vFicha,habilidades:vHabs,respiracoes:vResp,treinamentos:vTrein,registro:vReg,campanhas:vCamp}[r]||vFicha)();
+  if(r==='campanhas')enterCamp();else campTimer(false);
   if(r==='habilidades')renderCatalog();
   upd();
 }
@@ -744,8 +768,196 @@ function vReg(){
   <section class="p c12"><h2>História</h2>${ta('reg.historia')}</section></div>`;
 }
 
+/* ================= ESCUDO DO MESTRE ================= */
+const REGRAS=[
+{t:'Golpe Final (Decapitação)',f:'C&D p. 48',h:`<p>No C&D, <b>Golpe Final é qualquer ataque com Nichirin contra um Oni com 0 de vida ou menos</b>. Não precisa de ação própria.</p>
+<ul><li>Faça a jogada de ataque normalmente. Se acertar, o atacante faz o <b>teste de Golpe Final</b>.</li>
+<li><b>CD = 2 × ND + 2 × maior modificador de atributo do Oni.</b></li>
+<li>Acertou o ataque mas falhou no teste: o dano entra normalmente.</li>
+<li>Passou: o Oni recebe <b>Cabeça Decepada</b> e morre (salvo efeitos como Conquistar a Morte).</li>
+<li><b>Desafiando a Morte:</b> a CD cai 1 a cada Golpe Final tentado contra a criatura (não a cada rodada). Se o Oni voltar acima de 0 de vida, a redução zera e ele sai de Desafiando a Morte.</li>
+<li>Qualquer Nichirin serve, até de impacto ou perfurante (destruir o crânio também conta).</li>
+<li>Quando o sol começa a raiar, Caçadores têm <b>vantagem no próximo Golpe Final</b> (uma vez por combate).</li></ul>`},
+{t:'O combate até o sol raiar',f:'C&D p. 51',h:`<ul><li>No início do combate, todos sabem quantas rodadas faltam para o sol raiar (normalmente 5 a 12).</li>
+<li>Quando o sol raia, metade do mapa (escolha do Narrador) fica nociva para Onis. Na rodada seguinte, o mapa todo.</li>
+<li>Onis se protegem atrás de objetos ou barreiras contra o sol.</li>
+<li>Caçadores recebem, uma vez por combate: <b>+3 m de movimento, +2 em jogadas de ataque e vantagem no próximo Golpe Final</b>.</li></ul>`},
+{t:'Regeneração dos Onis',f:'C&D p. 50',h:`<ul><li>Onis continuam lutando com 0 de vida ou menos, mas a regeneração vai falhando.</li>
+<li>A cada vez que a vida negativa chega a <b>metade da vida máxima</b> (−50, −100… para 100 de vida), a regeneração cai pela metade e a regeneração de Ferimentos Complexos sobe um nível de ação (Completa → Comum → Bônus → Movimento → Livre).</li>
+<li>Fora de combate: a cada 30 min regenera metade da regeneração por rodada. Descanso curto cura toda a vida.</li>
+<li>Sangramentos em Onis duram só 1 rodada; com 0 ou menos de vida, fazem os testes de Fortitude normalmente.</li></ul>`},
+{t:'Fome e Descontrolado (Oni)',f:'C&D p. 50',h:`<p><b>Fome (especial):</b> o Oni que passa um dia sem seguir a dieta da Sede de Sangue não regenera pela própria fisiologia, recebe −2 em ataques e TRs e fica Condenado. Perto de humanos, faz TR de Vontade CD 10 para não ficar Descontrolado.</p>
+<ul><li>+10 na CD por dia sem comer (máx. 40). Sede “Sem Sangue”: +5 por dia (máx. 25).</li>
+<li>Contra humanos com Sangue Doce: CD +20 (Sem Sangue: +10).</li></ul>
+<p><b>Descontrolado (especial):</b> ataca qualquer criatura que não seja Oni até ficar inconsciente ou se alimentar. Recebe +2 em ataques e TRs e custos de PE −1.</p>`},
+{t:'Ferimentos Simples (Caçadores)',f:'C&D p. 49',h:`<p>Quando um Caçador receberia um Ferimento Complexo, recebe um <b>Ferimento Simples</b>. Um segundo Simples no mesmo lugar vira o Complexo entre parênteses (e mantém o Simples).</p>
+<table><tr><th>Ferimento</th><th>Efeito</th></tr>
+<tr><td>Braço Quebrado</td><td>Sem benefícios de itens equipados no braço (ainda segura itens); −5 em Atletismo. <i>(Perder um Braço)</i></td></tr>
+<tr><td>Perna Quebrada</td><td>Movimento pela metade, não pula, −5 em Acrobacia. <i>(Perder uma Perna)</i></td></tr>
+<tr><td>Dilacerado</td><td>Cura e vida temporária recebidas pela metade. Tratar: Medicina, ação comum, CD 25. <i>(Ferida Interna)</i></td></tr>
+<tr><td>Hemorragia</td><td>Sangramentos ativos ficam infinitos e não podem ser removidos; recebe sangramento médio se não tiver um maior. Tratar: Medicina CD 25. <i>(Ferida Interna)</i></td></tr>
+<tr><td>Nervo Cortado (Braço)</td><td>Larga o que segura, não usa o braço, sangramento fraco. <i>(Perder um Braço)</i></td></tr>
+<tr><td>Nervo Cortado (Perna)</td><td>Fica caído permanentemente, sangramento fraco. <i>(Perder uma Perna)</i></td></tr>
+<tr><td>Concussão</td><td>Não pode se concentrar; −2 em rolagens de DES, INT e SAB. <i>(Ferida Interna)</i></td></tr>
+<tr><td>Costela Quebrada</td><td>Como Ferida Interna, mas CD 10 + nível. Tratar com Medicina (mesma CD). <i>(Ferida Interna)</i></td></tr></table>
+<p><b>Cabeça Decepada</b> (só Onis): não segura itens, não se move nem ataca. Para regenerar precisa estar acima de 0 de vida e usar duas Ações Completas em rodadas diferentes. Um Caçador que a receba morre. Só Golpes Finais ou criaturas extremamente poderosas a causam.</p>`},
+{t:'Ferimentos Complexos (tabela d10)',f:'F&M p. 313',h:`<p>Recebe um Ferimento Complexo quem toma, num único ataque, <b>metade da vida máxima ou mais (mínimo 50)</b>. Role ou escolha:</p>
+<table><tr><th>d10</th><th>Ferimento</th><th>Efeito</th></tr>
+<tr><td>1-2</td><td>Perde um olho</td><td>Desvantagem em Percepção e ataques à distância.</td></tr>
+<tr><td>3</td><td>Perde ambos os olhos</td><td>Cego permanentemente até regenerar.</td></tr>
+<tr><td>4-5</td><td>Perde uma perna</td><td>Metade do movimento, desvantagem em Acrobacia.</td></tr>
+<tr><td>6</td><td>Perde ambas as pernas</td><td>Só rasteja.</td></tr>
+<tr><td>7</td><td>Ferida interna</td><td>Antes de cada ação em combate, TR de Fortitude CD 20 + nível; falha perde a ação e as reações até o próximo turno. Mestre em Medicina trata (ação comum) e a CD cai para 10.</td></tr>
+<tr><td>8-9</td><td>Perde um braço</td><td>Não segura nada com duas mãos, um objeto por vez, desvantagem em Atletismo.</td></tr>
+<tr><td>10</td><td>Perde ambos os braços</td><td>Não segura objetos, DES −4.</td></tr></table>
+<p>Sem tratamento, após 1 dia (ou ao cicatrizar) o ferimento fica permanente.</p>`},
+{t:'Portas da Morte',f:'F&M p. 313',h:`<ul><li>Com 0 de vida, no começo de cada turno role d20: <b>1</b> = duas falhas; <b>2-9</b> = falha; <b>10-19</b> = sucesso; <b>20</b> = dois sucessos.</li>
+<li>3 sucessos: estabiliza com 1 de vida. 3 falhas: morre. Falhas duram até um descanso longo.</li>
+<li>Tomar dano nas Portas da Morte = 1 falha.</li>
+<li>Estabilizar: Medicina (ação comum, até 1,5 m), CD 15 +1 a cada 5 de vida negativa; ou curar até voltar a 0.</li>
+<li>Dano que deixa a vida negativa além do máximo de vida mata na hora.</li>
+<li>Exaustão 4+: entra nas Portas da Morte já com duas falhas.</li></ul>`},
+{t:'Exaustão',f:'F&M p. 324',h:`<p>Cada nível: −1,5 m de deslocamento. Efeitos cumulativos:</p>
+<table><tr><th>Nível</th><th>Efeito</th></tr>
+<tr><td>1</td><td>−1 em todas as rolagens, Defesa e CD (mais −1 por nível).</td></tr>
+<tr><td>2</td><td>Desprevenido.</td></tr>
+<tr><td>3</td><td>−20 de vida máxima ou −1/4, o que for maior; Exposto. Se zerar a vida, desmaia.</td></tr>
+<tr><td>4</td><td>Condenado e Desorientado; Portas da Morte com duas falhas.</td></tr>
+<tr><td>5</td><td>Como o 3, mas −50 ou metade da vida máxima; Enjoado.</td></tr>
+<tr><td>6</td><td>Morre.</td></tr></table>
+<p>Ganha 1 nível ao: ficar 8 h sem descanso longo, passar um dia sem comer, ou fazer mais combates no dia que o bônus de treinamento. Recupera 1 por descanso longo.</p>`},
+{t:'Sangramento',f:'F&M p. 210 e 317',h:`<p>Perde vida no início do turno e faz TR de Fortitude no fim; sucesso encerra. Extremo só sai com sucesso crítico.</p>
+<table><tr><th>Nível</th><th>Perda de vida</th></tr><tr><td>Fraco</td><td>2d6</td></tr><tr><td>Médio</td><td>3d8</td></tr><tr><td>Forte</td><td>4d10</td></tr><tr><td>Extremo</td><td>6d10</td></tr></table>`},
+{t:'Concentração',f:'F&M p. 320',h:`<p>TR de Fortitude para manter a concentração:</p><ul><li>Tomou dano: CD 10 ou metade do dano (o maior).</li><li>Movido contra a vontade: CD 5 + distância.</li><li>Empurrado ou agarrado: CD 10 + Atletismo de quem fez.</li><li>Provocado: CD 10 + perícia usada.</li></ul>`},
+];
+const CONDS=[
+['Físicas',[['Condenado','Média','Custo em PE de todas as habilidades +1.'],['Engasgando','Média','Fica mudo e precisa segurar o ar.'],['Enjoado','Média','Não pode converter ações na Hierarquia de Ações.'],['Envenenado','Média','−2 em ataques, TRs e perícias enquanto durar.'],['Sangramento','Variável','Perde vida no início do turno; TR de Fortitude no fim para encerrar.'],['Sofrendo','Leve','−5 em concentração e Prestidigitação para rituais; −3 m de movimento.']]],
+['Incapacitação',[['Atordoado','Extrema','Desprevenido; sem ações nem reações.'],['Inconsciente','Extrema','Sem ações/reações, caído, larga tudo, não fala. Falha em Reflexos; todo ataque acerta e é crítico. Acorda com dano ou com uma ação comum de alguém (fora das Portas da Morte).'],['Paralisado','Extrema','Só ações mentais. −10 de Defesa, falha em Reflexos; ataques corpo a corpo que acertam são críticos.'],['Indefeso','Especial','Imóvel e Atordoado. Com uma ação completa ao alcance de toque, dá para matar ou causar Ferimento Complexo.']]],
+['Mentais',[['Abalado','Fraca','−1 em ataques e perícias.'],['Amedrontado','Média','−3 em ataques e perícias (substitui Abalado).'],['Aterrorizado','Forte','Não pode se aproximar voluntariamente da fonte.'],['Confuso','Média','Age aleatoriamente: −4 em Fortitude e Atletismo para ficar de pé; a cada 1,5 m rola 1d4 para a direção e anda 3 m.'],['Enfeitiçado','Média','−2 em todos os testes contra quem enfeitiçou.']]],
+['Movimento',[['Agarrado','Média','Desprevenido e Imóvel. Ataque à distância contra os envolvidos tem 50% de acertar o alvo errado.'],['Caído','Fraca','−3 em ataques corpo a corpo; rasteja 4,5 m ou usa movimento para levantar. −3 de Defesa contra corpo a corpo, +3 contra distância.'],['Enredado','Média','Deslocamento pela metade; −2 em Defesa e ataques.'],['Imóvel','Forte','Não anda, esgueira, levanta nem pula; não recebe deslocamento de nenhuma fonte.'],['Lento','Média','Todo movimento pela metade.']]],
+['Sensoriais',[['Cego','Forte','Surpreso e Lento; falha em testes de visão, −5 em Percepção; alvos têm camuflagem total (50%).'],['Desorientado','Fraca','Sem reações contra a próxima ação ofensiva ou ataques de oportunidade; encerra depois disso.'],['Desprevenido','Fraca','−3 na Defesa e em TR de Reflexos.'],['Invisível','Especial','Não pode ser visto; +10 em Furtividade; pode Esconder como ação livre; vantagem na Iniciativa.'],['Surdo','Média','Falha em testes de audição; −5 na Iniciativa (inclusive a atual).'],['Surpreso','Especial','Desprevenido e sem reações contra quem o surpreendeu.']]],
+['Vulnerabilidade',[['Exposto','Forte','Ataques contra ele +4 e, ao acertar, + dano igual ao nível do atacante em cada rolagem de dano.'],['Fragilizado','Forte','RD vira 0 e resistências são anuladas (imunidades não).']]],
+];
+const MKEY='cd-escudo-v1';
+const ESC=(()=>{try{return Object.assign({rodada:1,sol:8,lista:[],camp:'',nd:5,mod:3,tent:0},JSON.parse(localStorage.getItem(MKEY)||'{}'))}catch(e){return{rodada:1,sol:8,lista:[],camp:''}}})();
+const escSave=()=>{try{localStorage.setItem(MKEY,JSON.stringify(ESC))}catch(e){}};
+let CAMPS=null,CAMP_FICHAS=[],campT=null,campMsg='';const CINFO={};
+const isUuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||'').trim());
+const linkDe=id=>location.origin+location.pathname+'?campanha='+id;
+function calcOf(f){const keep=S;try{S=migrate(f);return {s:S,c:calc(S)}}catch(e){return null}finally{S=keep}}
+async function campInfo(id){if(CINFO[id])return CINFO[id];const {data,error}=await SB.rpc('campanha_info',{cid:id});if(error||!data||!data[0])return null;return CINFO[id]=data[0]}
+async function loadCamps(){if(!SB||!RB)return;const {data,error}=await SB.from('campanhas').select('id,nome').order('criada_em');
+  if(error){campMsg='Não consegui ler suas campanhas. Rode o supabase.sql novo no Supabase.';CAMPS=[];return}
+  CAMPS=data||[];if(!CAMPS.find(c=>c.id===ESC.camp)){ESC.camp=CAMPS[0]?CAMPS[0].id:'';escSave()}
+  for(const f of fichas())if(f.campId&&!CINFO[f.campId])await campInfo(f.campId)}
+async function loadCampFichas(){if(!SB||!RB||!ESC.camp)return;
+  const {data,error}=await SB.from('fichas').select('id,dados,updated').eq('campanha_id',ESC.camp).eq('apagada',false);
+  if(error){campMsg='Erro ao ler as fichas da campanha.';return}
+  CAMP_FICHAS=(data||[]).map(r=>({...r.dados,id:r.id,updated:+r.updated}));campMsg='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const g=$('#campGrid');if(g){g.innerHTML=campGrid();const m=$('#campMsg');if(m)m.textContent=campMsg}}
+function bar(a,b,cls){const p=b?Math.max(0,Math.min(100,a/b*100)):0;return `<div class="bar ${cls||''}"><i style="width:${p}%"></i></div>`}
+function campGrid(){
+  if(!CAMP_FICHAS.length)return '<p class="note">Nenhum jogador entrou ainda. Mande o link de convite acima.</p>';
+  return CAMP_FICHAS.map(f=>{const r=calcOf(f);if(!r)return '';const {s,c}=r;
+    return `<article class="pj"><div class="pjh"><b>${esc(s.nome||'Sem nome')}</b><span class="note">${esc(s.jogador||'')}</span></div>
+    <p class="note">${esc(s.classes.map(x=>x.esp+' '+x.nivel).join(' / '))} · ${esc(s.origem)}${s.resp&&s.resp.principal?' · '+esc(s.resp.principal):''}</p>
+    <div class="pjv"><span>PV</span><b>${c.pvAtual} / ${c.pvMax}</b></div>${bar(c.pvAtual,c.pvMax)}
+    <div class="pjv"><span>PE</span><b>${c.peAtual} / ${c.peMax}</b></div>${bar(c.peAtual,c.peMax,'pe')}
+    <div class="pjs"><span>Def <b>${c.def}</b></span><span>Atenção <b>${c.aten}</b></span><span>Inic. <b>${sg(c.ini)}</b></span><span>Desl. <b>${esc(String(c.desl))} m</b></span></div>
+    <div class="pjs"><span>Fort <b>${sg(c.tr.Fortitude)}</b></span><span>Refl <b>${sg(c.tr.Reflexos)}</b></span><span>Vont <b>${sg(c.tr.Vontade)}</b></span><span>Ast <b>${sg(c.tr['Astúcia'])}</b></span></div>
+    ${(+s.exaustao||0)?`<p class="warn">Exaustão ${s.exaustao}</p>`:''}${(s.morte&&(s.morte.f||s.morte.s))?`<p class="warn">Portas da Morte: ${s.morte.s||0} sucesso(s), ${s.morte.f||0} falha(s)</p>`:''}
+    <button class="sm ghost" data-act="escAddPj" data-n="${esc(s.nome||'Jogador')}" data-v="${c.ini}">+ Iniciativa</button></article>`}).join('');
+}
+function vCamp(){
+  if(!supaOn())return `<div class="grid"><section class="p c12"><h2>Campanhas</h2><p class="note">As campanhas e o escudo do mestre funcionam no site com login Google. Esta versão salva só a sua ficha.</p></section></div>`;
+  if(!RB)return `<div class="grid"><section class="p c12"><h2>Campanhas</h2><p>Entre com o Google para criar uma campanha ou entrar numa.</p><button class="pri" id="bIn">Entrar com Google</button></section></div>`;
+  const ms=CAMPS||[];const cur=ms.find(m=>m.id===ESC.camp);
+  const joga=fichas().filter(f=>f.campId);
+  const top=`<section class="p c12"><h2>Campanhas <small>quem cria é o mestre</small></h2>
+    <div class="row" style="align-items:end">
+      ${ms.length?`<label style="flex:1 1 220px">Campanha que eu mestro<select id="campSel">${ms.map(m=>`<option value="${esc(m.id)}" ${m.id===ESC.camp?'selected':''}>${esc(m.nome)}</option>`).join('')}</select></label>`:''}
+      <label style="flex:1 1 200px">Nova campanha<input id="campNome" placeholder="ex.: Distrito das Glicínias"></label><button class="sm" data-act="campNova">Criar campanha</button></div>
+    ${cur?`<div class="code"><span>Link de convite</span><code id="campLink">${esc(linkDe(cur.id))}</code><button class="sm ghost" data-act="campCopy">Copiar link</button></div>
+      <p class="note">Quem abrir o link entra com o Google e escolhe qual ficha vai para a campanha. Só você, o mestre, vê o escudo abaixo.</p>`:''}
+    ${joga.length?`<h3 style="font-size:15px;margin-top:14px">Campanhas em que eu jogo</h3><ul class="joga">${joga.map(f=>`<li><b>${esc(f.nome||'Sem nome')}</b> está em <b>${esc((CINFO[f.campId]||{}).nome||'campanha')}</b> <button class="sm ghost" data-act="campSair" data-id="${esc(f.id)}">Tirar da campanha</button></li>`).join('')}</ul>`:''}
+    ${campMsg&&!cur?`<p class="note">${esc(campMsg)}</p>`:''}</section>`;
+  if(!cur)return `<div class="grid">${top}</div>`;
+  const L=ESC.lista.slice().sort((a,b)=>(+b.v||0)-(+a.v||0));
+  const sol=ESC.sol-ESC.rodada+1;
+  return `<div class="grid escudo">${top}
+  <section class="p c12 shield"><h2>Escudo do mestre: ${esc(cur.nome)} <small>vida, PE e defesa ao vivo</small></h2>
+    <p class="note"><span id="campMsg">${esc(campMsg)}</span> · atualiza sozinho a cada 10 segundos <button class="sm ghost" data-act="campRef">Atualizar agora</button></p>
+    <div id="campGrid" class="pjgrid">${campGrid()}</div></section>
+  <section class="p c6"><h2>Combate</h2>
+    <div class="row" style="align-items:end"><label style="flex:0 1 110px">Rodada<input type="number" data-esc="rodada" value="${ESC.rodada}"></label>
+      <label style="flex:0 1 170px">Sol raia na rodada<input type="number" data-esc="sol" value="${ESC.sol}"></label>
+      <button class="sm" data-act="escProx">Próxima rodada</button><button class="sm ghost" data-act="escReset">Novo combate</button></div>
+    <p class="${sol<=1?'warn':'note'}" style="margin-top:8px">${sol>1?`Faltam <b>${sol-1}</b> rodada(s) para o sol raiar.`:sol===1?'<b>O sol raia nesta rodada</b>: metade do mapa nociva para Onis; Caçadores +3 m, +2 em ataques e vantagem no próximo Golpe Final.':'<b>Sol no mapa todo.</b>'}</p>
+    <table class="ini"><tr><th>Inic.</th><th>Nome</th><th>Notas</th><th></th></tr>
+    ${L.map(x=>{const i=ESC.lista.indexOf(x);return `<tr><td><input type="number" data-esc="lista.${i}.v" value="${esc(x.v)}"></td><td><input data-esc="lista.${i}.n" value="${esc(x.n)}"></td><td><input data-esc="lista.${i}.o" value="${esc(x.o||'')}" placeholder="vida, condições…"></td><td><button class="del" data-act="escDel" data-i="${i}" aria-label="Remover">×</button></td></tr>`}).join('')}</table>
+    <button class="sm ghost" data-act="escAdd" style="margin-top:8px">+ Participante</button></section>
+  <section class="p c6"><h2>CD do Golpe Final</h2>
+    <div class="row" style="align-items:end"><label>ND do Oni<input type="number" data-esc="nd" value="${esc(ESC.nd??5)}"></label><label>Maior mod.<input type="number" data-esc="mod" value="${esc(ESC.mod??3)}"></label><label>Golpes já tentados<input type="number" data-esc="tent" value="${esc(ESC.tent??0)}"></label></div>
+    <p class="gfcd">CD <b id="gfOut">${gfCd()}</b></p><p class="note">2 × ND + 2 × maior modificador, −1 por Golpe Final já tentado enquanto o Oni está Desafiando a Morte.</p></section>
+  <section class="p c12"><h2>Regras rápidas</h2><input id="rgQ" placeholder="buscar: sangramento, caído, golpe final…" style="margin-bottom:10px">
+    <div id="rgList" class="hlist">${regrasHtml('')}</div></section></div>`;
+}
+const gfCd=()=>Math.max(0,2*(+ESC.nd||0)+2*(+ESC.mod||0)-(+ESC.tent||0));
+function regrasHtml(q){q=q.trim().toLowerCase();const hit=t=>!q||t.toLowerCase().includes(q);
+  const conds=CONDS.map(([g,L])=>{const ls=L.filter(c=>hit(c.join(' '))||hit(g));if(!ls.length)return '';
+    return `<h3 class="cg">${esc(g)}</h3><dl class="conds">${ls.map(c=>`<dt>${esc(c[0])} <span class="chip plain">${esc(c[1])}</span></dt><dd>${esc(c[2])}</dd>`).join('')}</dl>`}).join('');
+  const regs=REGRAS.filter(r=>hit(r.t+' '+r.h.replace(/<[^>]+>/g,' ')));
+  return `${conds?`<details class="hab k-ori" ${q?'open':''}><summary><span class="seal" aria-hidden="true">C</span><span class="ht"><b>Condições</b><span class="hsub">Efeitos das condições do sistema. Iguais não acumulam: vale a mais severa.</span></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">F&M p. 317</span></span></summary><div class="body" style="white-space:normal">${conds}</div></details>`:''}
+  ${regs.map(r=>`<details class="hab ${/C&D/.test(r.f)?'k-esp':'k-gen'}" ${q?'open':''}><summary><span class="seal" aria-hidden="true">${esc(r.t[0])}</span><span class="ht"><b>${esc(r.t)}</b></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">${esc(r.f)}</span></span></summary><div class="body" style="white-space:normal">${r.h}</div></details>`).join('')}`||'<p class="note">Nada encontrado.</p>'}
+function campTimer(on){clearInterval(campT);campT=null;if(on&&SB&&RB){campT=setInterval(()=>{if(route()==='campanhas'&&!document.hidden&&ESC.camp)loadCampFichas()},10000)}}
+let campBusy=false;
+async function enterCamp(){if(!(SB&&RB)||campBusy)return;campBusy=true;try{if(CAMPS===null){await loadCamps();if(route()==='campanhas')render()}await loadCampFichas()}finally{campBusy=false}campTimer(true)}
+/* convite por link */
+async function handleInvite(){
+  const id=localStorage.getItem('cd-convite');if(!id||!SB||!RB)return;
+  const info=await campInfo(id);
+  if(!info){localStorage.removeItem('cd-convite');status('convite inválido ou campanha apagada');return}
+  if(info.sou_mestre){localStorage.removeItem('cd-convite');ESC.camp=id;escSave();location.hash='#campanhas';return}
+  const fs=fichas();
+  $('#dlgConv').innerHTML=`<h2>Convite para a campanha</h2><p>Você foi chamado para <b>${esc(info.nome)}</b>. Qual ficha entra nela?</p>
+    <label>Ficha<select id="convFicha">${fs.map(f=>`<option value="${esc(f.id)}" ${f.id===S.id?'selected':''}>${esc(f.nome||'Sem nome')}</option>`).join('')}<option value="__nova">Criar uma ficha nova</option></select></label>
+    <p class="note">O mestre vai ver a vida, os PE e os números de combate dessa ficha. Ele não consegue editar nada.</p>
+    <div class="row" style="margin-top:12px"><button class="pri" id="bConvOk">Entrar na campanha</button><button class="ghost" id="bConvNo">Agora não</button></div>`;
+  $('#dlgConv').showModal();
+  $('#bConvNo').onclick=()=>{localStorage.removeItem('cd-convite');$('#dlgConv').close()};
+  $('#bConvOk').onclick=async()=>{const v=$('#convFicha').value;
+    if(v==='__nova'){await saveNow();S=blank()}else if(v!==S.id){await saveNow();const f=loadLocal().fichas[v];if(f)S=migrate(f)}
+    S.campId=id;if(!S.campanha)S.campanha=info.nome;S.updated=Date.now();await saveNow();
+    localStorage.removeItem('cd-convite');$('#dlgConv').close();render();refreshChars();status('ficha entrou em '+info.nome+' ✓')};
+}
+(()=>{const p=new URLSearchParams(location.search);const c=p.get('campanha');if(c&&isUuid(c)){localStorage.setItem('cd-convite',c);p.delete('campanha');const q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}})();
+
 /* ================= EVENTOS ================= */
 const main=$('#main');
+const setEsc=(p,v)=>{const k=p.split('.');let o=ESC;while(k.length>1)o=o[k.shift()];o[k[0]]=v;escSave()};
+main.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='rgQ'){$('#rgList').innerHTML=regrasHtml(t.value);return}
+  const p=t.dataset.esc;if(!p)return;setEsc(p,t.type==='number'?(t.value===''?'':+t.value):t.value);
+  if(/^(nd|mod|tent)$/.test(p)){const o=$('#gfOut');if(o)o.textContent=gfCd()}});
+main.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.esc==='rodada'||t.dataset.esc==='sol')render();
+  if(t.id==='campSel'){ESC.camp=t.value;escSave();CAMP_FICHAS=[];campMsg='';render()}});
+main.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(!/^(esc|camp)/.test(a))return;e.preventDefault();
+  if(a==='escProx'){ESC.rodada=(+ESC.rodada||0)+1;escSave();render()}
+  else if(a==='escReset'){ESC.rodada=1;ESC.tent=0;ESC.lista=ESC.lista.filter(x=>x.pj).map(x=>({...x,o:''}));escSave();render()}
+  else if(a==='escAdd'){ESC.lista.push({n:'Oni',v:0,o:''});escSave();render()}
+  else if(a==='escDel'){ESC.lista.splice(+b.dataset.i,1);escSave();render()}
+  else if(a==='escAddPj'){const n=b.dataset.n;if(!ESC.lista.find(x=>x.n===n))ESC.lista.push({n,v:+b.dataset.v||0,o:'',pj:true});escSave();render()}
+  else if(a==='campNova'){const nome=($('#campNome').value||'').trim()||'Minha campanha';
+    const {data,error}=await SB.from('campanhas').insert({nome}).select('id,nome').single();
+    if(error){campMsg='Não consegui criar: '+error.message;render();return}
+    (CAMPS=CAMPS||[]).push(data);ESC.camp=data.id;escSave();CAMP_FICHAS=[];campMsg='Campanha criada. Copie o link e mande para os jogadores.';render()}
+  else if(a==='campCopy'){const l=$('#campLink').textContent;try{await navigator.clipboard.writeText(l);b.textContent='Copiado ✓'}catch(err){const r=document.createRange();r.selectNodeContents($('#campLink'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selecionado: copie'}}
+  else if(a==='campRef'){loadCampFichas()}
+  else if(a==='campSair'){const id=b.dataset.id;const all=loadLocal();const f=all.fichas&&all.fichas[id];if(!f)return;f.campId='';f.updated=Date.now();
+    if(S.id===id)S=migrate(f);saveLocal(all);if(RB)await RB.save(f).catch(()=>{});render()}
+});
 main.addEventListener('input',e=>{
   const t=e.target;if(t.id==='fq'){F.q=t.value;lim=60;renderCatalog();return}
   const p=t.dataset.p;if(!p)return;
