@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700"};
+window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700"};
 window.carregaFonte=function(t){var q=TEMA_FONTES[t];if(!q||document.getElementById('fonte-'+t))return;var l=document.createElement('link');l.id='fonte-'+t;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)};
 try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
 </script>
@@ -76,25 +76,31 @@ try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-mo
 [data-tema=fofo] .plate small{color:#c9307a}
 [data-tema=fofo]{--vitline:#e9a3c4}
 [data-tema=fofo] .seal{border-radius:40% 60% 55% 45%/50% 45% 55% 50%}
-[data-tema=yozakura]{color-scheme:dark;--bg:#1b1020;--paper:#26172c;--ink:#fde8f2;--mute:#cfa9c0;--line:#4a2d50;--red:#ff7ab6;--redbg:#40193a;--ind:#b9a0ff;--field:#170d1b;--onred:#2a0d22;
- --acc2:#b9a0ff;--onacc2:#1b1020;--hd:#2e1633;--hdink:#ffe3f0;--hdacc:#ff7ab6;--hdshadow:#12070f;--gold:#ff9fcb;--frA:#5a2753;--frB:#26172c;--display:"Mochiy Pop One",sans-serif;--body:"Zen Maru Gothic";--r1:20px;--r2:28px;
- --bgimg:radial-gradient(#3e2445 1.6px,transparent 1.8px) 0 0/24px 24px;--herobg:linear-gradient(135deg,#3a1a40,#2a1434 50%,#231a46);
- --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Ccircle cx='18.0' cy='15.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='22.2' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='20.6' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='15.4' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='13.8' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='18' cy='20' r='2.9' fill='%23ffe27a'/%3E%3Cpolygon points='62.0,10.0 63.5,13.9 67.7,14.1 64.5,16.8 65.5,20.9 62.0,18.6 58.5,20.9 59.5,16.8 56.3,14.1 60.5,13.9' fill='%23ffd35c'/%3E%3Ccircle cx='70.0' cy='62.6' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='73.2' cy='65.0' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='72.0' cy='68.7' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='68.0' cy='68.7' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='66.8' cy='65.0' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='70' cy='66' r='2.2' fill='%23ff8fbf'/%3E%3Cpolygon points='24.0,65.5 25.2,68.4 28.3,68.6 25.9,70.6 26.6,73.6 24.0,72.0 21.4,73.6 22.1,70.6 19.7,68.6 22.8,68.4' fill='%23c7a8ff'/%3E%3Cpolygon points='88.0,37.0 88.8,38.9 90.9,39.1 89.2,40.4 89.8,42.4 88.0,41.3 86.2,42.4 86.8,40.4 85.1,39.1 87.2,38.9' fill='%23ff8fbf'/%3E%3Ccircle cx='44' cy='44' r='1.8' fill='%23ffc2dc'/%3E%3Ccircle cx='46' cy='86' r='1.5' fill='%23ffd35c'/%3E%3C/svg%3E");--patsize:96px 96px;--patop:.55;--hdline:repeating-linear-gradient(90deg,#ff7ab6 0 10px,transparent 10px 16px);--shadow:0 4px 0 #12070f;--vitline:#7a3d6c}
-[data-tema=yozakura] .p{border:2px dashed #6b3a63}
-[data-tema=yozakura] .p>h2::before{content:"✿";width:auto;height:auto;background:none;color:#ff7ab6;font-size:1em}
-:is([data-tema=fofo],[data-tema=yozakura]) button,:is([data-tema=fofo],[data-tema=yozakura]) .tbtn{border-radius:999px}
-[data-tema=yozakura] .bar{height:10px;border-radius:999px}
-[data-tema=yozakura] .bar i{background-image:repeating-linear-gradient(45deg,#ffffff33 0 6px,transparent 6px 12px);border-radius:999px}
-[data-tema=yozakura] .frame .tsuba{background:#26172c;border-color:#ff7ab6;box-shadow:none;display:grid;place-items:center}
-[data-tema=yozakura] .frame .tsuba::before{content:"✿";color:#ff9fcb;font-size:18px;line-height:1}
-[data-tema=yozakura] .hkanji{color:#ff7ab6;opacity:.3}
-[data-tema=yozakura] .hero h2::after{content:" ✧";color:#ffd35c;text-shadow:none}
-[data-tema=yozakura] header::before{opacity:.45}
-[data-tema=yozakura] .hero::after{opacity:.4}
-[data-tema=yozakura] .chars button,[data-tema=yozakura] .chars select{background:#1b102099}
-[data-tema=yozakura] .brand p,[data-tema=yozakura] #status{opacity:1;background:#1b102099;border-radius:999px;padding:1px 8px;display:inline-block}
+[data-tema=yozakura]{color-scheme:dark;--bg:#0b090c;--paper:#120e13;--ink:#ffd9ea;--mute:#c48aa8;--line:#5a2d47;--red:#ff7ab6;--redbg:#3a1029;--ind:#c9a3ff;--field:#0b090c;--onred:#1a0612;
+ --acc2:#c9a3ff;--onacc2:#0b090c;--hd:#2a1023;--hdink:#ffe3f0;--hdacc:#ff7ab6;--hdshadow:#ff3d9a55;--gold:#ff9fcb;--frA:#3a1530;--frB:#120e13;--display:"Space Mono",monospace;--body:"Space Mono";--r1:12px;--r2:16px;
+ --bgimg:radial-gradient(ellipse 90% 50% at 50% -10%,#ff7ab61f,transparent 70%);--herobg:linear-gradient(180deg,#3b1734,#1c0b19);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='17' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='14' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='17' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='32' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='14' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='17' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='32' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='17' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='28' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='28' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='28' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='31' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='84' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='82' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='84' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='94' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='82' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='84' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='94' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='84' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='82' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='82' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='82' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='84' width='2' height='2' fill='%23ff9fcb'/%3E%3Ccircle cx='82.9' cy='24.0' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='80.9' cy='26.7' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='77.7' cy='25.7' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='77.7' cy='22.3' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='80.9' cy='21.3' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='80' cy='24' r='2.1' fill='%23ffd76a'/%3E%3Ccircle cx='28.4' cy='88.0' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='26.7' cy='90.3' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='24.0' cy='89.4' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='24.0' cy='86.6' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='26.7' cy='85.7' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='26' cy='88' r='1.8' fill='%23ffd76a'/%3E%3Ccircle cx='56' cy='54' r='1.2' fill='%23ff9fcb'/%3E%3Ccircle cx='104' cy='106' r='1' fill='%23fff'/%3E%3Ccircle cx='8' cy='60' r='1' fill='%23ff7ab6'/%3E%3C/svg%3E");--patsize:120px 120px;--patop:.5;--hdline:repeating-linear-gradient(90deg,#ff7ab6 0 8px,transparent 8px 14px);--shadow:0 0 0 1px #ff7ab626,0 0 22px #ff4fa040;--vitline:#6b2a52}
+[data-tema=yozakura] body{font-size:15px;letter-spacing:-.01em}
+[data-tema=yozakura] .p{border:2px solid #ff8ec4cc}
+[data-tema=yozakura] .p>h2{border-bottom:1px dashed #ff8ec466;padding-bottom:8px;text-shadow:0 0 10px #ff4fa080}
+[data-tema=yozakura] .p>h2::before{content:">_";width:auto;height:auto;background:none;color:#ff7ab6;font-size:.9em;letter-spacing:-.05em}
+[data-tema=yozakura] .brand h1,[data-tema=yozakura] .hero h2{text-shadow:0 0 12px #ff4fa0aa,2px 2px 0 #ff3d9a55}
+[data-tema=yozakura] button,[data-tema=yozakura] .tbtn{border-radius:8px}
+[data-tema=yozakura] button.pri,[data-tema=yozakura] .tbtn{box-shadow:0 0 12px #ff4fa066}
+[data-tema=yozakura] input:focus,[data-tema=yozakura] select:focus,[data-tema=yozakura] textarea:focus{box-shadow:0 0 0 2px #ff7ab655,0 0 14px #ff4fa055}
+[data-tema=yozakura] .bar{height:10px;border-radius:2px}
+[data-tema=yozakura] .bar i{background-image:repeating-linear-gradient(90deg,#0b090c55 0 2px,transparent 2px 8px);border-radius:2px;box-shadow:0 0 10px #ff4fa0aa}
+[data-tema=yozakura] .frame .tsuba{background:#120e13;border-color:#ff7ab6;box-shadow:0 0 8px #ff4fa080;display:grid;place-items:center;border-radius:4px}
+[data-tema=yozakura] .frame .tsuba::before{content:"♥";color:#ff7ab6;font-size:15px;line-height:1}
+[data-tema=yozakura] .hkanji{color:#ff7ab6;opacity:.22;text-shadow:0 0 18px #ff4fa0}
+[data-tema=yozakura] .hero h2::after{content:" ♥";color:#ff7ab6}
+[data-tema=yozakura] header::before{opacity:.35}
+[data-tema=yozakura] .hero::after{opacity:.35}
+[data-tema=yozakura] .hero{box-shadow:0 0 26px #ff4fa04d}
+[data-tema=yozakura] .chars button,[data-tema=yozakura] .chars select{background:#0b090cb3}
+[data-tema=yozakura] .brand p,[data-tema=yozakura] #status{opacity:1;background:#0b090cb3;border-radius:6px;padding:1px 8px;display:inline-block}
 [data-tema=yozakura] .plate small{color:#ff9fcb}
-[data-tema=yozakura] .seal{border-radius:40% 60% 55% 45%/50% 45% 55% 50%}
+[data-tema=yozakura] .seal{border-radius:6px}
 [data-tema=trovao] .p{border:2px solid var(--ink)}
 [data-tema=contraste] .hkanji,[data-tema=contraste] .kanji{display:none}
 [data-tema=pergaminho] .p{border-style:double;border-width:3px}
@@ -1283,7 +1289,7 @@ const TEMAS=[
  {id:'glicinia',nome:'Flor de Glicínia',k:'藤',d:'Lilás suave e formas arredondadas. A flor que afasta os onis.',pad:'Sete tesouros (shippō)'},
  {id:'pergaminho',nome:'Pergaminho Antigo',k:'巻',d:'Papel envelhecido, molduras duplas e serifa clássica.',pad:'Casco de tartaruga (kikkō)'},
  {id:'fofo',nome:'Sakura Fofinho',k:'桜',d:'Rosa, florzinhas de sakura e estrelinhas, cantos bem redondos e letras gordinhas.',pad:'Sakuras e estrelinhas'},
- {id:'yozakura',nome:'Sakura Noturno',k:'星',d:'O Sakura Fofinho de noite: ameixa escuro, rosa neon, sakuras e estrelinhas.',pad:'Sakuras e estrelinhas'},
+ {id:'yozakura',nome:'Noite Rosa',k:'兎',d:'Preto com rosa neon brilhando, letra de terminal, coraçõezinhos em pixel e margaridas.',pad:'Corações em pixel e margaridas'},
  {id:'contraste',nome:'Alto contraste',k:'視',d:'Preto, branco e amarelo, bordas grossas e sem padrões. Para leitura fácil.',pad:'Sem padrão'},
 ];
 const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'washi';
