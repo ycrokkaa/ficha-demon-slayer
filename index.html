@@ -6,12 +6,12 @@
 <title>Ficha Caçadores & Demônios</title>
 <meta name="claude:search" content="Ficha de personagem automatizada para Caçadores & Demônios, suplemento de Feiticeiros & Maldições. Calcula atributos, perícias, testes de resistência, vida, PE, Defesa, ataques e custos das formas de respiração, com despertares e treinamentos que mudam os números sozinhos. Escolha dons, habilidades, talentos e formas de respiração do livro e eles entram na ficha. Visual de papel washi com tinta preta e vermelho de lâmina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ficha de mesa, direta; consulta rápida no meio do combate
    IDEA: registro do Esquadrão de Caçadores: papel washi, tinta sumi, faixa com ondas seigaiha, vermelho de lâmina
    PICTURE: a própria ficha; cabeçalho escuro com ondas e os números vitais grandes logo abaixo
-   COLOUR and TYPE: washi #f3efe6 / sumi #141414 / vermelho #b3202a / índigo #23395b; Dela Gothic One + Zen Kaku Gothic New
+   COLOUR and TYPE: washi #f3efe6 / sumi #141414 / vermelho #b3202a / índigo #23395b; Kaisei Tokumin (títulos em serifa de pincel) + Zen Kaku Gothic New
    LAYOUT: abas; grade de painéis que vira uma coluna abaixo de 760px */
 :root{color-scheme:light dark;
 --bg:light-dark(#f3efe6,#0e0f12);--paper:light-dark(#fffdf8,#181a1f);--ink:light-dark(#141414,#ece8df);
@@ -20,7 +20,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Kaisei Tokumin",serif;font-weight:800;line-height:1.05;margin:0}
 h2{font-size:20px;margin-bottom:10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 h2 small{font-family:"Zen Kaku Gothic New";font-size:13px;color:var(--mute);font-weight:500}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -39,7 +39,9 @@ header>*:not(.waves){position:relative}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .brand{display:flex;gap:12px;align-items:center}
 .brand svg{width:46px;height:46px;flex:none}
-.brand h1{font-size:clamp(20px,3vw,28px)}
+.brand h1{font-size:clamp(22px,3.4vw,34px);letter-spacing:.02em;text-transform:uppercase;text-shadow:2px 2px 0 #b3202a}
+.brand h1 .amp{color:#b3202a;text-shadow:none}
+.kanji{font-family:"Yuji Syuku",serif;color:#b3202a;writing-mode:vertical-rl;font-size:20px;line-height:1;letter-spacing:.1em;opacity:.9}
 .brand p{margin:0;font-size:13px;opacity:.75}
 .chars{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chars select{background:#0000;color:inherit;border-color:#ffffff55;max-width:220px}
@@ -47,6 +49,7 @@ header>*:not(.waves){position:relative}
 .chars button{background:#0000;color:inherit;border-color:#ffffff55}
 #acct{display:flex;gap:8px;align-items:center;color:#f3efe6;font-size:14px}
 #acct img{width:28px;height:28px;border-radius:50%;border:2px solid #f3efe6}
+button.danger{background:#b3202a!important;color:#fff!important;border-color:#b3202a!important}
 #status{font-size:13px;opacity:.8;white-space:nowrap}
 nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
 nav a{flex:none;color:inherit;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;white-space:nowrap;opacity:.75;font-weight:500}
@@ -63,7 +66,7 @@ label>input,label>select,label>textarea{margin-top:3px;color:var(--ink)}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);font-weight:400}
 .vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .vit{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--paper)}
-.vit .big{font-family:"Dela Gothic One";font-size:clamp(28px,4vw,40px);line-height:1}
+.vit .big{font-family:"Kaisei Tokumin";font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1}
 .vit .big small{font-size:.45em;color:var(--mute)}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--red);transition:width .3s}
@@ -75,13 +78,13 @@ table{width:100%;border-collapse:collapse}
 th{font-size:12px;color:var(--mute);text-align:left;font-weight:500;padding:4px}
 td{padding:3px 4px;border-top:1px solid var(--line);vertical-align:middle}
 td.n,th.n{text-align:right;white-space:nowrap}
-td.tot{font-family:"Dela Gothic One";font-size:18px;text-align:right;white-space:nowrap}
+td.tot{font-family:"Kaisei Tokumin";font-weight:800;font-size:18px;text-align:right;white-space:nowrap}
 td input[type=number]{width:62px}
 td select{padding:3px;width:76px}
 .attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .attr{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-.attr b{display:block;font-family:"Dela Gothic One";font-size:13px}
-.attr .mod{font-family:"Dela Gothic One";font-size:34px;line-height:1.1}
+.attr b{display:block;font-family:"Kaisei Tokumin";font-weight:800;font-size:13px}
+.attr .mod{font-family:"Kaisei Tokumin";font-weight:800;font-size:34px;line-height:1.1}
 .attr .val{font-size:13px;color:var(--mute)}
 .attr .ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
 .attr .ins label{font-size:11px}
@@ -90,7 +93,7 @@ td select{padding:3px;width:76px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .stat>span{font-size:12px;color:var(--mute);display:block}
-.stat b{font-family:"Dela Gothic One";font-size:24px;font-weight:400;display:block}
+.stat b{font-family:"Kaisei Tokumin";font-size:24px;font-weight:800;display:block}
 .stat input,.stat select{margin-top:4px;padding:3px 6px;font-size:14px}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute);white-space:nowrap}
 .tag.red{border-color:var(--red);color:var(--red)}
@@ -103,18 +106,38 @@ td select{padding:3px;width:76px}
 .card>summary b{flex:1 1 200px}
 .card .body{padding:0 12px 12px;white-space:pre-line;font-size:15px}
 .card.have{border-color:var(--red)}
+/* início */
+.home{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hero{position:relative;overflow:hidden;border-radius:14px;padding:28px clamp(16px,4vw,40px);background:#141414;color:#f3efe6;border:2px solid #b3202a}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#ffffff08 0 25%,transparent 0 50%) 0 0/36px 36px;pointer-events:none}
+.hero h2{font-size:clamp(30px,6vw,58px);text-transform:uppercase;letter-spacing:.02em;text-shadow:3px 3px 0 #b3202a;display:block}
+.hero .amp{color:#b3202a;text-shadow:none}
+.hero p{opacity:.85;margin:8px 0 18px}
+.hkanji{position:absolute;right:clamp(10px,4vw,40px);top:10px;font:clamp(60px,12vw,140px)/1 "Yuji Syuku",serif;color:#b3202a;opacity:.28;pointer-events:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;position:relative;z-index:1}
+.choice{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:16px 18px;border-radius:12px;background:#b3202a;color:#fff;box-shadow:0 4px 0 #6d1016;transition:transform .12s}
+.choice.ind{background:#23395b;box-shadow:0 4px 0 #101b2c}
+.choice:hover{transform:translateY(-2px)}.choice:focus-visible{outline:3px solid #d9b45a;outline-offset:3px}
+.choice .ck{grid-row:span 2;font:40px/1 "Yuji Syuku",serif;width:56px;height:56px;display:grid;place-items:center;border:2px solid #ffffff88;border-radius:50%}
+.choice b{font:800 22px/1.1 "Kaisei Tokumin",serif}.choice small{opacity:.9;font-size:14px}
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fc{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+.fc.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.fcimg{width:70px;height:92px;flex:none;border-radius:6px;overflow:hidden;background:repeating-conic-gradient(#141414 0 25%,#2e6b4f 0 50%) 0 0/14px 14px;display:grid;place-items:center;border:2px solid #d9b45a}
+.fcimg img{width:100%;height:100%;object-fit:cover}.fcimg span{font:30px/1 "Yuji Syuku",serif;color:#f3efe6}
+.fcb{display:flex;flex-direction:column;gap:2px;min-width:0}.fcb b{font:800 18px/1.15 "Kaisei Tokumin",serif}.fcb small{color:var(--mute);font-size:13px}
 /* campanhas e escudo */
 .pjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pj{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:12px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
 .pjh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.pjh b{font:17px/1.1 "Dela Gothic One",system-ui}
+.pjh b{font:800 17px/1.1 "Kaisei Tokumin",system-ui}
 .pjv{display:flex;justify-content:space-between;font-size:14px}.pjv b{font-variant-numeric:tabular-nums}
 .pjs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.pjs b{color:var(--ink)}
 .code{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px dashed var(--red);border-radius:10px;background:var(--redbg)}
 .code span{font-weight:700;font-size:13px}.code code{flex:1 1 260px;word-break:break-all;font-size:13px}
 .shield{border-top:4px solid var(--ind)}
 table.ini{width:100%;margin-top:10px}table.ini td input{width:100%}table.ini td:first-child input{width:64px}
-.gfcd{font:28px/1.1 "Dela Gothic One",system-ui;margin:12px 0 4px}.gfcd b{color:var(--red)}
+.gfcd{font:800 28px/1.1 "Kaisei Tokumin",system-ui;margin:12px 0 4px}.gfcd b{color:var(--red)}
 h3.cg{font-size:15px;margin:12px 0 6px;color:var(--k)}h3.cg:first-child{margin-top:0}
 dl.conds{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px}
 dl.conds dt{font-weight:700}dl.conds dd{margin:0;color:var(--ink)}
@@ -127,10 +150,10 @@ ul.joga{margin:6px 0 0;padding-left:18px}ul.joga li{margin:4px 0}
 .hab[open]{box-shadow:0 6px 20px light-dark(#0000001f,#0008)}
 .hab>summary{position:relative;list-style:none;cursor:pointer;padding:12px 12px 12px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
 .hab>summary::-webkit-details-marker{display:none}
-.seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:light-dark(#fff,#111);font:15px/1 "Dela Gothic One",system-ui;text-align:center;flex:none;grid-row:span 2}
+.seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:light-dark(#fff,#111);font:800 15px/1 "Kaisei Tokumin",system-ui;text-align:center;flex:none;grid-row:span 2}
 .seal small{display:block;font:700 8px/1 "Zen Kaku Gothic New",system-ui;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .ht{display:flex;flex-direction:column;gap:2px}
-.ht b{font:17px/1.15 "Dela Gothic One",system-ui;letter-spacing:.01em}
+.ht b{font:800 17px/1.15 "Kaisei Tokumin",system-ui;letter-spacing:.01em}
 .hsub{color:var(--mute);font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hab[open] .hsub{display:none}
 .chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:2/4;align-items:center}
@@ -164,14 +187,23 @@ ul.joga{margin:6px 0 0;padding-left:18px}ul.joga li{margin:4px 0}
 @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}}
 .counts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .count{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
-.count b{font-family:"Dela Gothic One";font-weight:400}
+.count b{font-family:"Kaisei Tokumin";font-weight:800}
 .count.over{border-color:var(--red);color:var(--red)}
 .toggles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
 .tog{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .tog.on{border-color:var(--red);background:var(--redbg)}
 .tog small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .dots{display:flex;gap:6px;align-items:center}
-.portrait{width:100%;aspect-ratio:3/4;max-height:340px;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;overflow:hidden;background:var(--field);color:var(--mute);font-size:14px;text-align:center;cursor:pointer}
+.frame{position:relative;padding:16px;border-radius:6px;background:
+  repeating-conic-gradient(#141414 0 25%,#2e6b4f 0 50%) 0 0/16px 16px;box-shadow:0 0 0 3px #b3202a,0 8px 24px #0005}
+.frame::before{content:"";position:absolute;inset:7px;border:2px solid #d9b45a;border-radius:3px;pointer-events:none;z-index:1}
+.frame .tsuba{position:absolute;z-index:2;width:30px;height:30px;border-radius:50%;background:#141414;border:3px solid #d9b45a;box-shadow:0 0 0 2px #b3202a}
+.frame .tsuba.a{top:-10px;left:-10px}.frame .tsuba.b{top:-10px;right:-10px}.frame .tsuba.c{bottom:-10px;left:-10px}.frame .tsuba.d{bottom:-10px;right:-10px}
+.plate{margin-top:12px;text-align:center;background:#141414;color:#f3efe6;border:2px solid #d9b45a;border-radius:4px;padding:8px 10px;position:relative}
+.plate b{display:block;font:800 22px/1.1 "Kaisei Tokumin",serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:2px 2px 0 #b3202a;word-break:break-word}
+.plate small{display:block;font-size:12px;color:#d9b45a;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.plate .hanko{position:absolute;top:-14px;right:-10px;width:44px;height:44px;border-radius:6px;background:#b3202a;color:#f3efe6;display:grid;place-items:center;font:20px/1 "Yuji Syuku",serif;transform:rotate(8deg);box-shadow:0 2px 6px #0006}
+.portrait{width:100%;aspect-ratio:3/4;max-height:340px;border:0;border-radius:2px;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--field);color:var(--mute);font-size:14px;text-align:center;cursor:pointer}
 .portrait img{width:100%;height:100%;object-fit:cover}
 .scroll{overflow-x:auto}
 .del{border:none;background:none;color:var(--mute);min-height:32px;padding:2px 6px;font-size:18px}
@@ -189,19 +221,20 @@ dialog::backdrop{background:#0008}
   <div class="top">
     <div class="brand">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#b3202a"/><path d="M10 34 L36 10" stroke="#f3efe6" stroke-width="4" stroke-linecap="round"/><path d="M14 38 l-4-4 M33 13 l4 -4" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="21" fill="none" stroke="#f3efe6" stroke-width="2"/></svg>
-      <div><h1>Caçadores & Demônios</h1><p>Ficha automatizada · suplemento 0.1c de Feiticeiros & Maldições</p></div>
+      <span class="kanji" aria-hidden="true">鬼殺隊</span><div><h1>Caçadores <span class="amp">&</span> Demônios</h1><p>Ficha automatizada · suplemento 0.1c de Feiticeiros & Maldições</p></div>
     </div>
     <div class="chars">
       <select id="charSel" aria-label="Personagem"></select>
       <button class="sm" id="bNew">Nova</button>
       <button class="sm" id="bDup">Duplicar</button>
       <button class="sm" id="bIO">Exportar / importar</button>
+      <button class="sm" id="bDelTop" title="Excluir a ficha aberta">Excluir</button>
       <span id="status">carregando…</span>
       <span id="acct" class="hidden"></span>
     </div>
   </div>
   <nav id="nav">
-    <a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#respiracoes">Respirações e Kekkijutsu</a><a href="#treinamentos">Treinamentos</a><a href="#registro">Registro e inventário</a><a href="#campanhas">Campanhas</a>
+    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#respiracoes">Respirações e Kekkijutsu</a><a href="#treinamentos">Treinamentos</a><a href="#registro">Registro e inventário</a><a href="#campanhas">Campanhas</a>
   </nav>
 </header>
 <main id="main"><p class="muted">Carregando o livro…</p></main>
@@ -223,7 +256,7 @@ dialog::backdrop{background:#0008}
   </div>
   <label>Ou cole o texto de uma ficha<textarea id="tImp" placeholder="{ ... }"></textarea></label>
   <div class="row" style="margin-top:10px;justify-content:space-between">
-    <button class="ghost" id="bDel">Apagar esta ficha</button>
+    <button class="ghost" id="bDel">Excluir esta ficha</button>
     <span class="row"><button class="ghost" id="bClose">Fechar</button><button class="pri" id="bImp">Importar texto</button></span>
   </div>
   <p id="ioMsg" class="note"></p>
@@ -470,11 +503,11 @@ function refreshChars(){const fs=fichas();if(!fs.find(f=>f.id===S.id))fs.push(S)
 
 /* ================= RENDER ================= */
 let C={};
-const route=()=>(location.hash||'#ficha').slice(1);
+const route=()=>(location.hash||'#inicio').slice(1);
 function render(){
   C=calc(S);const r=route();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
-  $('#main').innerHTML=({ficha:vFicha,habilidades:vHabs,respiracoes:vResp,treinamentos:vTrein,registro:vReg,campanhas:vCamp}[r]||vFicha)();
+  $('#main').innerHTML=({ficha:vFicha,habilidades:vHabs,respiracoes:vResp,treinamentos:vTrein,registro:vReg,campanhas:vCamp,inicio:vHome}[r]||vHome)();
   if(r==='campanhas')enterCamp();else campTimer(false);
   if(r==='habilidades')renderCatalog();
   upd();
@@ -516,7 +549,9 @@ function vFicha(){
       <p class="warn" data-show="overN">Nível acima do limite (${cv('nivMax',C.nivMax)}) para ${C.cacador?'Caçadores de Oni (10; 15 com o Treinamento Hashira concluído)':'Onis (15; 20 com Conquistar o Sol)'}.</p></div>
   </section>
   <section class="p c4"><h2>Retrato</h2>
-    <label class="portrait" for="fImg">${S.imagem?`<img src="${esc(S.imagem)}" alt="Retrato do personagem">`:'Toque para escolher uma imagem'}</label>
+    <div class="frame"><span class="tsuba a"></span><span class="tsuba b"></span><span class="tsuba c"></span><span class="tsuba d"></span>
+    <label class="portrait" for="fImg">${S.imagem?`<img src="${esc(S.imagem)}" alt="Retrato do personagem">`:'Toque para escolher uma imagem'}</label></div>
+    <div class="plate"><span class="hanko" aria-hidden="true">${C.cacador?'滅':'鬼'}</span><b>${esc(S.nome||'Sem nome')}</b><small>${esc([S.patente,C.cacador?'Caçador de Oni':'Oni'].filter(Boolean).join(' · '))}</small></div>
     <input type="file" id="fImg" accept="image/*" class="hidden">${S.imagem?'<button class="sm ghost" data-act="rmImg" style="margin-top:6px">Remover imagem</button>':''}</section>
 
   <section class="c12 vitals">
@@ -941,6 +976,30 @@ async function handleInvite(){
 }
 (()=>{const p=new URLSearchParams(location.search);const c=p.get('campanha');if(c&&isUuid(c)){localStorage.setItem('cd-convite',c);p.delete('campanha');const q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}})();
 
+
+/* ================= INÍCIO ================= */
+function vHome(){
+  const fs=fichas();if(!fs.find(f=>f.id===S.id)&&S.updated)fs.push(S);
+  fs.sort((a,b)=>(b.updated||0)-(a.updated||0));
+  const cards=fs.map(f=>{const r=calcOf(f);if(!r)return '';const {s,c}=r;
+    return `<article class="fc ${s.id===S.id?'on':''}"><div class="fcimg">${s.imagem?`<img src="${esc(s.imagem)}" alt="">`:`<span>${c.cacador?'滅':'鬼'}</span>`}</div>
+      <div class="fcb"><b>${esc(s.nome||'Sem nome')}</b><small>${esc(s.classes.map(x=>x.esp+' '+x.nivel).join(' / '))}</small>
+      <small>PV ${c.pvAtual}/${c.pvMax} · PE ${c.peAtual}/${c.peMax}${s.campId&&CINFO[s.campId]?' · '+esc(CINFO[s.campId].nome):''}</small>
+      <div class="row" style="gap:6px;margin-top:8px"><button class="sm pri" data-act="hAbrir" data-id="${esc(s.id)}">Abrir</button><button class="sm ghost" data-act="hDel" data-id="${esc(s.id)}" data-nome="${esc(s.nome||'ficha')}">Excluir</button></div></div></article>`}).join('');
+  const login=supaOn()&&!RB;
+  return `<div class="home">
+  <section class="hero"><span class="hkanji" aria-hidden="true">鬼滅</span>
+    <h2>Caçadores <span class="amp">&</span> Demônios</h2><p>Monte sua ficha automatizada ou reúna sua mesa numa campanha.</p>
+    <div class="choices">
+      <button class="choice" data-act="hNova"><span class="ck" aria-hidden="true">刀</span><b>Criar ficha</b><small>Atributos, vida, PE e habilidades calculados sozinhos.</small></button>
+      <button class="choice ind" data-act="hCamp"><span class="ck" aria-hidden="true">隊</span><b>Criar campanha</b><small>Você vira o mestre, convida por link e tem o escudo.</small></button>
+    </div>
+    ${login?`<p class="note" style="margin-top:14px">Entre com o Google para salvar na sua conta e usar campanhas. <button class="sm pri" id="bIn">Entrar com Google</button></p>`:''}</section>
+  <section class="p"><h2>Minhas fichas <small>${fs.length}</small></h2>
+    ${cards?`<div class="fcgrid">${cards}</div>`:'<p class="note">Nenhuma ficha ainda. Toque em Criar ficha.</p>'}</section>
+  </div>`;
+}
+
 /* ================= EVENTOS ================= */
 const main=$('#main');
 const setEsc=(p,v)=>{const k=p.split('.');let o=ESC;while(k.length>1)o=o[k.shift()];o[k[0]]=v;escSave()};
@@ -952,7 +1011,11 @@ main.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.esc==='rodada'||t.dataset.esc==='sol')render();
   if(t.id==='campSel'){ESC.camp=t.value;escSave();CAMP_FICHAS=[];campMsg='';render()}});
 main.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(!/^(esc|camp)/.test(a))return;e.preventDefault();
+  if(!/^(esc|camp|h[A-Z])/.test(a))return;e.preventDefault();
+  if(a==='hNova'){await saveNow();S=blank();queueSave();refreshChars();location.hash='#ficha';return}
+  if(a==='hCamp'){location.hash='#campanhas';return}
+  if(a==='hAbrir'){const id=b.dataset.id;if(id!==S.id){await saveNow();const f=loadLocal().fichas[id];if(f){S=migrate(f);const all=loadLocal();all.atual=S.id;saveLocal(all)}}refreshChars();location.hash='#ficha';return}
+  if(a==='hDel'){armDel(b,'Confirmar',()=>delFicha(b.dataset.id));return}
   if(a==='escProx'){ESC.rodada=(+ESC.rodada||0)+1;escSave();render()}
   else if(a==='escReset'){ESC.rodada=1;ESC.tent=0;ESC.lista=ESC.lista.filter(x=>x.pj).map(x=>({...x,o:''}));escSave();render()}
   else if(a==='escAdd'){ESC.lista.push({n:'Oni',v:0,o:''});escSave();render()}
@@ -976,7 +1039,7 @@ main.addEventListener('input',e=>{
   if(/^classes\.\d+\.esp$/.test(p)){S.classes.forEach(c=>{if(!ESP[c.esp].chave.includes(c.chave))c.chave=ESP[c.esp].chave[0]})}
   queueSave();
   if(t.dataset.r!==undefined&&t.dataset.r!=='names'){const sc=scrollY;render();scrollTo(0,sc)}else upd();
-  if(t.dataset.r==='names')refreshChars();
+  if(t.dataset.r==='names'){refreshChars();const pb=document.querySelector('.plate b');if(pb)pb.textContent=S.nome||'Sem nome'}
 });
 main.addEventListener('change',e=>{const t=e.target;
   if(t.id==='fcat'){F.cat=t.value;lim=60;renderCatalog()}else if(t.id==='flvl'){F.lvl=t.value;renderCatalog()}else if(t.id==='fonly'){F.only=t.checked;renderCatalog()}
@@ -1012,7 +1075,7 @@ function loadImg(file){const img=new Image(),url=URL.createObjectURL(file);
   img.onerror=()=>status('imagem inválida');img.src=url}
 addEventListener('hashchange',render);
 $('#charSel').addEventListener('change',e=>{const f=loadLocal().fichas?.[e.target.value];if(f){saveNow();S=migrate(f);const all=loadLocal();all.atual=S.id;saveLocal(all);render();refreshChars()}});
-$('#bNew').addEventListener('click',()=>{saveNow();S=blank();queueSave();render();refreshChars()});
+$('#bNew').addEventListener('click',()=>{saveNow();S=blank();queueSave();if(route()!=='ficha')location.hash='#ficha';else render();refreshChars()});
 $('#bDup').addEventListener('click',()=>{saveNow();const c=JSON.parse(JSON.stringify(S));c.id=uid();c.nome=(S.nome||'Ficha')+' (cópia)';S=c;queueSave();render()});
 const dlg=$('#dlgIO');
 $('#bIO').addEventListener('click',()=>{$('#ioMsg').textContent='';$('#tImp').value='';dlg.showModal()});
@@ -1021,13 +1084,13 @@ $('#bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 function importText(t){try{const f=JSON.parse(t);if(!f||!f.atributos||!f.classes)throw 0;f.id=uid();f.updated=Date.now();S=migrate(f);saveNow();render();dlg.close()}catch(e){$('#ioMsg').textContent='Esse texto não parece uma ficha deste site.'}}
 $('#bImp').addEventListener('click',()=>importText($('#tImp').value));
 $('#fImp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importText(r.result);r.readAsText(f)});
-let delArm=false;
-$('#bDel').addEventListener('click',()=>{
-  if(!delArm){delArm=true;$('#bDel').textContent='Toque de novo para apagar “'+(S.nome||'ficha')+'”';setTimeout(()=>{delArm=false;$('#bDel').textContent='Apagar esta ficha'},4000);return}
-  delArm=false;$('#bDel').textContent='Apagar esta ficha';
-  const all=loadLocal();delete (all.fichas||{})[S.id];
-  if(RB)RB.del(S).catch(()=>{});
-  const rest=Object.values(all.fichas||{});S=rest[0]?migrate(rest[0]):blank();all.atual=S.id;saveLocal(all);dlg.close();render();refreshChars();status('ficha apagada')});
+function delFicha(id){const all=loadLocal();all.fichas=all.fichas||{};const f=all.fichas[id]||(S.id===id?S:null);if(!f)return;
+  delete all.fichas[id];if(RB)RB.del(f).catch(()=>{});
+  if(S.id===id){const rest=Object.values(all.fichas);S=rest[0]?migrate(rest[0]):blank();all.atual=S.id}
+  saveLocal(all);render();refreshChars();status('ficha “'+(f.nome||'sem nome')+'” excluída')}
+function armDel(b,label,go){if(b.dataset.armed){delete b.dataset.armed;go();return}b.dataset.armed='1';const old=b.textContent;b.textContent=label;b.classList.add('danger');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=old;b.classList.remove('danger')}},4000)}
+$('#bDel').addEventListener('click',e=>armDel(e.currentTarget,'Toque de novo para excluir “'+(S.nome||'ficha')+'”',()=>{dlg.close();delFicha(S.id)}));
+$('#bDelTop').addEventListener('click',e=>armDel(e.currentTarget,'Confirmar exclusão',()=>delFicha(S.id)));
 document.addEventListener('click',e=>{const id=e.target.id;
   if(id==='bIn'||id==='bIn2')loginGoogle();
   else if(id==='bOut')logout();
