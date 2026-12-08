@@ -221,6 +221,17 @@ td.over input{border-color:var(--red);background:var(--redbg)}
 .lchip.falta small{color:var(--ink)}
 .lchip.over{border-left-color:var(--red);background:var(--redbg)}
 .lchip.over small{color:var(--red);font-weight:700}
+table.gt{font-size:14px;margin:6px 0 10px}
+table.gt th{background:color-mix(in srgb,var(--bg) 60%,var(--paper));padding:6px 8px}
+table.gt td{padding:5px 8px}
+table.gt td.g0{font-weight:700;white-space:nowrap}
+table.gt tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.body.guia{white-space:normal}
+.body.guia h4{margin:12px 0 4px;font-family:var(--display);font-size:15px}
+.body.guia ul,.body.guia ol{padding-left:20px;margin:6px 0}
+.body.guia li{margin:3px 0}
+.gref{font-size:13px;border-left:3px solid var(--gold);padding:4px 10px;background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:4px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 details.regra{margin-top:10px;border:1px dashed var(--line);border-radius:var(--r1,10px);padding:6px 12px}
 details.regra summary{cursor:pointer;font-weight:700}
 details.regra ul{margin:8px 0 4px;padding-left:20px;font-size:14px}
@@ -364,7 +375,7 @@ dialog::backdrop{background:#0008}
     </div>
   </div>
   <nav id="nav">
-    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#respiracoes">Respirações e Kekkijutsu</a><a href="#treinamentos">Treinamentos</a><a href="#registro">Registro e inventário</a><a href="#campanhas">Campanhas</a><a href="#temas">Temas</a>
+    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#respiracoes">Respirações e Kekkijutsu</a><a href="#treinamentos">Treinamentos</a><a href="#registro">Registro e inventário</a><a href="#guia">Guia</a><a href="#campanhas">Campanhas</a><a href="#temas">Temas</a>
   </nav>
 </header>
 <main id="main"><p class="muted">Carregando o livro…</p></main>
@@ -662,7 +673,7 @@ const route=()=>(location.hash||'#inicio').slice(1);
 function render(){
   C=calc(S);const r=route();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
-  $('#main').innerHTML=({ficha:vFicha,habilidades:vHabs,respiracoes:vResp,treinamentos:vTrein,registro:vReg,campanhas:vCamp,inicio:vHome,temas:vTemas}[r]||vHome)();
+  $('#main').innerHTML=({ficha:vFicha,habilidades:vHabs,respiracoes:vResp,treinamentos:vTrein,registro:vReg,campanhas:vCamp,inicio:vHome,temas:vTemas,guia:vGuia}[r]||vHome)();
   if(r==='campanhas')enterCamp();else campTimer(false);
   if(r==='habilidades')renderCatalog();
   upd();
@@ -932,6 +943,7 @@ function vResp(){
     ${S.resp.formas.length?'':'<p class="note">Nenhuma forma ainda. Escolha abaixo ou crie uma.</p>'}
     <button class="sm ghost" data-act="addForma" style="margin-top:8px">+ Forma avulsa</button></section>
   <section class="p c12"><h2>Minhas respirações <small>crie o estilo e as formas dele</small></h2>
+    <p class="note">Não sabe quanto custa ou quanto dano dar? <button class="sm ghost" data-act="irGuia">Abrir o guia de criação</button> tem a régua de custo das formas do livro e tabelas de dano, condições, cura e RD.</p>
     <div class="list">${S.resp.proprias.map((r,ri)=>rpCard(r,ri,pr)).join('')||'<p class="note">Você ainda não criou nenhuma respiração. Ela fica salva nesta ficha e aparece na lista de respiração principal.</p>'}</div>
     <button class="sm pri" data-act="rpNova" style="margin-top:8px">+ Criar minha respiração</button>
     <datalist id="dlAcao">${ACOES.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dlAlvo">${ALVOS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></section>
@@ -1184,6 +1196,90 @@ function vHome(){
 }
 
 
+/* ================= GUIA ================= */
+const GF={q:'',cat:''};
+const GCAT=[['resp','Respiração','esp'],['dano','Dano','desp'],['cond','Condições','ori'],['cura','Cura','tal'],['def','Defesa e RD','dom'],['ini','Inimigos','oni']];
+const gt=(head,rows)=>`<div class="scroll"><table class="gt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?'':' class="g0"'}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const NIVF=['Nível 0','Nível 1','Nível 2','Nível 3','Nível 4','Nível 5','Técnica Máxima'];
+const aux=(vals)=>gt(['Nível','Imediata','Duradoura','Sustentada'],vals.map((v,i)=>[NIVF[i],...v]).filter(r=>r.slice(1).some(x=>x!=='–')));
+const REF='<p class="gref">Referência do F&M. O C&D diz que respirações não têm ligação com Feitiços, então use estes números como régua de equilíbrio e combine com o Narrador.</p>';
+function reguaFormas(){const g={};DATA.resp.forEach(s=>s.formas.forEach(f=>{if(f.extra||f.pe==null)return;(g[f.pe]=g[f.pe]||[]).push({a:f.acao,s:s.n.replace('Respiração ',''),n:f.n.replace(/^[^:]*:\s*/,'')})}));
+  return gt(['PE','Formas','Ações','Exemplos'],Object.keys(g).map(Number).sort((a,b)=>a-b).map(k=>{const L=g[k],ac={};L.forEach(x=>{const a=x.a.replace(/^Ação /,'').replace('Completo','Completa');ac[a]=(ac[a]||0)+1});
+    return [`<b>${k}</b>`,L.length,esc(Object.entries(ac).map(([a,n])=>n>1?a+' ×'+n:a).join(', ')),esc(L.slice(0,3).map(x=>x.n+' ('+x.s+')').join(' · '))+(L.length>3?' …':'')]}))}
+function guiaItens(){const nForm=DATA.resp.reduce((a,s)=>a+s.formas.filter(f=>!f.extra).length,0);return [
+{c:'resp',t:'Como conseguir ou criar uma respiração',f:'C&D p. 56',h:`<ul><li>Há dois caminhos: aprender um estilo com um Hashira ou mestre do estilo, ou <b>criar o seu próprio</b> com a tutoria de um Hashira ou mestre.</li>
+<li>Só o Narrador dá formas, seja no começo ou durante a campanha. Ao aprender um estilo você recebe pelo menos uma forma.</li>
+<li>Toda forma tem: <b>Ação</b> (de Completa até Livre; Comum e Completa contam como a ação Atacar), <b>Movimentação</b> (quanto você pode ou deve andar até o alvo antes), <b>Alvo ou Área</b>, <b>Custo</b> em PE e <b>Descrição</b>, que é a parte mais importante.</li>
+<li>Alguns estilos só funcionam com certas armas, declaradas no começo do estilo.</li></ul>
+<p><button class="sm pri" data-act="irResp">Abrir Minhas respirações</button></p>`},
+{c:'resp',t:'Níveis das formas e treinamento',f:'C&D p. 56 e 42',h:`<ul><li>Cada forma tem níveis de 1 a 4. Ela sobe com treinamento ou, se o Narrador permitir, por uma cena marcante. Cada nível traz um efeito novo.</li></ul>
+${gt(['Treinamento de Forma','Compare INT ou SAB contra'],[['Aprender forma nova da principal','20'],['Subir para o nível 2','25'],['Subir para o nível 3','35'],['Subir para o nível 4','50'],['Forma de outra respiração, com um mestre (os dois testam)','25'],['Subir forma secundária para o nível 2, com mestre','35 (máximo nível 2)']])}
+<p class="note">A cada nível aprendido você perde os bônus de Fortificar-se acumulados para o próximo.</p>`},
+{c:'resp',t:'Respiração principal e secundárias',f:'C&D p. 57',h:`<ul><li>Ao receber a primeira forma, declare se aquela é sua respiração principal. Ela define a cor da sua Nichirin e pode ser declarada já na criação, mesmo sem forma.</li>
+<li>Formas de outras respirações viram <b>secundárias</b>. Você pode ter secundárias até a metade do mod. de INT (mínimo 0).</li>
+<li>Toda forma secundária custa <b>+1 PE</b>.</li></ul>`},
+{c:'resp',t:'Usando uma forma em combate',f:'C&D p. 56',h:`<ul><li>Enquanto a forma dura, você recebe <b>+2 em todos os atributos físicos</b>.</li>
+<li>Efeitos com CD usam a sua <b>CD de especialização</b>.</li>
+<li>Quando a forma pede jogada de ataque, use o ataque corpo a corpo ou à distância da arma. Essa rolagem não é um ataque extra: ela só compara com a Defesa para aplicar os efeitos.</li></ul>`},
+{c:'resp',t:'Régua de custo das formas do livro',f:'Montada das '+nForm+' formas do C&D',h:`<p>Quanto custam as formas que já existem. Para equilibrar uma forma sua, compare com as do livro de mesmo custo e mesma ação.</p>${reguaFormas()}`},
+{c:'resp',t:'Roteiro para montar uma forma (sugestão)',f:'Sugestão, não é regra',h:`<ol><li>Escolha a ação e o custo olhando a régua de custo acima. Ação Completa e custo alto andam juntos.</li>
+<li>No efeito base, quase todas as formas do livro fazem <b>um Ataque com um extra</b>: dano fixo, uma condição, movimento ou área.</li>
+<li>Escreva o que muda no <b>Nível 2</b> e no <b>Nível 3</b>. Das ${nForm} formas do livro, quase todas têm esses dois níveis e só poucas têm Nível 4.</li>
+<li>Para o tamanho do extra, use as tabelas de dano adicional, condições e área desta aba como régua.</li>
+<li>Leve para o Narrador. Pelo livro, é ele quem libera as formas.</li></ol>`},
+{c:'dano',t:'Custo em PE por nível de feitiço',f:'F&M p. 199',h:`${REF}${gt(['Nível do feitiço','Custo em PE'],[['0','0'],['1','2'],['2','5'],['3','8'],['4','12'],['5','20']])}
+${gt(['Nível do personagem','Níveis de feitiço liberados'],[['1 a 4','0 e 1'],['5 a 8','até 2'],['9 a 12','até 3'],['13 a 16','até 4'],['17 a 20','até 5']])}<p class="note">Todo feitiço custa pelo menos 1 PE, exceto os de nível 0.</p>`},
+{c:'dano',t:'Dano em alvo único',f:'F&M p. 205',h:`${REF}${gt(['Nível','Com teste de resistência','Com teste de ataque','Alcance'],[['0','1d10 (média 5)','1d10 (média 5)','9 m'],['1','3d8 (14)','4d8 (18)','12 m'],['2','7d8 (31)','8d8 (36)','18 m'],['3','12d8 (54)','14d8 (63)','24 m'],['4','14d10 (77)','16d10 (88)','30 m'],['5','18d12 (116)','20d12 (129)','48 m'],['Máxima','26d12 (169)','28d12 (182)','60 m']])}
+<ul><li>Com TR: no nível 0, passar anula o dano; do nível 1 em diante, passar corta pela metade.</li><li>Com ataque: acertou, dano total; errou, nada.</li><li>Por padrão usa Ação Comum.</li></ul>`},
+{c:'dano',t:'Dano em área ou em vários alvos',f:'F&M p. 206',h:`${REF}${gt(['Nível','Dano (TR para metade)','Área'],[['1','2d8 (média 9)','4,5 m'],['2','4d8 (18)','6 m'],['3','5d12 (32)','9 m'],['4','10d10 (55)','12 m'],['5','12d12 (78)','18 m'],['Máxima','22d10 (120)','24 m']])}
+<ul><li><b>Linha:</b> a área vezes 1,5, com 1,5 m de largura. Ganha +1 dado no nível 1, +2 nos níveis 2 e 3, +4 nos níveis 4 e 5 (fora do limite normal).</li><li>Para alargar a linha: cada 1,5 m de largura custa 4,5 m de comprimento.</li></ul>`},
+{c:'dano',t:'Customizando o dano (trocas e limites)',f:'F&M p. 207',h:`${REF}<p><b>1 dado de dano = +2 de acerto = 6 m de alcance = +1 de CD</b></p>
+<ul><li>Ação Completa: +dados iguais ao nível. Ação Bônus: −(1 + nível) dados. Dano não pode virar Reação.</li>
+<li>Em área: cada 1,5 m de área e 6 m de alcance a menos dão +1 dado (linha: 4,5 m). 12 m de alcance viram 1,5 m de área.</li>
+<li>Limites: no máximo ±(1 + nível) dados, ±(2 × nível) de acerto, ±(1 + nível) de CD. O custo em PE não muda na criação. Mínimo de 1 dado.</li></ul>`},
+{c:'dano',t:'Requisitos para ganhar mais dano',f:'F&M p. 201',h:`${REF}${gt(['Dificuldade do requisito','Bônus'],[['Fácil','+1 dado (ou +2 PE de efeitos)'],['Médio','+2 dados (+4 PE)'],['Difícil','+3 dados (+6 PE)'],['Impossível','+5 dados (+10 PE)']])}
+<ul><li><b>Fácil:</b> algo simples, que até um aliado faz por você.</li><li><b>Médio:</b> pede preparo, como o alvo estar abaixo da metade da vida.</li><li><b>Difícil:</b> preparo elaborado ou algo marcante, como perder um membro.</li><li><b>Impossível:</b> situação extrema ou rara, como um eclipse.</li></ul>`},
+{c:'dano',t:'Dano adicional em ataques',f:'F&M p. 221-222',h:`${REF}<p>O tipo mais parecido com uma forma de respiração, que é um ataque com algo a mais. Os três tipos não se somam.</p>
+<h4>Durante o ataque (multiplica no crítico)</h4>${gt(['Nível','Imediata','Sustentada'],[['0','1d8','1d6'],['1','2d6','1d10'],['2','3d8','2d8'],['3','3d10','3d8'],['4','4d10','3d10'],['5','5d12','4d12'],['Máxima','6d12','5d12']])}
+<h4>Depois do ataque (instância separada)</h4>${gt(['Nível','Imediata','Sustentada'],[['0','1d12','1d8'],['1','2d12','2d6'],['2','3d12','2d12'],['3','4d12','3d12'],['4','5d12','4d12'],['5','7d12','5d12'],['Máxima','9d12','6d12']])}
+<h4>Dano fixo</h4>${gt(['Nível','Imediata','Sustentada'],[['0','+6','+4'],['1','+12','+8'],['2','+21','+15'],['3','+28','+21'],['4','+35','+28'],['5','+50','+35'],['Máxima','+62','+42']])}
+<ul><li>Padrão: Ação Bônus, e o imediato dura uma rodada. Se valer para um ataque só, dobra.</li><li>Como Ação Comum: +nível/2 dados (dano fixo: +2 × nível).</li></ul>`},
+{c:'cond',t:'Colocando condições num ataque',f:'F&M p. 208-210',h:`${REF}${gt(['Condição','Custo em dados','A partir do nível'],[['Fraca','−1 dado','1'],['Média','−3 dados','2'],['Forte','−5 dados','3'],['Extrema','−8 dados','4']])}
+<ul><li>No máximo uma quantidade de condições igual ao nível. Com TR, a condição entra se o alvo falhar; com ataque, o alvo faz um TR ao ser acertado.</li><li>O alvo repete o TR no fim de cada turno dele para sair.</li></ul>
+${gt(['Nível','Fraca','Média','Forte','Extrema'],[['1','1 rodada','–','–','–'],['2','2','1','–','–'],['3','3','2','1','–'],['4','4','3','2','1'],['5','5','4','3','1'],['Máxima','cena','5','4','1']])}
+<dl class="conds"><dt>Fracas</dt><dd>Abalado, Caído, Desorientado, Desprevenido, Sangramento, Sofrendo</dd><dt>Médias</dt><dd>Agarrado, Amedrontado, Condenado, Confuso, Enfeitiçado, Engasgando, Enjoado, Enredado, Envenenado, Lento, Surdo</dd><dt>Fortes</dt><dd>Aterrorizado, Cego, Exposto, Fragilizado, Imóvel</dd><dt>Extremas</dt><dd>Atordoado, Inconsciente, Paralisado, Desmembramento</dd></dl>
+<p class="note">Uma técnica só de condição (sem dano) conta como um nível acima para escolher uma condição e dura +1 rodada (exceto Extrema).</p>`},
+{c:'cond',t:'Sangramento e empurrão',f:'F&M p. 211',h:`${REF}${gt(['Sangramento','Perda de vida'],[['Fraco','2d6'],['Médio','3d8'],['Forte','4d10'],['Extremo','6d10']])}
+<ul><li>O sangramento acaba quando o alvo passa no TR. O extremo só sai com sucesso crítico.</li><li>Dá para criar um efeito contínuo próprio no mesmo molde, trocando a perda de vida por um tipo de dano (queimando, por exemplo).</li><li><b>Empurrar:</b> cada dado a menos empurra 6 m. O alvo faz TR e, se passar, vai só metade.</li></ul>`},
+{c:'cura',t:'Tabela de cura',f:'F&M p. 228',h:`${REF}${gt(['Nível','Alvo único','Vários alvos ou área'],[['1','3d6 (média 10)','2d6 (7)'],['2','6d6 (21)','4d6 (14)'],['3','7d8 (31)','4d10 (22)'],['4','10d10 (55)','7d10 (38)'],['5','16d10 (87)','12d10 (66)'],['Máxima','24d10 (132)','20d10 (99)']])}
+<ul><li>Padrão: Ação Comum. Nível 0 não cura. Usa as mesmas trocas do dano (menos alcance, mais dados).</li><li>No F&M, cura de verdade exige Energia Reversa; sem ela, vira <b>vida temporária</b>. Caçadores do C&D não têm aptidões amaldiçoadas, então combine com o Narrador.</li><li>Curar uma condição: tira dados como se fosse aplicá-la. Curar todas exige nível 5 e −13 dados (e só um Ferimento Complexo).</li></ul>`},
+{c:'def',t:'Duração dos efeitos de suporte',f:'F&M p. 216',h:`${REF}<ul><li><b>Imediata:</b> um ataque ou uma rodada, com o maior valor.</li><li><b>Duradoura:</b> até 1 + nível rodadas. Ajuste: bônus ÷ (rodadas − metade do nível, para cima).</li><li><b>Sustentada:</b> a cena toda, pagando 1 PE por rodada (níveis 0 a 2) ou 2 PE (3 a 5). Só uma por vez.</li><li>As tabelas valem para um alvo. Para mais alvos, divida o bônus.</li></ul>`},
+{c:'def',t:'Aumento de Defesa',f:'F&M p. 218',h:`${REF}${aux([['+1','–','–'],['+2','+1','–'],['+4','+2','+1'],['+6','+4','+2'],['+9','+6','+4'],['Esquiva garantida','+9','+7'],['2 esquivas garantidas','+12','+10']])}
+<ul><li>Padrão: Ação Comum. Imediata como Reação: ×1,5, mas contra um golpe só.</li><li>Como Ação Bônus: −metade do nível.</li></ul>`},
+{c:'def',t:'Redução de Dano (RD)',f:'F&M p. 219',h:`${REF}${aux([['3','2','2'],['5','4','4'],['10','8','7'],['14','11','10'],['18','14','12'],['25','20','18'],['35','27','23']])}
+<ul><li>Vale contra <b>um</b> tipo de dano. Cada tipo extra tira 2 de RD.</li><li>Padrão: Ação Comum. Como Ação Bônus: −nível. Como Reação: dobra, contra um golpe só.</li><li>Troca: cada −2 de Defesa dá +1 de RD (e vice-versa), até 2 × nível.</li></ul>`},
+{c:'def',t:'Bônus em TR, perícias, deslocamento e atributos',f:'F&M p. 219-221',h:`${REF}<h4>TR e perícias (Ação Bônus)</h4>${aux([['+1','–','–'],['+2','+1','–'],['+4','+2','+1'],['+6','+4','+2'],['+9','+6','+4'],['+12','+9','+7'],['Sucesso garantido','+12','+10']])}
+<h4>Deslocamento (Ação Bônus)</h4>${aux([['4,5 m','3 m','3 m'],['6 m','4,5 m','4,5 m'],['9 m','7,5 m','6 m'],['15 m','13,5 m','12 m'],['18 m','16,5 m','15 m'],['21 m','19,5 m','18 m'],['27 m','24 m','21 m']])}
+<h4>Aumento de atributo (Ação Bônus)</h4>${aux([['–','–','–'],['–','–','–'],['–','6 pontos','4 pontos'],['–','8','6'],['–','10','8'],['–','14','12'],['–','18','16']])}
+<p class="note">Atributo: no máximo +nível no mesmo atributo, pode passar do limite natural, nunca de 30.</p>`},
+{c:'ini',t:'ND e força equivalente',f:'C&D p. 99',h:`${gt(['ND','Equivale a'],[['1 a 2','Caçador novato ou Oni recém-transformado'],['3 a 4','Caçador veterano ou Oni de meses'],['5 a 6','Caçador experiente ou Oni de anos'],['7 a 8','Caçador muito experiente ou Lua Inferior 6 a 4'],['9 a 13','Tsuguko, Hashira novo ou Lua Inferior 3 a 1'],['14 a 19','Hashira experiente ou Lua Superior 6 a 4'],['20 a 25','Hashira com Marca ou Despertar, Lua Superior 3 a 1'],['26 a 29','Oni a caminho de Rei Demônio'],['30','Rei Demônio'],['31 a 34','Rei Demônio que conquistou o sol'],['35','Yoriichi']])}
+<ul><li>O bônus de treinamento do inimigo é igual ao dos jogadores no mesmo nível.</li><li>Oni: Regeneração, Características Demoníacas (ND 1, 4, 8 e 12) e Golpe Final (CD no bloco).</li><li>Caçador: Dom e Treinamentos; atributos nunca passam de 20 sem Despertar.</li><li>Movimento base 9 m, +1,5 m por ponto de mod. de DES.</li></ul>`},
+{c:'ini',t:'Inimigos Lacaios (ND 1 a 7)',f:'C&D p. 100',h:`${gt(['ND','Acerto','Dano/ataque','Defesa','Resist. forte','Média','Fraca','PV','CD'],[[1,'+3',4,14,'+5','+1','−1',20,13],[2,'+4',4,15,'+6','+2','+0',25,14],[3,'+5',8,15,'+6','+2','+0',35,14],[4,'+6',8,17,'+8','+4','+2',40,16],[5,'+9',12,18,'+9','+5','+3',50,17],[6,'+10',12,19,'+10','+6','+4',55,18],[7,'+10',16,19,'+10','+6','+4',65,18]])}<p class="note">Regeneração: ND por rodada.</p>`},
+{c:'ini',t:'Inimigos Comuns (ND 1 a 15)',f:'C&D p. 101',h:`${gt(['ND','Acerto','Dano/ataque','Defesa','Resist. forte','Média','Fraca','PV','CD'],[[1,'+7',5,18,'+7','+3','+0',30,15],[2,'+8',8,19,'+8','+4','+1',40,16],[3,'+8',11,19,'+8','+4','+1',40,16],[4,'+10',14,21,'+10','+6','+3',50,18],[5,'+13',17,22,'+11','+7','+4',65,19],[6,'+14',20,23,'+12','+8','+5',65,20],[7,'+14',23,23,'+12','+8','+5',75,20],[8,'+16',26,25,'+13','+9','+6',75,23],[9,'+16',29,26,'+14','+10','+7',90,24],[10,'+17',32,27,'+15','+11','+8',90,25],[11,'+17',35,27,'+15','+11','+8',100,25],[12,'+19',38,29,'+16','+12','+9',100,27],[13,'+19',41,30,'+17','+13','+10',115,28],[14,'+20',44,31,'+18','+14','+11',115,29],[15,'+20',47,31,'+18','+14','+11',125,29]])}
+<ul><li>Regeneração: 2 × ND por rodada.</li><li><b>Incomum</b> (comum reforçado): regeneração 3 × ND, RD igual a metade do ND e vida dobrada.</li></ul>`},
+{c:'ini',t:'Inimigos Desafio (ND 5 a 23)',f:'C&D p. 102',h:`${gt(['ND','Acerto','Dano/ataque','Defesa','Resist. forte','Média','Fraca','PV','CD'],[[5,'+13',17,24,'+13','+9','+6',140,21],[6,'+14',20,25,'+14','+10','+7',140,22],[7,'+14',23,25,'+14','+10','+7',180,22],[8,'+16',26,27,'+15','+11','+8',180,25],[9,'+17',29,28,'+16','+12','+9',240,26],[10,'+18',32,29,'+17','+13','+10',240,27],[11,'+18',35,29,'+17','+13','+10',280,27],[12,'+20',38,31,'+18','+14','+11',280,29],[13,'+21',41,32,'+19','+15','+12',340,30],[14,'+22',44,33,'+20','+16','+13',340,31],[15,'+23',47,33,'+20','+16','+13',380,31],[16,'+25',47,35,'+22','+18','+15',380,33],[17,'+26',47,36,'+23','+19','+16',440,34],[18,'+27',50,37,'+24','+20','+17',440,35],[19,'+28',50,37,'+24','+20','+17',440,36],[20,'+30',50,39,'+26','+22','+19',480,38],[21,'+31',52,40,'+27','+23','+20',540,39],[22,'+32',52,41,'+28','+24','+21',540,40],[23,'+32',52,41,'+28','+24','+21',580,40]])}
+<ul><li>Regeneração: 3 × ND por rodada. RD física igual a metade do ND.</li><li>PE: 4 por ND. Guarda Firme: vida temporária de 2 × ND.</li><li>No máximo 3 ações e 2 ações rápidas, e só 2 artes ou formas por rodada.</li></ul>`},
+]}
+function vGuia(){const q=GF.q.trim().toLowerCase();const it=guiaItens();
+  const L=it.filter(x=>(!GF.cat||x.c===GF.cat)&&(!q||(x.t+' '+x.h.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q)));
+  const kind=c=>(GCAT.find(g=>g[0]===c)||[])[2]||'gen',nome=c=>(GCAT.find(g=>g[0]===c)||[])[1]||'';
+  return `<div class="grid">
+  <section class="p c12"><h2>Guia de criação <small>regras do C&D e tabelas de referência do F&M</small></h2>
+    <p class="note">Para criar respirações, formas e inimigos. O C&D é a fonte principal; quando ele não tem regra, a tabela do Feiticeiros & Maldições aparece marcada como referência.</p>
+    <div class="filters"><label style="flex:2 1 240px">Buscar<input id="gq" value="${esc(GF.q)}" placeholder="ex.: dano fixo, RD, sangramento"></label></div>
+    <div class="gcats" role="group" aria-label="Categorias"><button class="sm ${GF.cat?'ghost':'pri'}" data-act="gCat" data-g="">Tudo</button>${GCAT.map(([c,n])=>`<button class="sm ${GF.cat===c?'pri':'ghost'}" data-act="gCat" data-g="${c}">${n}</button>`).join('')}</div></section>
+  <section class="p c12"><div class="list" id="gList">${L.map(x=>`<details class="hab k-${kind(x.c)}" ${q?'open':''}><summary><span class="seal" aria-hidden="true">${esc(nome(x.c)[0])}</span><span class="ht"><b>${esc(x.t)}</b><span class="hsub">${esc(nome(x.c))}</span></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">${esc(x.f)}</span></span></summary><div class="body guia">${x.h}</div></details>`).join('')||'<p class="note">Nada encontrado.</p>'}</div></section></div>`}
+
 /* ================= TEMAS ================= */
 const TEMAS=[
  {id:'washi',nome:'Papel Washi',k:'紙',d:'Papel claro e tinta sumi com vermelho de lâmina. É o padrão, e pode seguir o claro ou escuro do aparelho.',pad:'Ondas seigaiha'},
@@ -1254,6 +1350,7 @@ main.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
 });
 main.addEventListener('input',e=>{
   const t=e.target;if(t.id==='fq'){F.q=t.value;lim=60;renderCatalog();return}
+  if(t.id==='gq'){GF.q=t.value;const pos=t.selectionStart;render();const x=$('#gq');if(x){x.focus();x.setSelectionRange(pos,pos)}return}
   const p=t.dataset.p;if(!p)return;
   let v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;
   if(p==='xp'){const d=t.value.replace(/\D/g,'');v=d===''?'':+d}
@@ -1303,6 +1400,7 @@ main.addEventListener('click',e=>{
     rpRmForma(){const r=S.resp.proprias[i],f=r.formas[+b.dataset.f];r.formas.splice(+b.dataset.f,1);S.resp.formas=S.resp.formas.filter(x=>x.lk!==f.id);openStyle='p:'+r.id},
     rpAprender(){const r=S.resp.proprias[i],f=r.formas[+b.dataset.f];if(!r.n){status('dê um nome à respiração antes');return}if(!S.resp.principal)S.resp.principal=r.n;
       S.resp.formas.push({resp:r.n,n:f.n||'Forma sem nome',nivel:1,custo:f.pe??'',d:f.d,acao:f.acao,alvo:f.alvo,mov:f.mov,lk:f.id,rk:r.id});openStyle='p:'+r.id;status('forma aprendida: '+(f.n||'sem nome'))},
+    gCat(){GF.cat=b.dataset.g},irResp(){location.hash='#respiracoes';setTimeout(()=>{const x=document.querySelector('.rpc,[data-act=rpNova]');if(x)x.scrollIntoView({block:'center'})},60)},irGuia(){GF.cat='resp';GF.q='';location.hash='#guia'},
     rpPrincipal(){const r=S.resp.proprias[i];if(r.n)S.resp.principal=r.n;openStyle='p:'+r.id},
     addK(){S.kekki.push({n:'',custo:'',acao:'',d:''})},rmK(){S.kekki.splice(i,1)},
     addRd(){S.rd.push({tipo:'Geral',cond:'-',v:0})},rmRd(){S.rd.splice(i,1)},
