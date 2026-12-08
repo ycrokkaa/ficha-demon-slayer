@@ -417,7 +417,7 @@ async function syncRemote(){
     for(const f of Object.values(all.fichas))if(!seen.has(f.id))RB.save(f).catch(()=>{});
     if(changed){saveLocal(all);const cur=all.fichas[S.id]||Object.values(all.fichas)[0];if(cur){S=migrate(cur);render()}}
     status('sincronizado com a '+RB.nome+' ✓');refreshChars();
-  }catch(e){console.warn(e);status('sem conexão com o banco: salvo neste navegador')}
+  }catch(e){console.warn(e);const m=String((e&&(e.message||e.code))||'');status(/does not exist|could not find|PGRST205|42P01|schema cache/i.test(m)?'o banco ainda não tem a tabela de fichas (rode o supabase.sql): salvo neste navegador':'sem conexão com o banco ('+m.slice(0,80)+'): salvo neste navegador')}
 }
 async function initDb(){
   try{const c=await claude.use('db'),u=await claude.use('user');if(!c||!u)return;
