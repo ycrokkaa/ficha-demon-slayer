@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900"};
+window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700"};
 window.carregaFonte=function(t){var q=TEMA_FONTES[t];if(!q||document.getElementById('fonte-'+t))return;var l=document.createElement('link');l.id='fonte-'+t;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)};
 try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
 </script>
@@ -57,6 +57,26 @@ try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-mo
  --acc2:#7fd4ff;--onacc2:#000;--hd:#000;--hdink:#fff;--hdacc:#ffe14d;--hdshadow:#000;--gold:#ffe14d;--frA:#000;--frB:#fff;--display:"Zen Kaku Gothic New",sans-serif;--pat:none;--patop:0;--hdline:#ffe14d}
 [data-tema=contraste] h1,[data-tema=contraste] h2,[data-tema=contraste] h3{font-weight:700}
 [data-tema=contraste] .p,[data-tema=contraste] .hab,[data-tema=contraste] input,[data-tema=contraste] select{border-width:2px}
+[data-tema=fofo]{color-scheme:light;--bg:#fff0f6;--paper:#fffafc;--ink:#4a2238;--mute:#8a5a74;--line:#f7cfe0;--red:#c9307a;--redbg:#ffe3ef;--ind:#7f5bd0;--field:#ffffff;
+ --acc2:#7f5bd0;--hd:#ffd9ea;--hdink:#5a2340;--hdacc:#e75a9a;--hdshadow:#ffffff;--gold:#ff8fbf;--frA:#ffc2dc;--frB:#ffffff;--display:"Mochiy Pop One",sans-serif;--body:"Zen Maru Gothic";--r1:20px;--r2:28px;
+ --bgimg:radial-gradient(#ffc2dc 1.6px,transparent 1.8px) 0 0/24px 24px;--herobg:linear-gradient(135deg,#ffd9ea,#ffe9f3 50%,#efe4ff);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Ccircle cx='18.0' cy='15.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='22.2' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='20.6' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='15.4' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='13.8' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='18' cy='20' r='2.9' fill='%23ffe27a'/%3E%3Cpolygon points='62.0,10.0 63.5,13.9 67.7,14.1 64.5,16.8 65.5,20.9 62.0,18.6 58.5,20.9 59.5,16.8 56.3,14.1 60.5,13.9' fill='%23ffd35c'/%3E%3Ccircle cx='70.0' cy='62.6' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='73.2' cy='65.0' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='72.0' cy='68.7' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='68.0' cy='68.7' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='66.8' cy='65.0' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='66' r='2.2' fill='%23ff8fbf'/%3E%3Cpolygon points='24.0,65.5 25.2,68.4 28.3,68.6 25.9,70.6 26.6,73.6 24.0,72.0 21.4,73.6 22.1,70.6 19.7,68.6 22.8,68.4' fill='%23c7a8ff'/%3E%3Cpolygon points='88.0,37.0 88.8,38.9 90.9,39.1 89.2,40.4 89.8,42.4 88.0,41.3 86.2,42.4 86.8,40.4 85.1,39.1 87.2,38.9' fill='%23ff8fbf'/%3E%3Ccircle cx='44' cy='44' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='46' cy='86' r='1.5' fill='%23ffd35c'/%3E%3C/svg%3E");--patsize:96px 96px;--patop:.95;--hdline:repeating-linear-gradient(90deg,#ff8fbf 0 10px,transparent 10px 16px);--shadow:0 4px 0 #f7cfe0}
+[data-tema=fofo] .p{border:2px dashed #f5b3cf}
+[data-tema=fofo] .p>h2::before{content:"✿";width:auto;height:auto;background:none;color:#e75a9a;font-size:1em}
+[data-tema=fofo] button,[data-tema=fofo] .tbtn{border-radius:999px}
+[data-tema=fofo] .bar{height:10px;border-radius:999px}
+[data-tema=fofo] .bar i{background-image:repeating-linear-gradient(45deg,#ffffff66 0 6px,transparent 6px 12px);border-radius:999px}
+[data-tema=fofo] .frame .tsuba{background:#fff;border-color:#ff8fbf;box-shadow:none;display:grid;place-items:center}
+[data-tema=fofo] .frame .tsuba::before{content:"✿";color:#e75a9a;font-size:18px;line-height:1}
+[data-tema=fofo] .hkanji{color:#ff8fbf;opacity:.35}
+[data-tema=fofo] .hero h2::after{content:" ✧";color:#ffd35c;text-shadow:none}
+[data-tema=fofo] header::before{opacity:.5}
+[data-tema=fofo] .hero::after{opacity:.4}
+[data-tema=fofo] .chars button,[data-tema=fofo] .chars select{background:#ffffffb3}
+[data-tema=fofo] .brand p,[data-tema=fofo] #status{opacity:1;background:#ffffffb3;border-radius:999px;padding:1px 8px;display:inline-block}
+[data-tema=fofo] .plate small{color:#c9307a}
+[data-tema=fofo]{--vitline:#e9a3c4}
+[data-tema=fofo] .seal{border-radius:40% 60% 55% 45%/50% 45% 55% 50%}
 [data-tema=trovao] .p{border:2px solid var(--ink)}
 [data-tema=contraste] .hkanji,[data-tema=contraste] .kanji{display:none}
 [data-tema=pergaminho] .p{border-style:double;border-width:3px}
@@ -80,10 +100,10 @@ try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-mo
 .tname{font-weight:700;color:var(--ink)}.tdesc{font-size:13px;color:var(--mute)}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) var(--bgimg,none) fixed;color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) var(--bgimg,none) fixed;color:var(--ink);font:16px/1.5 var(--body,"Zen Kaku Gothic New"),system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--display),serif;font-weight:800;line-height:1.05;margin:0}
 h2{font-size:20px;margin-bottom:10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-h2 small{font-family:"Zen Kaku Gothic New";font-size:13px;color:var(--mute);font-weight:500}
+h2 small{font-family:var(--body,"Zen Kaku Gothic New");font-size:13px;color:var(--mute);font-weight:500}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:16px;width:100%}
 textarea{min-height:90px;resize:vertical}
@@ -107,9 +127,9 @@ header>*:not(.waves){position:relative}
 .kanji{font-family:var(--kfont),serif;color:var(--hdacc);writing-mode:vertical-rl;font-size:20px;line-height:1;letter-spacing:.1em;opacity:.9}
 .brand p{margin:0;font-size:13px;opacity:.75}
 .chars{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chars select{background:#0000;color:inherit;border-color:#ffffff55;max-width:220px}
+.chars select{background:#0000;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent);max-width:220px}
 .chars select option{color:#000}
-.chars button{background:#0000;color:inherit;border-color:#ffffff55}
+.chars button{background:#0000;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent)}
 #acct{display:flex;gap:8px;align-items:center;color:var(--hdink);font-size:14px}
 #acct img{width:28px;height:28px;border-radius:50%;border:2px solid var(--hdink)}
 button.danger{background:var(--red)!important;color:var(--onred)!important;border-color:var(--red)!important}
@@ -1074,6 +1094,7 @@ const TEMAS=[
  {id:'trovao',nome:'Respiração do Trovão',k:'雷',d:'Preto e amarelo, cantos retos e sombras duras.',pad:'Escamas uroko'},
  {id:'glicinia',nome:'Flor de Glicínia',k:'藤',d:'Lilás suave e formas arredondadas. A flor que afasta os onis.',pad:'Sete tesouros (shippō)'},
  {id:'pergaminho',nome:'Pergaminho Antigo',k:'巻',d:'Papel envelhecido, molduras duplas e serifa clássica.',pad:'Casco de tartaruga (kikkō)'},
+ {id:'fofo',nome:'Sakura Fofinho',k:'桜',d:'Rosa, florzinhas de sakura e estrelinhas, cantos bem redondos e letras gordinhas.',pad:'Sakuras e estrelinhas'},
  {id:'contraste',nome:'Alto contraste',k:'視',d:'Preto, branco e amarelo, bordas grossas e sem padrões. Para leitura fácil.',pad:'Sem padrão'},
 ];
 const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'washi';
