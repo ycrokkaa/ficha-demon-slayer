@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700"};
+window.TEMA_FONTES={"noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700"};
 window.carregaFonte=function(t){var q=TEMA_FONTES[t];if(!q||document.getElementById('fonte-'+t))return;var l=document.createElement('link');l.id='fonte-'+t;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)};
 try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
 </script>
@@ -63,7 +63,6 @@ try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-mo
  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Ccircle cx='18.0' cy='15.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='22.2' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='20.6' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='15.4' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='13.8' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='18' cy='20' r='2.9' fill='%23ffe27a'/%3E%3Cpolygon points='62.0,10.0 63.5,13.9 67.7,14.1 64.5,16.8 65.5,20.9 62.0,18.6 58.5,20.9 59.5,16.8 56.3,14.1 60.5,13.9' fill='%23ffd35c'/%3E%3Ccircle cx='70.0' cy='62.6' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='73.2' cy='65.0' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='72.0' cy='68.7' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='68.0' cy='68.7' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='66.8' cy='65.0' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='66' r='2.2' fill='%23ff8fbf'/%3E%3Cpolygon points='24.0,65.5 25.2,68.4 28.3,68.6 25.9,70.6 26.6,73.6 24.0,72.0 21.4,73.6 22.1,70.6 19.7,68.6 22.8,68.4' fill='%23c7a8ff'/%3E%3Cpolygon points='88.0,37.0 88.8,38.9 90.9,39.1 89.2,40.4 89.8,42.4 88.0,41.3 86.2,42.4 86.8,40.4 85.1,39.1 87.2,38.9' fill='%23ff8fbf'/%3E%3Ccircle cx='44' cy='44' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='46' cy='86' r='1.5' fill='%23ffd35c'/%3E%3C/svg%3E");--patsize:96px 96px;--patop:.95;--hdline:repeating-linear-gradient(90deg,#ff8fbf 0 10px,transparent 10px 16px);--shadow:0 4px 0 #f7cfe0}
 [data-tema=fofo] .p{border:2px dashed #f5b3cf}
 [data-tema=fofo] .p>h2::before{content:"✿";width:auto;height:auto;background:none;color:#e75a9a;font-size:1em}
-[data-tema=fofo] button,[data-tema=fofo] .tbtn{border-radius:999px}
 [data-tema=fofo] .bar{height:10px;border-radius:999px}
 [data-tema=fofo] .bar i{background-image:repeating-linear-gradient(45deg,#ffffff66 0 6px,transparent 6px 12px);border-radius:999px}
 [data-tema=fofo] .frame .tsuba{background:#fff;border-color:#ff8fbf;box-shadow:none;display:grid;place-items:center}
@@ -77,6 +76,25 @@ try{var t=localStorage.getItem('cd-tema')||'washi',m=localStorage.getItem('cd-mo
 [data-tema=fofo] .plate small{color:#c9307a}
 [data-tema=fofo]{--vitline:#e9a3c4}
 [data-tema=fofo] .seal{border-radius:40% 60% 55% 45%/50% 45% 55% 50%}
+[data-tema=yozakura]{color-scheme:dark;--bg:#1b1020;--paper:#26172c;--ink:#fde8f2;--mute:#cfa9c0;--line:#4a2d50;--red:#ff7ab6;--redbg:#40193a;--ind:#b9a0ff;--field:#170d1b;--onred:#2a0d22;
+ --acc2:#b9a0ff;--onacc2:#1b1020;--hd:#2e1633;--hdink:#ffe3f0;--hdacc:#ff7ab6;--hdshadow:#12070f;--gold:#ff9fcb;--frA:#5a2753;--frB:#26172c;--display:"Mochiy Pop One",sans-serif;--body:"Zen Maru Gothic";--r1:20px;--r2:28px;
+ --bgimg:radial-gradient(#3e2445 1.6px,transparent 1.8px) 0 0/24px 24px;--herobg:linear-gradient(135deg,#3a1a40,#2a1434 50%,#231a46);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Ccircle cx='18.0' cy='15.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='22.2' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='20.6' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='15.4' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='13.8' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='18' cy='20' r='2.9' fill='%23ffe27a'/%3E%3Cpolygon points='62.0,10.0 63.5,13.9 67.7,14.1 64.5,16.8 65.5,20.9 62.0,18.6 58.5,20.9 59.5,16.8 56.3,14.1 60.5,13.9' fill='%23ffd35c'/%3E%3Ccircle cx='70.0' cy='62.6' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='73.2' cy='65.0' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='72.0' cy='68.7' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='68.0' cy='68.7' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='66.8' cy='65.0' r='3.2' fill='%23ffc2dc'/%3E%3Ccircle cx='70' cy='66' r='2.2' fill='%23ff8fbf'/%3E%3Cpolygon points='24.0,65.5 25.2,68.4 28.3,68.6 25.9,70.6 26.6,73.6 24.0,72.0 21.4,73.6 22.1,70.6 19.7,68.6 22.8,68.4' fill='%23c7a8ff'/%3E%3Cpolygon points='88.0,37.0 88.8,38.9 90.9,39.1 89.2,40.4 89.8,42.4 88.0,41.3 86.2,42.4 86.8,40.4 85.1,39.1 87.2,38.9' fill='%23ff8fbf'/%3E%3Ccircle cx='44' cy='44' r='1.8' fill='%23ffc2dc'/%3E%3Ccircle cx='46' cy='86' r='1.5' fill='%23ffd35c'/%3E%3C/svg%3E");--patsize:96px 96px;--patop:.55;--hdline:repeating-linear-gradient(90deg,#ff7ab6 0 10px,transparent 10px 16px);--shadow:0 4px 0 #12070f;--vitline:#7a3d6c}
+[data-tema=yozakura] .p{border:2px dashed #6b3a63}
+[data-tema=yozakura] .p>h2::before{content:"✿";width:auto;height:auto;background:none;color:#ff7ab6;font-size:1em}
+:is([data-tema=fofo],[data-tema=yozakura]) button,:is([data-tema=fofo],[data-tema=yozakura]) .tbtn{border-radius:999px}
+[data-tema=yozakura] .bar{height:10px;border-radius:999px}
+[data-tema=yozakura] .bar i{background-image:repeating-linear-gradient(45deg,#ffffff33 0 6px,transparent 6px 12px);border-radius:999px}
+[data-tema=yozakura] .frame .tsuba{background:#26172c;border-color:#ff7ab6;box-shadow:none;display:grid;place-items:center}
+[data-tema=yozakura] .frame .tsuba::before{content:"✿";color:#ff9fcb;font-size:18px;line-height:1}
+[data-tema=yozakura] .hkanji{color:#ff7ab6;opacity:.3}
+[data-tema=yozakura] .hero h2::after{content:" ✧";color:#ffd35c;text-shadow:none}
+[data-tema=yozakura] header::before{opacity:.45}
+[data-tema=yozakura] .hero::after{opacity:.4}
+[data-tema=yozakura] .chars button,[data-tema=yozakura] .chars select{background:#1b102099}
+[data-tema=yozakura] .brand p,[data-tema=yozakura] #status{opacity:1;background:#1b102099;border-radius:999px;padding:1px 8px;display:inline-block}
+[data-tema=yozakura] .plate small{color:#ff9fcb}
+[data-tema=yozakura] .seal{border-radius:40% 60% 55% 45%/50% 45% 55% 50%}
 [data-tema=trovao] .p{border:2px solid var(--ink)}
 [data-tema=contraste] .hkanji,[data-tema=contraste] .kanji{display:none}
 [data-tema=pergaminho] .p{border-style:double;border-width:3px}
@@ -190,6 +208,34 @@ td select{padding:3px;width:76px}
 .card>summary b{flex:1 1 200px}
 .card .body{padding:0 12px 12px;white-space:pre-line;font-size:15px}
 .card.have{border-color:var(--red)}
+.tag.ind{border-color:var(--ind);color:var(--ind)}
+td.over input{border-color:var(--red);background:var(--redbg)}
+.lemb{padding:10px 12px}
+.lrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.lchip{display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:var(--r1,10px);border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,var(--paper));border-left:4px solid var(--line)}
+.lchip span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.lchip b{font-family:var(--display);font-size:22px;line-height:1.15}
+.lchip small{font-size:12px;color:var(--mute)}
+.lchip.ok{border-left-color:var(--ind)}
+.lchip.falta{border-left-color:var(--gold)}
+.lchip.falta small{color:var(--ink)}
+.lchip.over{border-left-color:var(--red);background:var(--redbg)}
+.lchip.over small{color:var(--red);font-weight:700}
+details.regra{margin-top:10px;border:1px dashed var(--line);border-radius:var(--r1,10px);padding:6px 12px}
+details.regra summary{cursor:pointer;font-weight:700}
+details.regra ul{margin:8px 0 4px;padding-left:20px;font-size:14px}
+details.regra li{margin:3px 0}
+.tag.ok{border-color:var(--red);color:var(--onred);background:var(--red)}
+/* respirações próprias */
+.rpc{border-left:4px solid var(--ind)}
+.rpc[open]{box-shadow:var(--shadow,none)}
+.rpk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ind);color:var(--paper);font-family:var(--kfont,serif);font-size:16px;flex:0 0 auto}
+.rph{font-family:var(--display);font-size:17px;margin:14px 0 8px;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+.rpf{padding:10px 12px;background:color-mix(in srgb,var(--bg) 55%,var(--paper))}
+.rpf .row{align-items:flex-end}
+.rpnum{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;border:1px solid var(--line);font-family:var(--display);font-weight:800;color:var(--red);align-self:center}
+.rpact{gap:8px;align-items:center;margin-top:8px}
+.rpf textarea{min-height:84px}
 /* início */
 .home{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .hero{position:relative;overflow:hidden;border-radius:var(--r2);padding:28px clamp(16px,4vw,40px);background:var(--hd) var(--herobg,none);color:var(--hdink);border:2px solid var(--hdacc)}
@@ -390,7 +436,7 @@ function blank(){return{id:uid(),v:1,updated:Date.now(),nome:'Novo caçador',jog
   per:{},perAtr:{},oficios:['Farmacêutico','',''],extras:[{nome:'',atr:'-'},{nome:'',atr:'-'}],tr:{},
   atk:{cc:{atr:'FOR',t:true,o:0},dist:{atr:'DES',t:true,o:0},gf:{o:0}},cdAtr:'',
   outros:{def:0,desl:0,aten:0,ini:0,cd:0,pv:0,pe:0},
-  rd:[{tipo:'Geral',cond:'-',v:0}],habs:[],resp:{principal:'',formas:[]},kekki:[],armas:[],inv:[],
+  rd:[{tipo:'Geral',cond:'-',v:0}],habs:[],resp:{principal:'',formas:[],proprias:[]},kekki:[],armas:[],inv:[],
   reg:{aparencia:'',idade:'',genero:'',altura:'',tendencia:'',cor:'',tracos:'',ideais:'',ligacoes:'',complicacoes:'',nucleo:'',historia:'',notas:''}}}
 let DATA=null,S=null,ALL=[];
 const LKEY='cd-fichas-v1';
@@ -478,8 +524,33 @@ function calc(s){
   C.habEsp=s.classes.reduce((x,c)=>x+Math.max(0,(+c.nivel||0)-1),0)+(dom==='Sem Dom'?1:0);
   C.carac=C.cacador?0:1+[4,8,12].filter(l=>N>=l).length;
   C.ptsAtr=s.classes.reduce((x,c)=>x+2*Math.floor((+c.nivel||0)/4),0);
+  C.xpOff=!C.cacador&&s.sede==='Sangue Real';
+  C.xpNiv=nivelXp(s.xp);C.xpProx=C.xpNiv<20?XP_TAB[C.xpNiv]:null;
+  C.nHab=s.habs.filter(h=>/^Habilidade de |^Talento$/.test(h.c)).length;
+  C.nCar=s.habs.filter(h=>/^Característica Demoníaca/.test(h.c)).length;
   return C;
 }
+const XP_TAB=[0,1000,3000,6000,10000,15000,21000,28000,36000,45000,55000,66000,78000,91000,105000,120000,136000,153000,171000,190000];
+function nivelXp(xp){xp=+xp||0;let l=1;XP_TAB.forEach((v,i)=>{if(xp>=v)l=i+1});return l}
+const milhar=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function xpInfo(){if(C.xpOff)return 'Sangue Real: o nível vem da Evolução, não do XP';
+  let t=`XP dá nível ${C.xpNiv}`+(C.xpProx!=null?` · faltam ${milhar(C.xpProx-(+S.xp||0))} para o ${C.xpNiv+1}`:' (máximo)');
+  if(C.xpNiv>C.nivMax)t+=` · seu limite é ${C.nivMax}`;else if((+S.xp||0)>0&&C.xpNiv!==C.N)t+=` · a ficha está no ${C.N}`;return t}
+function xpNivel(){C=calc(S);if(C.xpOff)return false;const alvo=Math.min(nivelXp(S.xp),C.nivMax);let d=alvo-C.N;if(!d)return false;
+  if(d>0){S.classes[0].nivel=(+S.classes[0].nivel||0)+d}
+  else{for(let k=0;k<S.classes.length&&d<0;k++){const c=S.classes[k],tira=Math.min(-d,Math.max(0,(+c.nivel||0)-1));c.nivel=(+c.nivel||0)-tira;d+=tira}}
+  return true}
+function formaMax(f){return f.resp&&f.resp!==S.resp.principal?2:4}
+function lembrete(){
+  const fs=S.resp.formas,acima=fs.filter(f=>(+f.nivel||1)>formaMax(f)).length,lim=+S.resp.limite||0,falta=C.habEsp-C.nHab;
+  const chip=(cls,html)=>`<div class="lchip ${cls}">${html}</div>`;
+  return `<section class="p c12 lemb" aria-label="Lembrete do nível"><div class="lrow">
+    ${chip('',`<span>Nível</span><b>${C.N}</b><small>${cv('xpInfo',xpInfo())}</small>`)}
+    ${chip(C.nHab>C.habEsp?'over':falta>0?'falta':'ok',`<span>Hab. de especialização + talentos</span><b>${C.nHab} / ${C.habEsp}</b><small>${C.nHab>C.habEsp?'passou do limite':falta>0?`falta${falta>1?'m':''} ${falta} para escolher`:'tudo certo'}</small>`)}
+    ${C.cacador?chip(acima||(lim&&fs.length>lim)?'over':'',`<span>Formas de respiração</span><b>${fs.length}${lim?' / '+lim:''}</b><small>${lim?'limite combinado com o Narrador':'quantas o Narrador der'} · principal até nível 4, secundária até 2${acima?` · ${acima} acima do nível`:''}</small>`)
+      :chip(C.nCar>C.carac?'over':C.nCar<C.carac?'falta':'ok',`<span>Características demoníacas</span><b>${C.nCar} / ${C.carac}</b><small>${C.nCar<C.carac?'ainda pode escolher':'no limite'}</small>`)}
+    ${C.cacador?chip(C.secs.length>C.secMax?'over':'',`<span>Respirações secundárias</span><b>${C.secs.length} / ${C.secMax}</b><small>metade do mod. de INT</small>`):''}
+  </div></section>`}
 function sg(n){return n==null?'—':(n>=0?'+':'')+n}
 function custoForma(f){if(f.custo===''||f.custo==null||isNaN(+f.custo))return '—';let c=+f.custo+(f.resp&&f.resp!==S.resp.principal?1:0)-C.custoRed;return Math.max(1,c)}
 
@@ -604,6 +675,7 @@ function flat(){
   for(const a of ATR){m['at'+a]=C.at[a];m['m'+a]=sg(C.m[a]);m['au'+a]=C.auto[a];m['ta'+a]=C.ta[a]}
   for(const k in C.per)m['per'+k]=sg(C.per[k]);for(const k in C.tr)m['tr'+k]=sg(C.tr[k]);
   S.resp.formas.forEach((f,i)=>m['fc'+i]=custoForma(f));
+  m.xpInfo=xpInfo();
   return m;
 }
 function upd(){C=calc(S);const m=flat();
@@ -618,14 +690,14 @@ function vFicha(){
     <label style="flex:1 1 130px">Atributo-chave${sel('classes.'+i+'.chave',ESP[c.esp].chave.map(a=>[a,ATRN[a]]),'data-r')}</label>
     ${i>0?`<button class="del" data-act="delClass" data-i="${i}" aria-label="Remover multiclasse">×</button>`:''}</div>`).join('');
   const m=flat();
-  return `<div class="grid">
+  return `<div class="grid">${lembrete()}
   <section class="p c8"><h2>Personagem</h2>
     <div class="row"><label style="flex:2 1 200px">Nome${inp('nome','text','data-r="names"')}</label><label>Jogador${inp('jogador')}</label><label>Campanha${inp('campanha')}</label></div>
     <div class="row" style="margin-top:8px">
       <label>Origem${sel('origem',['Caçador de Oni','Oni'],'data-r')}</label>
       ${C.cacador?`<label>Dom único${sel('dom',[['','Escolha um dom'],...DATA.dons],'data-r')}</label>`:`<label>Sede de sangue${sel('sede',[['','Escolha'],...ALL.filter(h=>h.c==='Sede de Sangue').map(h=>h.n)],'data-r')}</label>`}
       <label>Patente${sel('patente',PATENTES)}</label>
-      <label style="flex:0 1 110px">Experiência${inp('xp','number')}</label></div>
+      <label style="flex:0 1 150px">Experiência (XP)${inp('xp','text','inputmode="numeric" autocomplete="off"')}<small class="note" style="display:block;margin-top:2px">${cv('xpInfo',xpInfo())}</small></label></div>
     <div style="margin-top:12px">${cls}
       ${S.classes.length<2?'<button class="sm ghost" data-act="addClass">+ Multiclasse</button>':''}
       <p class="note" style="margin-top:6px"><span class="tag red">Nível ${cv('N',C.N)}</span> <span class="tag">Treinamento ${cv('tb',sg(C.tb))}</span> <span class="tag">Estilo: ${esc(S.resp.principal||'sem respiração principal')}</span>
@@ -772,14 +844,10 @@ function habList(withAuto){
 let F={q:'',cat:'',lvl:'meu',only:false},lim=60;
 function vHabs(){
   const cats=[...new Set(ALL.map(h=>h.c))];
-  const n=S.habs.filter(h=>/^Habilidade de |^Talento$/.test(h.c)).length;
-  const car=S.habs.filter(h=>/^Característica Demoníaca/.test(h.c)).length;
-  return `<div class="grid">
+  return `<div class="grid">${lembrete()}
   <section class="p c12"><h2>Escolhas de nível</h2>
     <div class="counts">
-      <div class="count ${n>C.habEsp?'over':''}">Habilidades de especialização + talentos: <b>${n}</b> / ${C.habEsp}</div>
-      ${C.cacador?'':`<div class="count ${car>C.carac?'over':''}">Características demoníacas: <b>${car}</b> / ${C.carac}</div>`}
-      <div class="count">Pontos de atributo: <b>${C.ptsAtr}</b></div>
+      <div class="count">Pontos de atributo por nível: <b>${C.ptsAtr}</b></div>
     </div>
     <p class="note">Conta do livro: uma habilidade de especialização ou um talento por nível depois do 1º${S.dom==='Sem Dom'?' (+1 talento do Sem Dom)':''}. Caçadores não recebem aptidões amaldiçoadas. Habilidades gratuitas do suplemento (Ataque Extra no 6, por exemplo) já aparecem como automáticas.</p></section>
   <section class="p c12"><h2>Na ficha</h2>${habList(false)}<button class="sm ghost" data-act="custom" style="margin-top:10px">+ Habilidade personalizada</button></section>
@@ -816,26 +884,57 @@ function renderCatalog(){
 }
 
 /* ---------- Respirações ---------- */
-let openStyle='';
+let openStyle='',rpFoco='';
+const ACOES=['Comum','Completa','Bônus','Reação','Movimento','Livre','Comum ou Reação','Completa e Movimento'];
+const ALVOS=['Uma Criatura','Próprio','Linha','Cone','Área','Múltiplas Criaturas','Alcance da Arma'];
+function respSelect(styles,own,pr){const o=(v)=>`<option value="${esc(v)}" ${v===pr?'selected':''}>${esc(v)}</option>`;
+  return `<select data-p="resp.principal" data-r><option value="" ${pr?'':'selected'}>Nenhuma</option><optgroup label="Do livro">${styles.map(o).join('')}</optgroup>${own.length?`<optgroup label="Criadas por você">${own.map(o).join('')}</optgroup>`:''}${pr&&!styles.includes(pr)&&!own.includes(pr)?o(pr):''}</select>`}
+function rpCard(r,ri,pr){const P='resp.proprias.'+ri;const learned=new Set(S.resp.formas.map(f=>f.lk).filter(Boolean));
+  return `<details class="card rpc" ${openStyle==='p:'+r.id?'open':''} data-style="p:${esc(r.id)}" id="rp-${esc(r.id)}"><summary><span class="rpk" aria-hidden="true">呼</span><b data-rpn="${esc(r.id)}">${esc(r.n||'Respiração sem nome')}</b><span class="tag">${r.formas.length} forma${r.formas.length===1?'':'s'}</span><span class="tag ind">criada por você</span>${r.n&&r.n===pr?'<span class="tag red">principal</span>':''}</summary>
+    <div class="body" style="white-space:normal">
+      <div class="row"><label style="flex:2 1 220px">Nome da respiração${inp(P+'.n','text','placeholder="ex.: Respiração da Chama Azul"')}</label><label style="flex:2 1 220px">Armas compatíveis${inp(P+'.armas','text','placeholder="ex.: Cortantes Corpo-a-Corpo"')}</label></div>
+      <label style="margin-top:8px">Descrição e regras gerais${ta(P+'.intro','Como é o estilo, de onde vem, efeitos que valem para todas as formas…')}</label>
+      <h3 class="rph">Formas</h3>
+      <div class="list">${r.formas.map((f,fi)=>{const F=P+'.formas.'+fi;const tem=learned.has(f.id);return `<div class="card rpf ${tem?'have':''}"><div class="row">
+        <span class="rpnum" aria-hidden="true">${fi+1}</span>
+        <label style="flex:3 1 220px">Nome da forma${inp(F+'.n','text',`placeholder="ex.: ${['Primeira','Segunda','Terceira','Quarta','Quinta','Sexta','Sétima','Oitava','Nona','Décima'][fi]||(fi+1)+'ª'} Forma: …"`)}</label>
+        <label style="flex:1 1 130px">Ação${inp(F+'.acao','text','list="dlAcao"')}</label>
+        <label style="flex:0 1 92px">Custo (PE)${inp(F+'.pe','number','min="0"')}</label></div>
+        <div class="row" style="margin-top:6px"><label style="flex:1 1 130px">Movimentação${inp(F+'.mov','text','placeholder="– ou 6m"')}</label><label style="flex:1 1 160px">Alvo${inp(F+'.alvo','text','list="dlAlvo"')}</label></div>
+        <label style="margin-top:6px">Efeito${ta(F+'.d','Efeito base.\nNível 2: …\nNível 3: …')}</label>
+        <div class="row rpact">${tem?'<span class="tag ok">✓ na sua ficha</span>':`<button class="sm pri" data-act="rpAprender" data-i="${ri}" data-f="${fi}">Aprender</button>`}<button class="sm ghost" data-act="rpRmForma" data-i="${ri}" data-f="${fi}">Remover forma</button></div></div>`}).join('')||'<p class="note">Nenhuma forma ainda.</p>'}</div>
+      <div class="row rpact" style="margin-top:10px"><button class="sm ghost" data-act="rpForma" data-i="${ri}">+ Nova forma</button>${r.n&&r.n!==pr?`<button class="sm ghost" data-act="rpPrincipal" data-i="${ri}">Usar como principal</button>`:''}<span style="flex:1"></span><button class="sm ghost" data-act="rpDel" data-i="${ri}">Excluir respiração</button></div>
+    </div></details>`}
 function vResp(){
   const styles=DATA.resp.map(s=>s.n);
-  const pr=S.resp.principal;
-  return `<div class="grid">
+  const pr=S.resp.principal;S.resp.proprias=S.resp.proprias||[];const own=S.resp.proprias.map(r=>r.n).filter(Boolean);
+  return `<div class="grid">${lembrete()}
   <section class="p c12"><h2>Técnicas de respiração</h2>
-    <div class="row"><label style="flex:1 1 240px">Respiração principal${sel('resp.principal',[['','Nenhuma'],...styles,...(pr&&!styles.includes(pr)?[pr]:[])],'data-r')}</label>
-      <label style="flex:1 1 240px">Ou digite uma respiração própria<input id="ownResp" placeholder="ex.: Respiração da Chama" value=""></label><button class="sm ghost" data-act="ownResp">Usar como principal</button></div>
-    <div class="counts"><div class="count ${C.secs.length>C.secMax?'over':''}">Respirações secundárias: <b>${C.secs.length}</b> / ${C.secMax} <span class="note">(metade do mod. de INT)</span></div>
-      <div class="count">Redução de custo: <b>${C.custoRed}</b> PE <span class="note">(Concentração 2ª etapa, Marca)</span></div></div>
+    <div class="row"><label style="flex:1 1 260px">Respiração principal${respSelect(styles,own,pr)}</label>
+      <button class="sm pri" data-act="rpNova">+ Criar minha respiração</button></div>
+    <div class="counts"><div class="count">Redução de custo: <b>${C.custoRed}</b> PE <span class="note">(Concentração 2ª etapa, Marca)</span></div>
+      <label class="count" style="display:flex;gap:8px;align-items:center">Limite de formas combinado com o Narrador ${inp('resp.limite','number','min="0" style="width:70px" placeholder="—" data-rc')}</label></div>
+    <details class="regra"><summary>Quantas formas e até que nível? (regras do livro)</summary><ul>
+      <li>O suplemento <b>não</b> limita a quantidade de formas pelo seu nível: só o Narrador dá formas, no começo ou durante a campanha. Ao aprender um estilo, você recebe pelo menos uma forma. Se a mesa combinar um limite, anote no campo acima.</li>
+      <li>Cada forma vai do nível 1 ao 4. Sobe com o Treinamento de Forma de Respiração ou por cena marcante, se o Narrador permitir.</li>
+      <li>Treinamento de Forma (Valor de INT ou SAB): nova forma da principal contra 20; nível 2 contra 25; nível 3 contra 35; nível 4 contra 50.</li>
+      <li>Forma de outra respiração com um mestre: os dois comparam contra 25. Por esse treino, uma forma secundária só sobe até o nível 2 (comparação contra 35).</li>
+      <li>Respirações secundárias: até metade do mod. de INT (agora ${C.secMax}), e cada forma delas custa +1 PE.</li>
+      <li>Sem Dom: +1 nível em uma forma. Hashira (Mestre da Respiração): recebe todas as formas da principal e +1 nível em todas.</li></ul></details>
     <p class="note">Usar uma forma dá +2 nos atributos físicos até o fim dela (marque “usando uma forma” na ficha). Secundárias custam +1 PE. CDs das formas usam a sua CD de especialização (${C.cd}).</p></section>
   <section class="p c12"><h2>Formas que você conhece</h2>
     <div class="scroll"><table><thead><tr><th>Respiração</th><th>Forma</th><th class="n">Nível</th><th class="n">Custo base</th><th class="n">Custo real</th><th></th></tr></thead><tbody>
     ${S.resp.formas.map((f,i)=>`<tr><td>${inp('resp.formas.'+i+'.resp','text','style="min-width:150px"')}</td><td>${inp('resp.formas.'+i+'.n','text','style="min-width:180px"')}</td>
-      <td class="n">${inp('resp.formas.'+i+'.nivel','number','min="1" max="4"')}</td><td class="n">${inp('resp.formas.'+i+'.custo','number')}</td><td class="tot">${cv('fc'+i,custoForma(f))}</td>
+      <td class="n ${(+f.nivel||1)>formaMax(f)?'over':''}" title="Máximo: nível ${formaMax(f)}">${inp('resp.formas.'+i+'.nivel','number','min="1" max="4" data-rc')}</td><td class="n">${inp('resp.formas.'+i+'.custo','number')}</td><td class="tot">${cv('fc'+i,custoForma(f))}</td>
       <td><button class="del" data-act="rmForma" data-i="${i}" aria-label="Remover forma">×</button></td></tr>
       ${f.d?`<tr><td colspan="6" style="border-top:0"><details><summary class="note" style="cursor:pointer">Ver efeito${f.acao?` · Ação ${esc(f.acao)}`:''}${f.alvo?` · ${esc(f.alvo)}`:''}${f.mov&&f.mov!=='–'?` · Mov. ${esc(f.mov)}`:''}</summary><div style="white-space:pre-line;font-size:15px;padding:6px 0">${esc(f.d)}</div></details></td></tr>`:''}`).join('')}
     </tbody></table></div>
     ${S.resp.formas.length?'':'<p class="note">Nenhuma forma ainda. Escolha abaixo ou crie uma.</p>'}
-    <button class="sm ghost" data-act="addForma" style="margin-top:8px">+ Forma própria</button></section>
+    <button class="sm ghost" data-act="addForma" style="margin-top:8px">+ Forma avulsa</button></section>
+  <section class="p c12"><h2>Minhas respirações <small>crie o estilo e as formas dele</small></h2>
+    <div class="list">${S.resp.proprias.map((r,ri)=>rpCard(r,ri,pr)).join('')||'<p class="note">Você ainda não criou nenhuma respiração. Ela fica salva nesta ficha e aparece na lista de respiração principal.</p>'}</div>
+    <button class="sm pri" data-act="rpNova" style="margin-top:8px">+ Criar minha respiração</button>
+    <datalist id="dlAcao">${ACOES.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dlAlvo">${ALVOS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></section>
   <section class="p c12"><h2>Estilos do livro</h2><div class="list">
     ${DATA.resp.map((st,si)=>`<details class="card" ${openStyle===st.n?'open':''} data-style="${esc(st.n)}"><summary><b>${esc(st.n)}</b><span class="tag">${st.formas.filter(f=>!f.extra).length} formas</span>${st.n===pr?'<span class="tag red">principal</span>':''}</summary>
       <div class="body" style="white-space:normal"><p class="note">${esc(st.intro)}</p><p><b>Armas:</b> ${esc(st.armas)}</p>
@@ -1095,6 +1194,7 @@ const TEMAS=[
  {id:'glicinia',nome:'Flor de Glicínia',k:'藤',d:'Lilás suave e formas arredondadas. A flor que afasta os onis.',pad:'Sete tesouros (shippō)'},
  {id:'pergaminho',nome:'Pergaminho Antigo',k:'巻',d:'Papel envelhecido, molduras duplas e serifa clássica.',pad:'Casco de tartaruga (kikkō)'},
  {id:'fofo',nome:'Sakura Fofinho',k:'桜',d:'Rosa, florzinhas de sakura e estrelinhas, cantos bem redondos e letras gordinhas.',pad:'Sakuras e estrelinhas'},
+ {id:'yozakura',nome:'Sakura Noturno',k:'星',d:'O Sakura Fofinho de noite: ameixa escuro, rosa neon, sakuras e estrelinhas.',pad:'Sakuras e estrelinhas'},
  {id:'contraste',nome:'Alto contraste',k:'視',d:'Preto, branco e amarelo, bordas grossas e sem padrões. Para leitura fácil.',pad:'Sem padrão'},
 ];
 const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'washi';
@@ -1155,15 +1255,30 @@ main.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
 main.addEventListener('input',e=>{
   const t=e.target;if(t.id==='fq'){F.q=t.value;lim=60;renderCatalog();return}
   const p=t.dataset.p;if(!p)return;
-  const v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;
-  setP(S,p,v);
+  let v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;
+  if(p==='xp'){const d=t.value.replace(/\D/g,'');v=d===''?'':+d}
+  const old=getP(S,p);setP(S,p,v);
+  if(p==='xp'&&xpNivel()){queueSave();const sc=scrollY,pos=t.selectionStart;render();scrollTo(0,sc);const x=document.querySelector('[data-p="xp"]');if(x){x.focus({preventScroll:true});try{x.setSelectionRange(pos,pos)}catch(_){}}status('nível '+C.N+' pelo XP');return}
+  if(p.startsWith('resp.proprias.'))rpSync(p,old,v);
   if(/^(per|tr)\..+\.m$/.test(p)&&v)setP(S,p.replace(/\.m$/,'.t'),true);
   if(/^classes\.\d+\.esp$/.test(p)){S.classes.forEach(c=>{if(!ESP[c.esp].chave.includes(c.chave))c.chave=ESP[c.esp].chave[0]})}
   queueSave();
   if(t.dataset.r!==undefined&&t.dataset.r!=='names'){const sc=scrollY;render();scrollTo(0,sc)}else upd();
   if(t.dataset.r==='names'){refreshChars();const pb=document.querySelector('.plate b');if(pb)pb.textContent=S.nome||'Sem nome'}
 });
+function rpSync(p,old,v){
+  let m=p.match(/^resp\.proprias\.(\d+)\.n$/);
+  if(m){const r=S.resp.proprias[+m[1]];if(old&&S.resp.principal===old)S.resp.principal=v;
+    S.resp.formas.forEach((f,k)=>{if(f.rk===r.id||(old&&f.resp===old&&f.lk)){f.resp=v;const el=document.querySelector(`[data-p="resp.formas.${k}.resp"]`);if(el)el.value=v}});
+    const nb=document.querySelector(`[data-rpn="${r.id}"]`);if(nb)nb.textContent=v||'Respiração sem nome';
+    const ps=document.querySelector('select[data-p="resp.principal"]');if(ps){[...ps.options].forEach(o=>{if(o.value===old&&old){o.value=v;o.textContent=v}})}
+    return}
+  m=p.match(/^resp\.proprias\.(\d+)\.formas\.(\d+)\.(n|acao|mov|alvo|pe|d)$/);
+  if(m){const f=S.resp.proprias[+m[1]].formas[+m[2]],k=m[3]==='pe'?'custo':m[3];
+    S.resp.formas.forEach((x,j)=>{if(x.lk===f.id){x[k]=v;const el=document.querySelector(`[data-p="resp.formas.${j}.${k}"]`);if(el)el.value=v}})}
+}
 main.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.rc!==undefined){const sc=scrollY;render();scrollTo(0,sc);return}
   if(t.id==='fcat'){F.cat=t.value;lim=60;renderCatalog()}else if(t.id==='flvl'){F.lvl=t.value;renderCatalog()}else if(t.id==='fonly'){F.only=t.checked;renderCatalog()}
   else if(t.id==='fImg'&&t.files[0])loadImg(t.files[0])});
 main.addEventListener('toggle',e=>{const s=e.target.dataset&&e.target.dataset.style;if(s&&e.target.open)openStyle=s},true);
@@ -1171,6 +1286,7 @@ main.addEventListener('click',e=>{
   if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]')){if(e.target.closest('summary'))e.preventDefault();return}
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,i=+b.dataset.i;if(b.tagName==='BUTTON')e.preventDefault();
+  if(a==='rpDel'){armDel(b,'Confirmar exclusão',()=>{const r=S.resp.proprias[i];if(!r)return;S.resp.proprias.splice(i,1);S.resp.formas=S.resp.formas.filter(x=>x.rk!==r.id);if(S.resp.principal&&S.resp.principal===r.n)S.resp.principal='';queueSave();const sc=scrollY;render();scrollTo(0,sc)});return}
   const A={
     addClass(){S.classes.push({esp:'Suporte',nivel:1,chave:'SAB'})},delClass(){S.classes.splice(i,1)},rmImg(){S.imagem=''},
     descanso(){S.pv.perdidos=0;S.pv.curados=0;S.pv.temp=0;S.pe.perdidos=0;S.pe.curados=0;S.pe.temp=0;S.dvGastos=0;S.morte={s:0,f:0};if(S.exaustao>0)S.exaustao--;S.habs.forEach(h=>{if(h.um!==''&&h.um!=null)h.ua=h.um})},
@@ -1182,7 +1298,12 @@ main.addEventListener('click',e=>{
     more(){lim+=60},
     addFormaLivro(){const st=DATA.resp[+b.dataset.s],f=st.formas[+b.dataset.f];if(!S.resp.principal)S.resp.principal=st.n;S.resp.formas.push({resp:st.n,n:f.n,nivel:1,custo:f.pe??'',d:f.d,acao:f.acao,alvo:f.alvo,mov:f.mov});status('forma aprendida: '+f.n)},
     addForma(){S.resp.formas.push({resp:S.resp.principal||'',n:'',nivel:1,custo:'',d:''})},rmForma(){S.resp.formas.splice(i,1)},
-    ownResp(){const v=$('#ownResp').value.trim();if(v)S.resp.principal=v},
+    rpNova(){const r={id:uid(),n:'',intro:'',armas:'',formas:[{id:uid(),n:'',acao:'Comum',mov:'–',alvo:'Uma Criatura',pe:'',d:''}]};S.resp.proprias.push(r);openStyle='p:'+r.id;rpFoco=r.id},
+    rpForma(){const r=S.resp.proprias[i];r.formas.push({id:uid(),n:'',acao:'Comum',mov:'–',alvo:'Uma Criatura',pe:'',d:''});openStyle='p:'+r.id},
+    rpRmForma(){const r=S.resp.proprias[i],f=r.formas[+b.dataset.f];r.formas.splice(+b.dataset.f,1);S.resp.formas=S.resp.formas.filter(x=>x.lk!==f.id);openStyle='p:'+r.id},
+    rpAprender(){const r=S.resp.proprias[i],f=r.formas[+b.dataset.f];if(!r.n){status('dê um nome à respiração antes');return}if(!S.resp.principal)S.resp.principal=r.n;
+      S.resp.formas.push({resp:r.n,n:f.n||'Forma sem nome',nivel:1,custo:f.pe??'',d:f.d,acao:f.acao,alvo:f.alvo,mov:f.mov,lk:f.id,rk:r.id});openStyle='p:'+r.id;status('forma aprendida: '+(f.n||'sem nome'))},
+    rpPrincipal(){const r=S.resp.proprias[i];if(r.n)S.resp.principal=r.n;openStyle='p:'+r.id},
     addK(){S.kekki.push({n:'',custo:'',acao:'',d:''})},rmK(){S.kekki.splice(i,1)},
     addRd(){S.rd.push({tipo:'Geral',cond:'-',v:0})},rmRd(){S.rd.splice(i,1)},
     addA(){S.armas.push({nome:'',bonus:'',dano:'',crit:'',tipo:'',alc:'',props:''})},rmA(){S.armas.splice(i,1)},
@@ -1190,6 +1311,7 @@ main.addEventListener('click',e=>{
   if(!A[a])return;A[a]();queueSave();
   if(a==='more'){renderCatalog();return}
   const sc=scrollY;render();scrollTo(0,sc);
+  if(rpFoco){const c=document.getElementById('rp-'+rpFoco);rpFoco='';if(c){c.scrollIntoView({block:'start',behavior:'smooth'});const n=c.querySelector('input');if(n)n.focus({preventScroll:true})}}
 });
 function loadImg(file){const img=new Image(),url=URL.createObjectURL(file);
   img.onload=()=>{const r=Math.min(1,360/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);
