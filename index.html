@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha Caçadores & Demônios</title>
+<meta name="claude:search" content="Ficha de personagem automatizada para Caçadores & Demônios, suplemento de Feiticeiros & Maldições. Calcula atributos, perícias, testes de resistência, vida, PE, Defesa, ataques e custos das formas de respiração, com despertares e treinamentos que mudam os números sozinhos. Escolha dons, habilidades, talentos e formas de respiração do livro e eles entram na ficha. Visual de papel washi com tinta preta e vermelho de lâmina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ficha de mesa, direta; consulta rápida no meio do combate
+   IDEA: registro do Esquadrão de Caçadores: papel washi, tinta sumi, faixa com ondas seigaiha, vermelho de lâmina
+   PICTURE: a própria ficha; cabeçalho escuro com ondas e os números vitais grandes logo abaixo
+   COLOUR and TYPE: washi #f3efe6 / sumi #141414 / vermelho #b3202a / índigo #23395b; Dela Gothic One + Zen Kaku Gothic New
+   LAYOUT: abas; grade de painéis que vira uma coluna abaixo de 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe6,#0e0f12);--paper:light-dark(#fffdf8,#181a1f);--ink:light-dark(#141414,#ece8df);
+--mute:light-dark(#655f55,#a29c91);--line:light-dark(#d8d0c0,#30333a);--red:light-dark(#b3202a,#ff5a63);
+--redbg:light-dark(#f8e1e2,#3b1519);--ind:light-dark(#23395b,#8fb0e0);--field:light-dark(#fff,#111317)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:20px;margin-bottom:10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-family:"Zen Kaku Gothic New";font-size:13px;color:var(--mute);font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:16px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);padding:0;margin:0;flex:none}
+input[type=number]{text-align:right}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--paper);border-radius:6px;padding:8px 12px;min-height:40px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.ghost{border-color:var(--line)}
+button.sm{min-height:32px;padding:4px 9px;font-size:14px}
+header{background:#141414;color:#f3efe6;padding:14px max(4vw,14px) 0;position:relative;overflow:hidden}
+header .waves{position:absolute;inset:0;opacity:.13;pointer-events:none}
+header>*:not(.waves){position:relative}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:46px;height:46px;flex:none}
+.brand h1{font-size:clamp(20px,3vw,28px)}
+.brand p{margin:0;font-size:13px;opacity:.75}
+.chars{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chars select{background:#0000;color:inherit;border-color:#ffffff55;max-width:220px}
+.chars select option{color:#000}
+.chars button{background:#0000;color:inherit;border-color:#ffffff55}
+#acct{display:flex;gap:8px;align-items:center;color:#f3efe6;font-size:14px}
+#acct img{width:28px;height:28px;border-radius:50%;border:2px solid #f3efe6}
+#status{font-size:13px;opacity:.8;white-space:nowrap}
+nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav a{flex:none;color:inherit;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;white-space:nowrap;opacity:.75;font-weight:500}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:18px max(4vw,14px) 60px;max-width:1320px;margin:0 auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.p{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:1050px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1 1 140px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+label>input,label>select,label>textarea{margin-top:3px;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);font-weight:400}
+.vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.vit{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.vit .big{font-family:"Dela Gothic One";font-size:clamp(28px,4vw,40px);line-height:1}
+.vit .big small{font-size:.45em;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.bar.pe i{background:var(--ind)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini label{font-size:12px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mute);text-align:left;font-weight:500;padding:4px}
+td{padding:3px 4px;border-top:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.tot{font-family:"Dela Gothic One";font-size:18px;text-align:right;white-space:nowrap}
+td input[type=number]{width:62px}
+td select{padding:3px;width:76px}
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.attr{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.attr b{display:block;font-family:"Dela Gothic One";font-size:13px}
+.attr .mod{font-family:"Dela Gothic One";font-size:34px;line-height:1.1}
+.attr .val{font-size:13px;color:var(--mute)}
+.attr .ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.attr .ins label{font-size:11px}
+.attr .ins input{padding:4px;text-align:center}
+.attr .auto{font-size:12px;color:var(--red);min-height:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat>span{font-size:12px;color:var(--mute);display:block}
+.stat b{font-family:"Dela Gothic One";font-size:24px;font-weight:400;display:block}
+.stat input,.stat select{margin-top:4px;padding:3px 6px;font-size:14px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute);white-space:nowrap}
+.tag.red{border-color:var(--red);color:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+.warn{background:var(--redbg);border-left:3px solid var(--red);padding:8px 10px;border-radius:6px;font-size:14px}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.card>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary b{flex:1 1 200px}
+.card .body{padding:0 12px 12px;white-space:pre-line;font-size:15px}
+.card.have{border-color:var(--red)}
+/* cartões de habilidade */
+.hab{--k:var(--mute);--kb:transparent;border:1px solid var(--line);border-left:5px solid var(--k);border-radius:12px;background:var(--paper);box-shadow:0 1px 0 var(--line);transition:box-shadow .15s,transform .15s}
+.hab:hover{box-shadow:0 4px 14px light-dark(#0000001a,#0006)}
+.hab[open]{box-shadow:0 6px 20px light-dark(#0000001f,#0008)}
+.hab>summary{position:relative;list-style:none;cursor:pointer;padding:12px 12px 12px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+.hab>summary::-webkit-details-marker{display:none}
+.seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:light-dark(#fff,#111);font:15px/1 "Dela Gothic One",system-ui;text-align:center;flex:none;grid-row:span 2}
+.seal small{display:block;font:700 8px/1 "Zen Kaku Gothic New",system-ui;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ht{display:flex;flex-direction:column;gap:2px}
+.ht b{font:17px/1.15 "Dela Gothic One",system-ui;letter-spacing:.01em}
+.hsub{color:var(--mute);font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hab[open] .hsub{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:2/4;align-items:center}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--kb);color:var(--k);border:1px solid color-mix(in srgb,var(--k) 35%,transparent);white-space:nowrap}
+.chip.plain{background:transparent;color:var(--mute);border-color:var(--line);font-weight:500}
+.chip.pe{background:var(--ind);color:light-dark(#fff,#111);border-color:transparent}
+.seal{grid-column:1;grid-row:1/3}.ht{grid-column:2;grid-row:1}.hend{display:flex;gap:6px;align-items:center;grid-column:3;grid-row:1}.chips{grid-row:2}
+.chev{width:22px;height:22px;display:grid;place-items:center;color:var(--mute);transition:transform .2s}
+.chev::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}
+.hab[open] .chev{transform:rotate(180deg)}
+.hab .body{padding:4px 16px 16px 64px;white-space:pre-line;font-size:15px;line-height:1.6;border-top:1px dashed var(--line);margin-top:2px;padding-top:12px}
+.ribbon{position:absolute;top:-1px;right:14px;background:var(--k);color:light-dark(#fff,#111);font:700 11px/1 "Zen Kaku Gothic New",system-ui;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px 7px;border-radius:0 0 6px 6px}
+.hab.has-ribbon>summary{padding-top:22px}
+.hctl{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px;padding:10px;border-radius:10px;background:light-dark(#f6f2ea,#111317)}
+.hctl label{width:80px}.hctl label.w{width:110px}
+.k-esp{--k:var(--ind);--kb:light-dark(#e3e9f3,#1c2738)}
+.k-tal{--k:light-dark(#8a5a12,#e0b66a);--kb:light-dark(#f6ead3,#33280f)}
+.k-ori{--k:var(--red);--kb:var(--redbg)}
+.k-dom{--k:light-dark(#2f6b4f,#7fd1a6);--kb:light-dark(#dcefe5,#14301f)}
+.k-oni{--k:light-dark(#6a2f6b,#d79be0);--kb:light-dark(#f1e1f2,#2e1630)}
+.k-desp{--k:light-dark(#b3202a,#ff8a90);--kb:var(--redbg)}
+.k-gen{--k:light-dark(#655f55,#a29c91);--kb:light-dark(#efebe3,#24262b)}
+.hgroup{border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(180deg,var(--kb),transparent 120px);display:flex;flex-direction:column;gap:10px}
+.hgroup>.hhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hgroup>.hhead h3{font-size:17px;color:var(--k)}
+.hgroup>.hhead .chip{margin-left:auto}
+.hab.have .seal{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--k)}
+.hlist{display:flex;flex-direction:column;gap:10px}
+@media(max-width:600px){.hab .body{padding-left:14px}.seal{width:36px;height:36px;font-size:13px}.ht b{font-size:16px}}
+.filters{display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.count{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.count b{font-family:"Dela Gothic One";font-weight:400}
+.count.over{border-color:var(--red);color:var(--red)}
+.toggles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.tog{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.tog.on{border-color:var(--red);background:var(--redbg)}
+.tog small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.dots{display:flex;gap:6px;align-items:center}
+.portrait{width:100%;aspect-ratio:3/4;max-height:340px;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;overflow:hidden;background:var(--field);color:var(--mute);font-size:14px;text-align:center;cursor:pointer}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.scroll{overflow-x:auto}
+.del{border:none;background:none;color:var(--mute);min-height:32px;padding:2px 6px;font-size:18px}
+.del:hover{color:var(--red)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);max-width:min(640px,92vw);width:100%}
+dialog::backdrop{background:#0008}
+.muted{color:var(--mute)}
+.hidden{display:none!important}
+@media(max-width:600px){table{font-size:14px}td input[type=number]{width:52px}.mini{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="waves" aria-hidden="true"><defs><pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="8"/><circle cx="0" cy="10" r="18"/><circle cx="40" cy="10" r="18"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sg)"/></svg>
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#b3202a"/><path d="M10 34 L36 10" stroke="#f3efe6" stroke-width="4" stroke-linecap="round"/><path d="M14 38 l-4-4 M33 13 l4 -4" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="21" fill="none" stroke="#f3efe6" stroke-width="2"/></svg>
+      <div><h1>Caçadores & Demônios</h1><p>Ficha automatizada · suplemento 0.1c de Feiticeiros & Maldições</p></div>
+    </div>
+    <div class="chars">
+      <select id="charSel" aria-label="Personagem"></select>
+      <button class="sm" id="bNew">Nova</button>
+      <button class="sm" id="bDup">Duplicar</button>
+      <button class="sm" id="bIO">Exportar / importar</button>
+      <span id="status">carregando…</span>
+      <span id="acct" class="hidden"></span>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#respiracoes">Respirações e Kekkijutsu</a><a href="#treinamentos">Treinamentos</a><a href="#registro">Registro e inventário</a>
+  </nav>
+</header>
+<main id="main"><p class="muted">Carregando o livro…</p></main>
+
+<dialog id="dlgLogin">
+  <h2>Entre para salvar suas fichas</h2>
+  <p>Com a conta Google, suas fichas ficam guardadas no banco e aparecem em qualquer aparelho em que você entrar.</p>
+  <div class="row" style="margin-top:14px"><button class="pri" id="bIn2">Entrar com Google</button><button class="ghost" id="bSem">Usar sem conta</button></div>
+  <p class="note" style="margin-top:10px">Sem conta, a ficha fica só neste navegador. Você pode entrar depois: o que já estiver aqui vai junto para a conta.</p>
+</dialog>
+<dialog id="dlgIO">
+  <h2>Exportar ou importar</h2>
+  <p class="note">A ficha já salva sozinha a cada mudança. Use isto para guardar uma cópia, mandar a ficha para o mestre ou levar para outro aparelho.</p>
+  <div class="row" style="margin-bottom:10px">
+    <button id="bCopy">Copiar ficha (texto)</button>
+    <button id="bDown" class="hidden">Baixar arquivo .json</button>
+    <label style="flex:1 1 200px">Importar arquivo .json<input type="file" id="fImp" accept=".json,application/json"></label>
+  </div>
+  <label>Ou cole o texto de uma ficha<textarea id="tImp" placeholder="{ ... }"></textarea></label>
+  <div class="row" style="margin-top:10px;justify-content:space-between">
+    <button class="ghost" id="bDel">Apagar esta ficha</button>
+    <span class="row"><button class="ghost" id="bClose">Fechar</button><button class="pri" id="bImp">Importar texto</button></span>
+  </div>
+  <p id="ioMsg" class="note"></p>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* ================= REGRAS (planilha + suplemento) ================= */
+const ATR=['FOR','DES','CON','INT','SAB','PRE'],FIS=['FOR','DES','CON'];
+const ATRN={FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',PRE:'Presença'};
+const ESP={
+ 'Lutador':{pv1:12,dv:12,fixo:7,pe:4,chave:['FOR','DES'],tr:'Fortitude ou Reflexos',per:'Atletismo ou Acrobacia + 3 quaisquer (sem ofícios)'},
+ 'Especialista em Combate':{pv1:12,dv:10,fixo:6,pe:4,chave:['FOR','DES','SAB'],tr:'Fortitude ou Reflexos',per:'Atletismo ou Acrobacia + 3 quaisquer (sem ofícios)'},
+ 'Suporte':{pv1:10,dv:8,fixo:5,pe:5,somaMod:true,chave:['PRE','SAB'],tr:'Astúcia ou Vontade',per:'Ofício (Farmacêutico), Medicina, Prestidigitação + 3 quaisquer; treinado em armas Nichirin'}
+};
+const PER=[['Acrobacia','DES'],['Atletismo','FOR'],['Direção','DES'],['Enganação','PRE'],['Feitiçaria*','INT'],['Furtividade','DES'],['História','INT'],['Intimidação','PRE'],['Intuição','SAB'],['Investigação','INT'],['Medicina*','SAB'],['Ocultismo','SAB'],['Percepção','SAB'],['Performance','PRE'],['Persuasão','PRE'],['Prestidigitação*','DES'],['Sobrevivência','SAB'],['Tecnologia','INT'],['Teologia','INT']];
+const TRS=[['Astúcia','INT'],['Fortitude','CON'],['Reflexos','DES'],['Vontade','SAB']];
+const PATENTES=['','Mizunoto','Mizunoe','Kanoto','Kanoe','Tsuchinoto','Tsuchinoe','Hinoto','Hinoe','Kinoto','Kinoe','Hashira','Tsuguko','Kakushi','Lua Inferior','Lua Superior','Oni comum'];
+const DANOS=['Geral','Físicos','Cortante','Impacto','Perfurante','Queimante','Chocante','Sônico','Energético','Psíquico','Radiante','Necrótico','Venenoso','Congelante'];
+const DESP=[
+ ['marca','Marca do Caçador','+2 em FOR/DES/CON (até 28 de base), +2 Defesa, +4,5 m, respirações −1 PE'],
+ ['lamina','Lâmina Nichirin Vermelha','Nichirin +1d de dano; regeneração de Oni cortada'],
+ ['mundo','Mundo Transparente','+4 Defesa, +4 acerto, margem de crítico −2; −4 PE por turno'],
+ ['altruista','Estado Altruísta','Mundo Transparente sem custo; invisível fora da visão'],
+ ['hashira','Hashira','Nichirin Destruidora; formas da respiração principal +1 nível'],
+ ['sol','Conquistar o Sol','Oni: imune ao sol, limite de nível +5'],
+ ['morte','Conquistar a Morte','Oni: sobrevive à decapitação'],
+ ['luaInf','Lua Inferior','Oni: Aura Macabra'],
+ ['luaSup','Lua Superior','Oni: Aura Ameaçadora']];
+const TREINOS=[
+ {k:'ctc',n:'Concentração Total Constante',ref:'Respiração de Concentração Total Constante',e:[['ctc1','Primeira etapa','Forma de respiração dá +1 (não +2) nos físicos; físicos +1 e limite +1'],['ctc2','Segunda etapa','Formas de respiração custam −1 PE'],['ctc3','Terceira etapa','Sem bônus de forma; físicos +1 e limite +1; +4 nos físicos em treinos']]},
+ {k:'ctm',n:'Concentração Total Melhorada',ref:'Respiração de Concentração Total Melhorada',e:[['ctmRest','Respiração de Restauração','Ação Comum: recebe seu bônus de treinamento em PE temporário'],['ctmReg','Respiração de Regeneração','Ação Comum: 1d10 + metade do nível em vida temporária'],['ctmHom','Respiração de Homeostase','Para sangramentos e hemorragias'],['ctmRec','Respiração de Recuperação','Ação Completa: ignora um nível de exaustão até o fim do combate']]},
+ {k:'reab',n:'Reabilitação',ref:'Treinamento de Reabilitação',e:[['reab1','Primeira etapa','Recupera +1 nos físicos perdidos'],['reab2','Segunda etapa','Recupera +1 por oponente derrotado'],['reab3','Terceira etapa','Recupera +1 por oponente derrotado']]},
+ {k:'rep',n:'Ação Repetitiva',ref:'Ação Repetitiva',e:[['acaoRep','Primeira etapa','Físicos +2 e limite +2; +6 nos físicos em treinos']]},
+ {k:'mcc',n:'Marca do Caçador Constante',ref:'Marca do Caçador Constante',e:[['marcaConst','Concluído','Marca sempre ativa: +2 físicos, +2 Defesa, +4,5 m, respirações −1 PE; +6 nos físicos em treinos']]},
+ {k:'has',n:'Treinamento Hashira',ref:'Treinamento Hashira',e:[['som','Som','+1 PE a cada 2 níveis'],['nevoa','Névoa','+1,5 m e +2 nas jogadas de ataque'],['amor','Amor','+2 Defesa e +1,5 m'],['serpente','Serpente','Margem de crítico −1'],['vento','Vento','+1 de vida por nível'],['pedra1','Pedra (1ª)','RD 5 contra dano físico e congelante'],['pedra2','Pedra (2ª)','+2 nas jogadas de ataque'],['pedra3','Pedra (3ª)','+2 Defesa'],['fogo','Fogo','+2 níveis de dano armado e desarmado'],['inseto','Inseto','+2 em um atributo mental (coloque em Bônus)'],['flor','Flor','Imune a Aura Malévola e Aura Ameaçadora'],['hashiraFim','Treino concluído','Limite de nível do Caçador +5']]}];
+
+/* ================= ESTADO ================= */
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+function blank(){return{id:uid(),v:1,updated:Date.now(),nome:'Novo caçador',jogador:'',campanha:'',patente:'Mizunoto',xp:0,imagem:'',
+  origem:'Caçador de Oni',dom:'',sede:'',classes:[{esp:'Especialista em Combate',nivel:1,chave:'FOR'}],
+  atributos:Object.fromEntries(ATR.map(a=>[a,{base:10,bonus:0,penal:0}])),
+  pv:{perdidos:0,curados:0,temp:0},pe:{perdidos:0,curados:0,temp:0},alt:{nome:'Valor alternativo',atual:0,max:0},exaustao:0,morte:{s:0,f:0},
+  dvGastos:0,respAtiva:false,semRevest:true,desp:{},treino:{},treinoAtr:Object.fromEntries(ATR.map(a=>[a,{b:0,t:0}])),vidaNvl:0,vidaFixo:0,
+  per:{},perAtr:{},oficios:['Farmacêutico','',''],extras:[{nome:'',atr:'-'},{nome:'',atr:'-'}],tr:{},
+  atk:{cc:{atr:'FOR',t:true,o:0},dist:{atr:'DES',t:true,o:0},gf:{o:0}},cdAtr:'',
+  outros:{def:0,desl:0,aten:0,ini:0,cd:0,pv:0,pe:0},
+  rd:[{tipo:'Geral',cond:'-',v:0}],habs:[],resp:{principal:'',formas:[]},kekki:[],armas:[],inv:[],
+  reg:{aparencia:'',idade:'',genero:'',altura:'',tendencia:'',cor:'',tracos:'',ideais:'',ligacoes:'',complicacoes:'',nucleo:'',historia:'',notas:''}}}
+let DATA=null,S=null,ALL=[];
+const LKEY='cd-fichas-v1';
+
+/* ================= CÁLCULOS ================= */
+const mod=v=>Math.floor((v-10)/2);
+const has=n=>S.habs.some(h=>h.n===n);
+function calc(s){
+  const C={},t=s.treino||{},d=s.desp||{};
+  const N=Math.max(1,s.classes.reduce((a,c)=>a+(+c.nivel||0),0));C.N=N;C.half=Math.floor(N/2);
+  C.tb=N<=20?2+Math.floor((N-1)/4):6+(N>=21?1:0)+(N>=26?1:0);C.tbM=Math.floor(C.tb*1.5);
+  const ex=+s.exaustao||0;C.ex=ex;
+  C.marca=!!(d.marca||t.marcaConst);
+  C.cacador=s.origem==='Caçador de Oni';
+  const dom=C.cacador?s.dom:'';
+  C.at={};C.m={};C.auto={};
+  const respB=s.respAtiva?(t.ctc3?0:t.ctc1?1:2):0;
+  for(const a of ATR){const x=s.atributos[a];let v=(+x.base||0)+(+x.bonus||0)-(+x.penal||0);const au=[];
+    if(FIS.includes(a)){
+      if(C.marca&&v<=28){v+=2;au.push('Marca +2')}
+      const ctc=t.ctc3?2:t.ctc1?1:0;if(ctc){v+=ctc;au.push('Concentração +'+ctc)}
+      if(t.acaoRep){v+=2;au.push('Ação Repetitiva +2')}
+      if(respB){v+=respB;au.push('Respiração +'+respB)}
+    }
+    if(a==='CON'&&dom==='Sangue Doce'&&N>=3){v+=2;au.push('Sangue Doce +2')}
+    if(a==='FOR'&&dom==='Força Desenvolvida'){v+=4;au.push('Força Desenvolvida +4')}
+    C.at[a]=v;C.m[a]=mod(v);C.auto[a]=au.join(' · ')}
+  const prof=(T,M)=>M?C.tbM:(T?C.tb:0);
+  C.per={};
+  PER.forEach(([n,a])=>{const p=s.per[n]||{};const at=s.perAtr[n]||a;C.per[n]=C.m[at]+C.half+prof(p.t,p.m)+(+p.o||0)-ex});
+  s.oficios.forEach((o,i)=>{const p=s.per['Ofício#'+i]||{};const at=s.perAtr['Ofício#'+i]||'INT';C.per['Ofício#'+i]=C.m[at]+C.half+prof(p.t,p.m)+(+p.o||0)-ex});
+  s.extras.forEach((o,i)=>{const p=s.per['Extra#'+i]||{};C.per['Extra#'+i]=o.atr==='-'?null:C.m[o.atr]+C.half+prof(p.t,p.m)+(+p.o||0)-ex});
+  C.tr={};TRS.forEach(([n,a])=>{const p=s.tr[n]||{};C.tr[n]=C.m[a]+C.half+prof(p.t,p.m)+(+p.o||0)-ex-(n==='Reflexos'&&ex>=2?3:0)});
+  // Vida (planilha: 1º nível fixo + valor fixo por nível seguinte)
+  const fc=has('Físico Controlado');const con=fc?Math.min(Math.max(C.m.PRE,C.m.SAB),4):C.m.CON;C.fc=fc;
+  let pv=0;const dv=[],pvSrc=[],cnm=fc?'Físico Controlado':'CON';
+  s.classes.forEach((c,i)=>{const e=ESP[c.esp],n=+c.nivel||0;if(!e||!n)return;
+    pv+=i===0?e.pv1+con+(n-1)*(e.fixo+con):n*(e.fixo+con);dv.push({n,d:e.dv});
+    pvSrc.push(c.esp+': '+(i===0?(e.pv1+'+'+cnm+' no 1º nível'+(n>1?', +'+e.fixo+'+'+cnm+' por nível seguinte':'')):(n+'× ('+e.fixo+'+'+cnm+')')))});
+  if(t.vento){pv+=N;pvSrc.push('Vento +'+N)}
+  if(dom==='Sangue Doce'){pv+=N+(N>=5?C.m.CON:0);pvSrc.push('Sangue Doce')}
+  if(has('Anatomia Horrenda')){pv+=N;pvSrc.push('Anatomia Horrenda +'+N)}
+  pv+=N*(+s.vidaNvl||0)+(+s.vidaFixo||0)+(+s.outros.pv||0);
+  C.pvSrc=pvSrc.join(' · ');C.pvBase=Math.max(0,pv);let mx=C.pvBase;
+  if(ex>=5)mx-=Math.max(50,Math.floor(C.pvBase*.5));else if(ex>=3)mx-=Math.max(20,Math.floor(C.pvBase*.25));
+  C.pvMax=Math.max(0,mx);C.pvAtual=C.pvMax-(+s.pv.perdidos||0)+(+s.pv.curados||0)+(+s.pv.temp||0);
+  let g=+s.dvGastos||0;C.dv=dv.map(x=>{const r=Math.max(0,x.n-g);g=Math.max(0,g-x.n);return r+'d'+x.d}).join(' + ')||'—';C.dvTot=dv.reduce((a,x)=>a+x.n,0);
+  // PE
+  let pe=0;const peSrc=[];s.classes.forEach(c=>{const e=ESP[c.esp],n=+c.nivel||0;if(e&&n){pe+=n*e.pe;peSrc.push(c.esp+': '+e.pe+' × '+n)}});
+  if(s.classes.some(c=>c.esp==='Suporte'&&+c.nivel>0)){const v=Math.max(C.m.SAB,C.m.PRE);pe+=v;peSrc.push('Suporte: +maior entre SAB e PRE ('+v+')')}
+  if(t.som){pe+=Math.floor(N/2);peSrc.push('Som +'+Math.floor(N/2))}
+  C.peSrc=peSrc.join(' · ');
+  pe+=(+s.outros.pe||0);C.peMax=Math.max(0,pe);C.peAtual=C.peMax-(+s.pe.perdidos||0)+(+s.pe.curados||0)+(+s.pe.temp||0);
+  // carga
+  C.carga=8+2*C.m.FOR;C.esp=s.inv.reduce((a,i)=>a+(+i.peso||0)*(+i.qtd||0),0);C.sobre=C.esp>C.carga;
+  // especialização principal (mais níveis)
+  const main=[...s.classes].sort((a,b)=>(+b.nivel||0)-(+a.nivel||0))[0]||{};C.main=main.esp;
+  const lutN=+(s.classes.find(c=>c.esp==='Lutador')||{}).nivel||0;
+  C.defLeve=main.esp==='Lutador'&&lutN>=2&&s.semRevest;
+  const db=[];const add=(v,l)=>{if(v){db.push(l)}return v||0};
+  C.def=10+C.m.DES+C.half+(+s.outros.def||0)+add(C.marca?2:0,'Marca +2')+add(d.mundo?4:0,'Mundo Transparente +4')+add(t.amor?2:0,'Amor +2')+add(t.pedra3?2:0,'Pedra +2')
+    +add(dom==='Visão Aguçada'?2:0,'Visão Aguçada +2')+add(dom==='Tato Aguçado'&&N>=5?2:0,'Tato Aguçado +2')+add(C.defLeve?C.m.CON:0,'Defesa Leve '+sg(C.m.CON))-ex-(ex>=2?3:0)-(C.sobre?5:0);
+  C.defSrc=db.join(' · ');
+  const dl=9+(+s.outros.desl||0)+(C.marca?4.5:0)+(t.nevoa?1.5:0)+(t.amor?1.5:0)+(has('Conexão Profana')?4.5:0);
+  C.desl=Math.max(0,Math.ceil(dl/1.5)*1.5-1.5*ex-(C.sobre?4.5:0));
+  C.ini=C.m.DES+(+s.outros.ini||0)+(dom==='Tato Aguçado'&&N>=5?3:0)-ex;
+  C.aten=10+C.per['Percepção']+(+s.outros.aten||0)+(dom==='Visão Aguçada'?5:0);
+  const cdA=s.cdAtr||((s.classes[0]||{}).chave)||'FOR';C.cdAtr=cdA;
+  C.cd=10+(+s.outros.cd||0)+C.tb+C.half+C.m[cdA]-ex;
+  const atkB=(d.mundo?4:0)+(t.nevoa?2:0)+(t.pedra2?2:0);C.atkB=atkB;
+  const a=s.atk;
+  C.cc=(a.cc.t?C.tb:0)+C.half+(+a.cc.o||0)+C.m[a.cc.atr]+atkB-ex;
+  C.dist=(a.dist.t?C.tb:0)+C.half+(+a.dist.o||0)+C.m[a.dist.atr]+atkB-ex;
+  C.gf=C.tb+C.half+(+a.gf.o||0)+Math.max(...ATR.map(x=>C.m[x]))-ex;
+  // treinos: valor considerado
+  const tf=Math.max(t.ctc3?4:0,t.acaoRep?6:0,t.marcaConst?6:0);C.tf=tf;
+  C.ta={};for(const x of ATR){const o=s.treinoAtr[x]||{};C.ta[x]=C.at[x]+(+o.b||0)+(+o.t||0)+(FIS.includes(x)?tf:0)}
+  // respirações
+  C.secMax=Math.max(0,Math.floor(C.m.INT/2));
+  C.secs=[...new Set(s.resp.formas.filter(f=>f.resp&&f.resp!==s.resp.principal).map(f=>f.resp))];
+  C.custoRed=(t.ctc2?1:0)+(C.marca?1:0);
+  // limites
+  C.nivMax=C.cacador?10+(t.hashiraFim?5:0):15+(d.sol?5:0);
+  C.grau='';
+  C.habEsp=s.classes.reduce((x,c)=>x+Math.max(0,(+c.nivel||0)-1),0)+(dom==='Sem Dom'?1:0);
+  C.carac=C.cacador?0:1+[4,8,12].filter(l=>N>=l).length;
+  C.ptsAtr=s.classes.reduce((x,c)=>x+2*Math.floor((+c.nivel||0)/4),0);
+  return C;
+}
+function sg(n){return n==null?'—':(n>=0?'+':'')+n}
+function custoForma(f){if(f.custo===''||f.custo==null||isNaN(+f.custo))return '—';let c=+f.custo+(f.resp&&f.resp!==S.resp.principal?1:0)-C.custoRed;return Math.max(1,c)}
+
+/* ================= UTIL ================= */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=q=>document.querySelector(q);
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++){if(x[k[i]]==null)x[k[i]]={};x=x[k[i]]}x[k[k.length-1]]=v}
+const inp=(p,type='text',extra='')=>{const v=getP(S,p);
+  if(type==='checkbox')return `<input type="checkbox" data-p="${esc(p)}" ${v?'checked':''} ${extra}>`;
+  return `<input type="${type}" data-p="${esc(p)}" value="${esc(v??'')}" ${type==='number'?'inputmode="numeric"':''} ${extra}>`};
+const sel=(p,opts,extra='')=>{const v=getP(S,p);return `<select data-p="${esc(p)}" ${extra}>${opts.map(o=>{const [val,lab]=Array.isArray(o)?o:[o,o];return `<option value="${esc(val)}" ${String(v??'')===String(val)?'selected':''}>${esc(lab)}</option>`}).join('')}</select>`};
+const ta=(p,ph='')=>`<textarea data-p="${esc(p)}" placeholder="${esc(ph)}">${esc(getP(S,p)||'')}</textarea>`;
+const cv=(k,v)=>`<span data-c="${esc(k)}">${esc(v)}</span>`;
+const findHab=n=>ALL.find(h=>h.n===n);
+
+/* ================= SALVAR ================= */
+let saveT=null;
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){return{}}}
+function saveLocal(all){try{localStorage.setItem(LKEY,JSON.stringify(all));return true}catch(e){return false}}
+const status=t=>$('#status').textContent=t;
+function queueSave(){S.updated=Date.now();status('salvando…');clearTimeout(saveT);saveT=setTimeout(saveNow,700)}
+const docOf=f=>({json:JSON.stringify(f),nome:f.nome||'',updated:f.updated||Date.now(),apagada:false});
+/* Banco remoto: Supabase (site próprio) ou banco do Claude (artifact). RB = {nome,save,del,list} */
+let RB=null,SB=null;
+function claudeBackend(c,id){const col=()=>c.collection('data/users/'+id+'/fichas');return{nome:'sua conta',
+  save:f=>col().doc(f.id).set(docOf(f)),
+  del:f=>col().doc(f.id).set({...docOf(f),updated:Date.now(),apagada:true}),
+  list:async()=>{const snap=await col().get();const docs=snap.docs||snap||[];return docs.map(d=>{const x=d.data?d.data():d;if(!x||!x.json)return null;try{return{f:JSON.parse(x.json),apagada:!!x.apagada,updated:+x.updated||0}}catch(e){return null}}).filter(Boolean)}}}
+function supaBackend(sb,uid){const T=()=>sb.from('fichas');const ok=({error})=>{if(error)throw error};return{nome:'sua conta Google',
+  save:async f=>ok(await T().upsert({user_id:uid,id:f.id,nome:f.nome||'',dados:f,updated:f.updated||Date.now(),apagada:false})),
+  del:async f=>ok(await T().upsert({user_id:uid,id:f.id,nome:f.nome||'',dados:{id:f.id},updated:Date.now(),apagada:true})),
+  list:async()=>{const {data,error}=await T().select('id,dados,updated,apagada');if(error)throw error;
+    return (data||[]).map(r=>({f:{...(r.dados||{}),id:r.id},apagada:!!r.apagada,updated:+r.updated||0}))}}}
+async function saveNow(){
+  clearTimeout(saveT);
+  const all=loadLocal();all.fichas=all.fichas||{};all.fichas[S.id]=S;all.atual=S.id;const okL=saveLocal(all);
+  let okD=false;if(RB){try{await RB.save(S);okD=true}catch(e){console.warn(e)}}
+  status(okD?'salvo na '+RB.nome+' ✓':RB?'sem conexão: salvo neste navegador':okL?'salvo neste navegador ✓':'não foi possível salvar');refreshChars();
+}
+const fichas=()=>Object.values(loadLocal().fichas||{});
+async function syncRemote(){
+  try{
+    const rows=await RB.list();
+    const all=loadLocal();all.fichas=all.fichas||{};let changed=false;const seen=new Set();
+    for(const x of rows){const f=x.f;if(!f||!f.id)continue;seen.add(f.id);
+      const loc=all.fichas[f.id];
+      if(x.apagada){if(loc&&(loc.updated||0)<=x.updated){delete all.fichas[f.id];changed=true}continue}
+      if(!loc||(f.updated||0)>(loc.updated||0)){all.fichas[f.id]=f;changed=true}
+      else if((loc.updated||0)>(f.updated||0))RB.save(loc).catch(()=>{})}
+    for(const f of Object.values(all.fichas))if(!seen.has(f.id))RB.save(f).catch(()=>{});
+    if(changed){saveLocal(all);const cur=all.fichas[S.id]||Object.values(all.fichas)[0];if(cur){S=migrate(cur);render()}}
+    status('sincronizado com a '+RB.nome+' ✓');refreshChars();
+  }catch(e){console.warn(e);status('sem conexão com o banco: salvo neste navegador')}
+}
+async function initDb(){
+  try{const c=await claude.use('db'),u=await claude.use('user');if(!c||!u)return;
+    const id=await u.id();if(!id)return;RB=claudeBackend(c,id);await syncRemote()}catch(e){status('salvo neste navegador')}
+}
+/* ---------- Supabase + login com Google ---------- */
+const CFG=window.CD_CONFIG||{};
+const supaOn=()=>!!(CFG.supabaseUrl&&CFG.supabaseKey);
+async function initSupabase(){
+  const load=src=>new Promise((ok,no)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=no;document.head.appendChild(el)});
+  try{await load('supabase.js')}catch(e){try{await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js')}catch(e2){}}
+  if(!window.supabase||!window.supabase.createClient){status('não consegui carregar o login: salvo neste navegador');return}
+  SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+  const {data}=await SB.auth.getSession();
+  if(location.search.includes('code='))history.replaceState(null,'',location.pathname+location.hash);
+  await onSession(data.session);
+  SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&!RB)onSession(ses);if(ev==='SIGNED_OUT')onSession(null)});
+}
+async function onSession(ses){
+  if(ses&&ses.user){
+    const u=ses.user,md=u.user_metadata||{};
+    RB=supaBackend(SB,u.id);
+    const all=loadLocal();
+    if(all.dono&&all.dono!==u.id){localStorage.removeItem(LKEY);S=blank();render()} // outra pessoa usou este navegador
+    const a2=loadLocal();a2.dono=u.id;saveLocal(a2);
+    acct(`${md.avatar_url?`<img src="${esc(md.avatar_url)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((md.full_name||md.name||u.email||'').split(' ')[0])}</span><button class="sm" id="bOut">Sair</button>`);
+    $('#dlgLogin').open&&$('#dlgLogin').close();
+    await syncRemote();
+  }else{
+    RB=null;
+    acct(`<button class="sm pri" id="bIn">Entrar com Google</button>`);
+    if(!localStorage.getItem('cd-semconta'))$('#dlgLogin').showModal();
+    status('sem conta: salvo só neste navegador');
+  }
+}
+function acct(h){const el=$('#acct');el.innerHTML=h;el.classList.remove('hidden')}
+async function loginGoogle(){
+  const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)status('o login falhou: '+error.message)}
+async function logout(){
+  await saveNow();await SB.auth.signOut();
+  localStorage.removeItem(LKEY);S=blank();render();refreshChars();status('você saiu da conta');
+}
+function migrate(f){const b=blank();const o=Object.assign(b,f);for(const k of ['atributos','pv','pe','alt','morte','atk','outros','reg','resp','desp','treino','treinoAtr','perAtr'])o[k]=Object.assign(b[k]||{},f[k]||{});return o}
+function refreshChars(){const fs=fichas();if(!fs.find(f=>f.id===S.id))fs.push(S);fs.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+  $('#charSel').innerHTML=fs.map(f=>`<option value="${esc(f.id)}" ${f.id===S.id?'selected':''}>${esc(f.nome||'Sem nome')}</option>`).join('')}
+
+/* ================= RENDER ================= */
+let C={};
+const route=()=>(location.hash||'#ficha').slice(1);
+function render(){
+  C=calc(S);const r=route();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+  $('#main').innerHTML=({ficha:vFicha,habilidades:vHabs,respiracoes:vResp,treinamentos:vTrein,registro:vReg}[r]||vFicha)();
+  if(r==='habilidades')renderCatalog();
+  upd();
+}
+function flat(){
+  const pct=(a,b)=>(b?Math.max(0,Math.min(100,a/b*100)):0)+'%';
+  const m={N:C.N,tb:sg(C.tb),pvMax:C.pvMax,pvAtual:C.pvAtual,peMax:C.peMax,peAtual:C.peAtual,dv:C.dv,def:C.def,defSrc:C.defSrc||'',pvSrc:C.pvSrc||'',peSrc:C.peSrc||'',ini:sg(C.ini),aten:C.aten,
+    desl:String(C.desl).replace('.',',')+' m',cd:C.cd,cc:sg(C.cc),dist:sg(C.dist),gf:sg(C.gf),carga:C.carga,espOc:String(C.esp).replace('.',','),
+    sobre:C.sobre,ex3:C.ex>=3,overN:C.N>C.nivMax,nivMax:C.nivMax,pvW:pct(C.pvAtual,C.pvMax),peW:pct(C.peAtual,C.peMax),altW:pct(+S.alt.atual||0,+S.alt.max||0)};
+  for(const a of ATR){m['at'+a]=C.at[a];m['m'+a]=sg(C.m[a]);m['au'+a]=C.auto[a];m['ta'+a]=C.ta[a]}
+  for(const k in C.per)m['per'+k]=sg(C.per[k]);for(const k in C.tr)m['tr'+k]=sg(C.tr[k]);
+  S.resp.formas.forEach((f,i)=>m['fc'+i]=custoForma(f));
+  return m;
+}
+function upd(){C=calc(S);const m=flat();
+  document.querySelectorAll('[data-c]').forEach(el=>{const k=el.dataset.c;if(k in m)el.textContent=m[k]});
+  document.querySelectorAll('[data-w]').forEach(el=>{const k=el.dataset.w;if(k in m)el.style.width=m[k]});
+  document.querySelectorAll('[data-show]').forEach(el=>el.classList.toggle('hidden',!m[el.dataset.show]))}
+
+function vFicha(){
+  const cls=S.classes.map((c,i)=>`<div class="row" style="margin-bottom:6px">
+    <label style="flex:2 1 190px">${i===0?'Especialização':'Multiclasse'}${sel('classes.'+i+'.esp',Object.keys(ESP),'data-r')}</label>
+    <label style="flex:0 1 90px">Nível${inp('classes.'+i+'.nivel','number','min="0" max="20"')}</label>
+    <label style="flex:1 1 130px">Atributo-chave${sel('classes.'+i+'.chave',ESP[c.esp].chave.map(a=>[a,ATRN[a]]),'data-r')}</label>
+    ${i>0?`<button class="del" data-act="delClass" data-i="${i}" aria-label="Remover multiclasse">×</button>`:''}</div>`).join('');
+  const m=flat();
+  return `<div class="grid">
+  <section class="p c8"><h2>Personagem</h2>
+    <div class="row"><label style="flex:2 1 200px">Nome${inp('nome','text','data-r="names"')}</label><label>Jogador${inp('jogador')}</label><label>Campanha${inp('campanha')}</label></div>
+    <div class="row" style="margin-top:8px">
+      <label>Origem${sel('origem',['Caçador de Oni','Oni'],'data-r')}</label>
+      ${C.cacador?`<label>Dom único${sel('dom',[['','Escolha um dom'],...DATA.dons],'data-r')}</label>`:`<label>Sede de sangue${sel('sede',[['','Escolha'],...ALL.filter(h=>h.c==='Sede de Sangue').map(h=>h.n)],'data-r')}</label>`}
+      <label>Patente${sel('patente',PATENTES)}</label>
+      <label style="flex:0 1 110px">Experiência${inp('xp','number')}</label></div>
+    <div style="margin-top:12px">${cls}
+      ${S.classes.length<2?'<button class="sm ghost" data-act="addClass">+ Multiclasse</button>':''}
+      <p class="note" style="margin-top:6px"><span class="tag red">Nível ${cv('N',C.N)}</span> <span class="tag">Treinamento ${cv('tb',sg(C.tb))}</span> <span class="tag">Estilo: ${esc(S.resp.principal||'sem respiração principal')}</span>
+      ${S.classes.map(c=>` ${esc(c.esp)}: TR ${ESP[c.esp].tr}; ${ESP[c.esp].per}.`).join('')}</p>
+      <p class="warn" data-show="overN">Nível acima do limite (${cv('nivMax',C.nivMax)}) para ${C.cacador?'Caçadores de Oni (10; 15 com o Treinamento Hashira concluído)':'Onis (15; 20 com Conquistar o Sol)'}.</p></div>
+  </section>
+  <section class="p c4"><h2>Retrato</h2>
+    <label class="portrait" for="fImg">${S.imagem?`<img src="${esc(S.imagem)}" alt="Retrato do personagem">`:'Toque para escolher uma imagem'}</label>
+    <input type="file" id="fImg" accept="image/*" class="hidden">${S.imagem?'<button class="sm ghost" data-act="rmImg" style="margin-top:6px">Remover imagem</button>':''}</section>
+
+  <section class="c12 vitals">
+    <div class="vit"><label>Pontos de Vida</label><div class="big">${cv('pvAtual',C.pvAtual)} <small>/ ${cv('pvMax',C.pvMax)}</small></div>
+      <div class="bar"><i data-w="pvW" style="width:${m.pvW}"></i></div>
+      <div class="mini"><label>Perdidos${inp('pv.perdidos','number')}</label><label>Curados${inp('pv.curados','number')}</label><label>Temp.${inp('pv.temp','number')}</label></div>
+      <p class="note" style="margin-top:6px">${cv('pvSrc',C.pvSrc)}</p>
+      <p class="note warn" data-show="ex3" style="margin-top:6px">Exaustão 3+ reduz a vida máxima.</p></div>
+    <div class="vit"><label>Pontos de Energia (PE)</label><div class="big">${cv('peAtual',C.peAtual)} <small>/ ${cv('peMax',C.peMax)}</small></div>
+      <div class="bar pe"><i data-w="peW" style="width:${m.peW}"></i></div>
+      <div class="mini"><label>Gastos${inp('pe.perdidos','number')}</label><label>Recup.${inp('pe.curados','number')}</label><label>Temp.${inp('pe.temp','number')}</label></div>
+      <p class="note" style="margin-top:6px">${cv('peSrc',C.peSrc)}</p></div>
+    <div class="vit"><label>${inp('alt.nome','text','style="padding:2px 6px;font-size:13px" aria-label="Nome do valor alternativo"')}</label><div class="big">${inp('alt.atual','number','style="width:80px;font-size:26px;display:inline-block"')} <small>/ ${inp('alt.max','number','style="width:70px;display:inline-block"')}</small></div>
+      <div class="bar"><i data-w="altW" style="width:${m.altW}"></i></div><p class="note">Use para regeneração de Oni, Pontos de Preparo, Sangue Real…</p></div>
+    <div class="vit"><label>Exaustão (0 a 6)</label><div class="big">${inp('exaustao','number','min="0" max="6" style="font-size:28px;width:90px"')}</div>
+      <p class="note">−1 em tudo e −1,5 m por nível; 2+: Desprevenido; 3: −vida máx.; 6: morte.</p>
+      <div class="row"><button class="sm ghost" data-act="descanso">Descanso longo</button><button class="sm ghost" data-act="alem" title="Recebe 1 de exaustão e recupera 1/3 do PE e 1/4 da vida">Além do limite</button></div></div>
+    <div class="vit"><label>Testes de morte</label>
+      <div class="dots" style="margin:6px 0">Sucessos ${[1,2,3].map(n=>`<input type="checkbox" data-act="morte" data-k="s" data-n="${n}" ${S.morte.s>=n?'checked':''} aria-label="Sucesso ${n}">`).join('')}</div>
+      <div class="dots">Falhas ${[1,2,3].map(n=>`<input type="checkbox" data-act="morte" data-k="f" data-n="${n}" ${S.morte.f>=n?'checked':''} aria-label="Falha ${n}">`).join('')}</div>
+      <div class="row" style="margin-top:8px"><label style="flex:0 1 110px">Dados gastos${inp('dvGastos','number','min="0"')}</label><div><span class="note">Dados de vida</span><br><b>${cv('dv',C.dv)}</b></div></div></div>
+  </section>
+
+  <section class="p c12"><h2>Atributos <small>valor = base + bônus − penalidade + automáticos (em vermelho)</small></h2>
+    <div class="row" style="margin-bottom:10px"><label class="chk">${inp('respAtiva','checkbox')} Usando uma forma de respiração agora (+2 nos físicos, menos com Concentração Total)</label><span class="tag">Pontos de atributo por nível: ${C.ptsAtr}</span></div>
+    <div class="attrs">${ATR.map(a=>`<div class="attr"><b>${ATRN[a]}</b><div class="mod">${cv('m'+a,sg(C.m[a]))}</div><div class="val">valor ${cv('at'+a,C.at[a])}</div>
+      <div class="auto">${cv('au'+a,C.auto[a])}</div>
+      <div class="ins"><label>Base${inp('atributos.'+a+'.base','number')}</label><label>Bônus${inp('atributos.'+a+'.bonus','number')}</label><label>Penal.${inp('atributos.'+a+'.penal','number')}</label></div></div>`).join('')}</div>
+    <p class="note">Bônus de origem: Caçador +2 em um físico e +1 em um mental; Oni até +4 nos físicos e −2 em um mental. Limite natural 20.</p></section>
+
+  <section class="p c7"><h2>Perícias <small>T treinado · M mestre (1,5× o bônus) · * exige treino</small></h2>
+    <div class="scroll"><table><thead><tr><th>Perícia</th><th>Atr.</th><th>T</th><th>M</th><th class="n">Outros</th><th class="n">Total</th></tr></thead><tbody>
+    ${PER.map(([n,a])=>perRow(n,esc(n),'perAtr.'+n,a)).join('')}
+    ${S.oficios.map((o,i)=>perRow('Ofício#'+i,`Ofício ${inp('oficios.'+i,'text','placeholder="tipo" style="width:120px;padding:3px 6px"')}`,'perAtr.Ofício#'+i,'INT')).join('')}
+    ${S.extras.map((o,i)=>perRow('Extra#'+i,inp('extras.'+i+'.nome','text','placeholder="Extra" style="width:130px;padding:3px 6px"'),'extras.'+i+'.atr','-',true)).join('')}
+    </tbody></table></div></section>
+
+  <section class="c5" style="display:flex;flex-direction:column;gap:14px">
+    <div class="p"><h2>Testes de resistência</h2><table><thead><tr><th>Teste</th><th>Atr.</th><th>T</th><th>M</th><th class="n">Outros</th><th class="n">Total</th></tr></thead><tbody>
+      ${TRS.map(([n,a])=>`<tr><td>${n}</td><td class="muted">${a}</td><td>${inp('tr.'+n+'.t','checkbox')}</td><td>${inp('tr.'+n+'.m','checkbox')}</td><td class="n">${inp('tr.'+n+'.o','number')}</td><td class="tot">${cv('tr'+n,sg(C.tr[n]))}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="p"><h2>Jogadas de ataque</h2><table><thead><tr><th>Ataque</th><th>Atr.</th><th>T</th><th class="n">Outros</th><th class="n">Total</th></tr></thead><tbody>
+      <tr><td>Corpo a corpo</td><td>${sel('atk.cc.atr',['FOR','DES'])}</td><td>${inp('atk.cc.t','checkbox')}</td><td class="n">${inp('atk.cc.o','number')}</td><td class="tot">${cv('cc',sg(C.cc))}</td></tr>
+      <tr><td>Distância</td><td>${sel('atk.dist.atr',['FOR','DES'])}</td><td>${inp('atk.dist.t','checkbox')}</td><td class="n">${inp('atk.dist.o','number')}</td><td class="tot">${cv('dist',sg(C.dist))}</td></tr>
+      <tr><td>Golpe final</td><td class="muted">maior</td><td class="muted">sempre</td><td class="n">${inp('atk.gf.o','number')}</td><td class="tot">${cv('gf',sg(C.gf))}</td></tr>
+    </tbody></table><p class="note">CD do golpe final contra Oni: 2 × ND + 2 × maior modificador dele.</p></div>
+  </section>
+
+  <section class="p c12"><h2>Estatísticas <small>o campo sob cada número soma outros bônus</small></h2>
+    <div class="stats">
+      <div class="stat"><span>Defesa</span><b>${cv('def',C.def)}</b>${inp('outros.def','number','aria-label="Outros bônus de Defesa"')}<span class="note">${cv('defSrc',C.defSrc)}</span></div>
+      <div class="stat"><span>CD de especialização</span><b>${cv('cd',C.cd)}</b><div class="row" style="gap:4px;flex-wrap:nowrap">${sel('cdAtr',[['','Atrib. da 1ª esp.'],...ATR],'data-r style="padding:3px;font-size:13px"')}${inp('outros.cd','number','style="width:60px" aria-label="Outros bônus de CD"')}</div></div>
+      <div class="stat"><span>Deslocamento</span><b>${cv('desl','')}</b>${inp('outros.desl','number','step="1.5" aria-label="Outros bônus de deslocamento"')}</div>
+      <div class="stat"><span>Atenção</span><b>${cv('aten',C.aten)}</b>${inp('outros.aten','number','aria-label="Outros bônus de Atenção"')}</div>
+      <div class="stat"><span>Iniciativa</span><b>${cv('ini',sg(C.ini))}</b>${inp('outros.ini','number','aria-label="Outros bônus de Iniciativa"')}</div>
+      <div class="stat"><span>Vida e PE extras</span><div class="row" style="gap:4px;flex-wrap:nowrap"><label>PV${inp('outros.pv','number')}</label><label>PE${inp('outros.pe','number')}</label></div></div>
+    </div>
+    ${C.main==='Lutador'?`<label class="chk" style="margin-top:10px">${inp('semRevest','checkbox')} Sem revestimento (Defesa Leve soma CON na Defesa a partir do nível 2 de Lutador)</label>`:''}
+    ${C.fc?'<p class="note">Físico Controlado: a vida usa PRE ou SAB (máx. +4) no lugar de CON.</p>':''}
+    <p class="warn" data-show="sobre" style="margin-top:10px">Sobrecarregado: −5 Defesa e −4,5 m (veja o inventário).</p></section>
+
+  <section class="p c12"><h2>Despertar <small>marque quando estiver ativo; os números mudam sozinhos</small></h2>
+    <div class="toggles">${DESP.filter(([k])=>C.cacador?!['sol','morte','luaInf','luaSup'].includes(k):!['marca','lamina','mundo','altruista','hashira'].includes(k)||k==='marca').map(([k,n,dsc])=>`<label class="tog ${S.desp[k]?'on':''} chk" style="align-items:flex-start">${inp('desp.'+k,'checkbox','data-r')}<span>${n}<small>${dsc}</small></span></label>`).join('')}</div>
+    <p class="note" style="margin-top:8px">Ao despertar em combate: metade do nível em PE e vida temporários por rodada; 1 de exaustão no fim do combate.</p></section>
+
+  <section class="p c6"><h2>RD, vulnerabilidades, resistências e imunidades</h2>
+    <table><tbody>${S.rd.map((r,i)=>`<tr><td>${sel('rd.'+i+'.tipo',DANOS,'style="width:auto"')}</td><td>${sel('rd.'+i+'.cond',['-','Vulnerável','Resistente','Imune'],'style="width:auto"')}</td><td class="n">${inp('rd.'+i+'.v','number','aria-label="RD"')}</td><td><button class="del" data-act="rmRd" data-i="${i}" aria-label="Remover">×</button></td></tr>`).join('')}</tbody></table>
+    <button class="sm ghost" data-act="addRd" style="margin-top:6px">+ Linha</button>
+    ${S.treino.pedra1?'<p class="note">Treino da Pedra: RD 5 contra dano físico e congelante.</p>':''}</section>
+  <section class="p c6"><h2>Ataques</h2>
+    <div class="scroll"><table><thead><tr><th>Arma</th><th>Bônus</th><th>Dano</th><th>Crítico</th><th>Tipo</th><th>Alcance</th><th>Propriedades</th><th></th></tr></thead><tbody>
+    ${S.armas.map((a,i)=>`<tr>${['nome','bonus','dano','crit','tipo','alc','props'].map(k=>`<td>${inp('armas.'+i+'.'+k,'text',`style="min-width:${k==='nome'||k==='props'?130:64}px"`)}</td>`).join('')}<td><button class="del" data-act="rmA" data-i="${i}" aria-label="Remover ataque">×</button></td></tr>`).join('')}
+    </tbody></table></div><button class="sm ghost" data-act="addA" style="margin-top:6px">+ Ataque</button>
+    <p class="note">Inicial: uma Nichirin de custo até 2 e um uniforme de custo até 2 (ou outra Nichirin). Nichirin melhora nos níveis 3, 5, 7 e 9.</p></section>
+
+  <section class="p c12"><h2>Habilidades e talentos <small>escolha na aba Habilidades</small></h2>${habList(true)}
+    <label style="margin-top:12px">Anotações${ta('reg.notas')}</label></section>
+  </div>`;
+}
+function perRow(key,label,atrPath,def,extra){const p=S.per[key]||{};const at=getP(S,atrPath)||def;
+  return `<tr><td>${label}</td><td>${sel(atrPath,extra?['-',...ATR]:ATR,'data-atr="'+esc(def)+'"').replace(`value="${esc(at)}"`,`value="${esc(at)}" selected`)}</td><td>${inp('per.'+key+'.t','checkbox')}</td><td>${inp('per.'+key+'.m','checkbox')}</td><td class="n">${inp('per.'+key+'.o','number')}</td><td class="tot">${cv('per'+key,sg(C.per[key]))}</td></tr>`}
+
+function autoHabs(){
+  const out=[];
+  S.classes.forEach(c=>(DATA.base[c.esp]||[]).filter(b=>b.l<=(+c.nivel||0)).forEach(b=>out.push({n:b.n,c:'Base de '+c.esp,l:b.l,d:b.d,nota:b.nota})));
+  if(C.cacador){
+    out.push({n:'Vontade Indomável',c:'Origem',d:'Uma vez a cada Descanso Longo, caso você fosse morrer, levante-se com 1 de vida e 3 de Exaustão.'});
+    if(S.dom){const h=findHab(S.dom);if(h)out.push({n:h.n,c:'Dom único',d:h.d})}
+  }else{
+    const im=findHab('Imortalidade e Vulnerabilidade');if(im)out.push({n:im.n,c:'Origem: Oni',d:im.d});
+    if(S.sede){const h=findHab(S.sede);if(h)out.push({n:h.n,c:'Sede de sangue',d:h.d})}
+  }
+  return out;
+}
+function kindOf(c){c=c||'';
+  if(/^Base de|^Habilidade de|^Opção de/.test(c))return 'esp';
+  if(/^Talento/.test(c))return 'tal';if(/^Dom/.test(c))return 'dom';
+  if(/Demon|Sede|Oni/.test(c))return 'oni';if(/^Origem/.test(c))return 'ori';if(/Despertar/.test(c))return 'desp';return 'gen'}
+const KIND_LBL={esp:'Especialização',tal:'Talento',dom:'Dom único',oni:'Oni',ori:'Origem',desp:'Despertar',gen:'Outro'};
+function preview(d,n){d=String(d||'').replace(/\s+/g,' ').trim();if(n){const k=n.replace(/\s*\(.*\)$/,'').trim();if(d.toLowerCase().startsWith(k.toLowerCase()))d=d.slice(k.length).replace(/^[\s.:—–-]+/,'')}const m=d.match(/^.{20,160}?[.!?](\s|$)/);return m?m[0].trim():d.slice(0,140)+(d.length>140?'…':'')}
+function peOf(d){const m=String(d||'').match(/(\d+)\s?(?:PE|pontos? de energia)/i);return m?m[1]:''}
+function seal(h){return h.l?`<span class="seal" aria-label="Nível ${h.l}"><span><small>nv</small>${h.l}</span></span>`:`<span class="seal" aria-hidden="true">${esc((h.n||'?').trim()[0]||'?')}</span>`}
+function habCard(h,o={}){
+  const k=kindOf(h.c),pe=o.custo||peOf(h.d);
+  const chips=[`<span class="chip">${esc(h.c)}</span>`];
+  if(h.g&&!/^Habilidade|^Talento/.test(h.c))chips.push(`<span class="chip plain">${esc(h.g)}</span>`);
+  if(pe)chips.push(`<span class="chip pe">${esc(/PE/i.test(pe)?pe:pe+' PE')}</span>`);
+  if(o.usos)chips.push(`<span class="chip plain">usos ${esc(o.usos)}</span>`);
+  if(o.fonte)chips.push(`<span class="chip plain">${h.f==='CD'?'C&D':'F&M'}</span>`);
+  return `<details class="hab k-${k} ${o.ribbon?'has-ribbon':''} ${o.have?'have':''}"><summary>${o.ribbon?`<span class="ribbon">${esc(o.ribbon)}</span>`:''}${seal(h)}
+    <span class="ht"><b>${esc(h.n)}</b><span class="hsub">${esc(preview(h.d,h.n))}</span></span>
+    <span class="hend">${o.end?`<span data-stop>${o.end}</span>`:''}<span class="chev" aria-hidden="true"></span></span>
+    <span class="chips">${chips.join('')}</span></summary>
+    <div class="body">${o.ctl||''}${h.p?`<p class="note"><b>Pré-requisito:</b> ${esc(h.p)}</p>`:''}${h.nota?`<p class="warn">${esc(h.nota)}</p>`:''}${o.custom||esc(h.d)}</div></details>`}
+function habList(withAuto){
+  const auto=withAuto?autoHabs():[];
+  const R=S.habs.map((h,i)=>{const usos=(h.um!==''&&h.um!=null&&+h.um)?`${h.ua??h.um}/${h.um}`:'';
+    const src=h.l?null:ALL.find(x=>x.id===h.id);if(src&&src.l)h={...h,l:src.l};
+    return habCard(h,{have:true,custo:h.custo,usos,
+      end:`<button class="del" data-act="rmHab" data-i="${i}" aria-label="Remover ${esc(h.n)}">×</button>`,
+      ctl:`<div class="hctl" data-stop><label class="w">Origem${sel('habs.'+i+'.o',['-','Base','Tal.','Orig.','Extra'])}</label><label>Nível${inp('habs.'+i+'.nv','number')}</label><label>Usos atuais${inp('habs.'+i+'.ua','number')}</label><label>Usos máx.${inp('habs.'+i+'.um','number')}</label><label class="w">Custo${inp('habs.'+i+'.custo','text','placeholder="PE"')}</label></div>`,
+      custom:h.custom?`<label>Nome${inp('habs.'+i+'.n')}</label><label>Descrição${ta('habs.'+i+'.d')}</label>`:null})}).join('');
+  // agrupa as automáticas: especialização primeiro, por classe
+  const groups=[];
+  S.classes.forEach(c=>{const L=auto.filter(h=>h.c==='Base de '+c.esp);if(L.length)groups.push({k:'esp',t:'Pela especialização: '+c.esp,sub:'nível '+(+c.nivel||0),L,rib:'Pela especialização'})});
+  const rest=auto.filter(h=>!/^Base de/.test(h.c));
+  if(rest.length)groups.push({k:rest.some(h=>/Oni/.test(h.c))?'oni':'ori',t:C.cacador?'Pela origem: Caçador de Oni':'Pela origem: Oni',sub:'',L:rest,rib:''});
+  const G=groups.map(g=>`<section class="hgroup k-${g.k}"><div class="hhead"><h3>${esc(g.t)}</h3><span class="chip">${g.L.length} ${g.L.length>1?'habilidades':'habilidade'}${g.sub?' · '+esc(g.sub):''}</span></div>
+    <div class="hlist">${g.L.map(h=>habCard(h,{auto:true,ribbon:g.rib||(kindOf(h.c)==='dom'?'Dom único':'Pela origem')})).join('')}</div></section>`).join('');
+  return `<div class="hlist">${G}${withAuto&&G?'<h3 style="font-size:15px;margin-top:6px">Escolhidas por você</h3>':''}${R||'<p class="note">Nenhuma habilidade escolhida ainda. Abra a aba Habilidades e toque em Adicionar.</p>'}</div>`;
+}
+
+/* ---------- Habilidades ---------- */
+let F={q:'',cat:'',lvl:'meu',only:false},lim=60;
+function vHabs(){
+  const cats=[...new Set(ALL.map(h=>h.c))];
+  const n=S.habs.filter(h=>/^Habilidade de |^Talento$/.test(h.c)).length;
+  const car=S.habs.filter(h=>/^Característica Demoníaca/.test(h.c)).length;
+  return `<div class="grid">
+  <section class="p c12"><h2>Escolhas de nível</h2>
+    <div class="counts">
+      <div class="count ${n>C.habEsp?'over':''}">Habilidades de especialização + talentos: <b>${n}</b> / ${C.habEsp}</div>
+      ${C.cacador?'':`<div class="count ${car>C.carac?'over':''}">Características demoníacas: <b>${car}</b> / ${C.carac}</div>`}
+      <div class="count">Pontos de atributo: <b>${C.ptsAtr}</b></div>
+    </div>
+    <p class="note">Conta do livro: uma habilidade de especialização ou um talento por nível depois do 1º${S.dom==='Sem Dom'?' (+1 talento do Sem Dom)':''}. Caçadores não recebem aptidões amaldiçoadas. Habilidades gratuitas do suplemento (Ataque Extra no 6, por exemplo) já aparecem como automáticas.</p></section>
+  <section class="p c12"><h2>Na ficha</h2>${habList(false)}<button class="sm ghost" data-act="custom" style="margin-top:10px">+ Habilidade personalizada</button></section>
+  <section class="p c12"><h2>Livro <small>${ALL.length} entradas: suplemento + o que ele permite do F&M</small></h2>
+    <div class="filters">
+      <label>Buscar<input id="fq" value="${esc(F.q)}" placeholder="nome ou texto, ex.: ataque extra"></label>
+      <label>Categoria<select id="fcat"><option value="">Tudo que combina com a ficha</option><option value="*" ${F.cat==='*'?'selected':''}>Tudo</option>${cats.map(c=>`<option ${F.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+      <label>Nível<select id="flvl"><option value="meu" ${F.lvl==='meu'?'selected':''}>Até o meu nível</option><option value="todos" ${F.lvl==='todos'?'selected':''}>Qualquer nível</option></select></label>
+      <label class="chk" style="padding-bottom:8px"><input type="checkbox" id="fonly" ${F.only?'checked':''}> esconder as que já tenho</label>
+    </div>
+    <div id="cat" class="hlist"></div><p id="catMore" class="note"></p></section></div>`;
+}
+function catFilter(){
+  const q=F.q.trim().toLowerCase(),mine=new Set(S.habs.map(h=>h.id)),esps=S.classes.map(c=>c.esp);
+  const lv=e=>+(S.classes.find(c=>c.esp===e)||{}).nivel||0;
+  return ALL.filter(h=>{
+    if(F.only&&mine.has(h.id))return false;
+    if(F.cat&&F.cat!=='*'&&h.c!==F.cat)return false;
+    if(!F.cat){
+      const m=h.c.match(/^(?:Habilidade|Opção) de (.+)$/);
+      if(m){if(m[1].startsWith('Restringido')){if(S.dom!=='Sem Dom'||C.N<5)return false}else if(!esps.includes(m[1]))return false}
+      if(/Demoníaca|Sede de Sangue/.test(h.c)&&C.cacador)return false;
+      if(h.c==='Dom Único'||h.c==='Despertar')return false;
+    }
+    if(F.lvl==='meu'&&h.l){const m=h.c.match(/^Habilidade de (.+?)( \(|$)/);const L=m&&!m[1].startsWith('Restringido')?lv(m[1]):C.N;if(h.l>L)return false}
+    if(q&&!(h.n.toLowerCase().includes(q)||h.d.toLowerCase().includes(q)))return false;
+    return true});
+}
+function renderCatalog(){
+  const list=catFilter(),mine=new Set(S.habs.map(h=>h.id));
+  $('#cat').innerHTML=list.slice(0,lim).map(h=>habCard(h,{have:mine.has(h.id),fonte:true,
+    end:`<button class="sm ${mine.has(h.id)?'ghost':'pri'}" data-act="addHab" data-id="${esc(h.id)}">${mine.has(h.id)?'Adicionar de novo':'Adicionar'}</button>`})).join('')||'<p class="note">Nada encontrado com esses filtros.</p>';
+  $('#catMore').innerHTML=list.length>lim?`Mostrando ${lim} de ${list.length}. <button class="sm ghost" data-act="more">Mostrar mais</button>`:`${list.length} resultado(s).`;
+}
+
+/* ---------- Respirações ---------- */
+let openStyle='';
+function vResp(){
+  const styles=DATA.resp.map(s=>s.n);
+  const pr=S.resp.principal;
+  return `<div class="grid">
+  <section class="p c12"><h2>Técnicas de respiração</h2>
+    <div class="row"><label style="flex:1 1 240px">Respiração principal${sel('resp.principal',[['','Nenhuma'],...styles,...(pr&&!styles.includes(pr)?[pr]:[])],'data-r')}</label>
+      <label style="flex:1 1 240px">Ou digite uma respiração própria<input id="ownResp" placeholder="ex.: Respiração da Chama" value=""></label><button class="sm ghost" data-act="ownResp">Usar como principal</button></div>
+    <div class="counts"><div class="count ${C.secs.length>C.secMax?'over':''}">Respirações secundárias: <b>${C.secs.length}</b> / ${C.secMax} <span class="note">(metade do mod. de INT)</span></div>
+      <div class="count">Redução de custo: <b>${C.custoRed}</b> PE <span class="note">(Concentração 2ª etapa, Marca)</span></div></div>
+    <p class="note">Usar uma forma dá +2 nos atributos físicos até o fim dela (marque “usando uma forma” na ficha). Secundárias custam +1 PE. CDs das formas usam a sua CD de especialização (${C.cd}).</p></section>
+  <section class="p c12"><h2>Formas que você conhece</h2>
+    <div class="scroll"><table><thead><tr><th>Respiração</th><th>Forma</th><th class="n">Nível</th><th class="n">Custo base</th><th class="n">Custo real</th><th></th></tr></thead><tbody>
+    ${S.resp.formas.map((f,i)=>`<tr><td>${inp('resp.formas.'+i+'.resp','text','style="min-width:150px"')}</td><td>${inp('resp.formas.'+i+'.n','text','style="min-width:180px"')}</td>
+      <td class="n">${inp('resp.formas.'+i+'.nivel','number','min="1" max="4"')}</td><td class="n">${inp('resp.formas.'+i+'.custo','number')}</td><td class="tot">${cv('fc'+i,custoForma(f))}</td>
+      <td><button class="del" data-act="rmForma" data-i="${i}" aria-label="Remover forma">×</button></td></tr>
+      ${f.d?`<tr><td colspan="6" style="border-top:0"><details><summary class="note" style="cursor:pointer">Ver efeito${f.acao?` · Ação ${esc(f.acao)}`:''}${f.alvo?` · ${esc(f.alvo)}`:''}${f.mov&&f.mov!=='–'?` · Mov. ${esc(f.mov)}`:''}</summary><div style="white-space:pre-line;font-size:15px;padding:6px 0">${esc(f.d)}</div></details></td></tr>`:''}`).join('')}
+    </tbody></table></div>
+    ${S.resp.formas.length?'':'<p class="note">Nenhuma forma ainda. Escolha abaixo ou crie uma.</p>'}
+    <button class="sm ghost" data-act="addForma" style="margin-top:8px">+ Forma própria</button></section>
+  <section class="p c12"><h2>Estilos do livro</h2><div class="list">
+    ${DATA.resp.map((st,si)=>`<details class="card" ${openStyle===st.n?'open':''} data-style="${esc(st.n)}"><summary><b>${esc(st.n)}</b><span class="tag">${st.formas.filter(f=>!f.extra).length} formas</span>${st.n===pr?'<span class="tag red">principal</span>':''}</summary>
+      <div class="body" style="white-space:normal"><p class="note">${esc(st.intro)}</p><p><b>Armas:</b> ${esc(st.armas)}</p>
+      <div class="list">${st.formas.map((f,fi)=>`<details class="card"><summary><b>${esc(f.n)}</b>${f.extra?'<span class="tag">arma lendária</span>':`<span class="tag">${esc(f.acao)}</span><span class="tag">${esc(f.custo||'—')}</span>`}
+        ${f.extra?'':`<button class="sm pri" data-act="addFormaLivro" data-s="${si}" data-f="${fi}">Aprender</button>`}</summary><div class="body">${f.mov?`Movimentação: ${esc(f.mov)} · Alvo: ${esc(f.alvo)}\n\n`:''}${esc(f.d)}</div></details>`).join('')}</div></div></details>`).join('')}
+  </div></section>
+  <section class="p c12"><h2>Kekkijutsu <small>Onis (ou Paladar Aguçado ao devorar um Oni de ND 21+)</small></h2>
+    <div class="list">${S.kekki.map((k,i)=>`<div class="card have" style="padding:10px 12px"><div class="row"><label style="flex:2 1 200px">Nome${inp('kekki.'+i+'.n')}</label><label style="flex:0 1 100px">Custo (PE)${inp('kekki.'+i+'.custo')}</label><label style="flex:0 1 100px">Ação${inp('kekki.'+i+'.acao')}</label><button class="del" data-act="rmK" data-i="${i}" aria-label="Remover">×</button></div><label style="margin-top:6px">Efeito${ta('kekki.'+i+'.d')}</label></div>`).join('')||'<p class="note">Nenhuma arte de Kekkijutsu.</p>'}</div>
+    <button class="sm ghost" data-act="addK" style="margin-top:8px">+ Arte de Kekkijutsu</button>
+    <p class="note">O suplemento 0.1c ainda não traz as regras de criação de Kekkijutsu, então aqui é texto livre.</p></section></div>`;
+}
+
+/* ---------- Treinamentos ---------- */
+function vTrein(){
+  const ref=n=>(DATA.trein.find(x=>x[0]===n)||[])[1]||'';
+  return `<div class="grid">
+  <section class="p c7"><h2>Lista de treinamentos <small>marque cada etapa concluída</small></h2><div class="list">
+    ${TREINOS.map(tr=>`<div class="card" style="padding:10px 12px"><h3 style="font-size:16px;margin-bottom:6px">${esc(tr.n)}</h3>
+      ${tr.e.map(([k,n,dsc])=>`<label class="chk" style="margin:4px 0;align-items:flex-start">${inp('treino.'+k,'checkbox','data-r')}<span><b style="font-weight:700">${esc(n)}</b> <span class="note">${esc(dsc)}</span></span></label>`).join('')}
+      ${ref(tr.ref)?`<details><summary class="note" style="cursor:pointer">Regra completa</summary><div style="white-space:pre-line;font-size:14px">${esc(ref(tr.ref))}</div></details>`:''}</div>`).join('')}
+  </div></section>
+  <section class="c5" style="display:flex;flex-direction:column;gap:14px">
+    <div class="p"><h2>Atributos para treinamento</h2>
+      <table><thead><tr><th>Atributo</th><th class="n">Bônus</th><th class="n">Treino</th><th class="n">Total</th></tr></thead><tbody>
+      ${ATR.map(a=>`<tr><td>${ATRN[a]}</td><td class="n">${inp('treinoAtr.'+a+'.b','number')}</td><td class="n">${inp('treinoAtr.'+a+'.t','number')}</td><td class="tot">${cv('ta'+a,C.ta[a])}</td></tr>`).join('')}
+      </tbody></table>
+      <p class="note">Total = valor do atributo + bônus (Fortificar-se) + treino (Realizar Treino)${C.tf?` + ${C.tf} nos físicos (${C.tf===4?'Concentração 3ª etapa':'Ação Repetitiva / Calor da Alma'})`:''}. Compare com o número pedido pelo treinamento.</p></div>
+    <div class="p"><h2>Opções extras</h2><div class="row"><label>Vida por nível${inp('vidaNvl','number')}</label><label>Vida fixa${inp('vidaFixo','number')}</label></div>
+      <p class="note">Para efeitos que o site não automatiza (ex.: Tamanho Anormal). Vento, Sangue Doce e Anatomia Horrenda já são somados.</p></div>
+    <div class="p"><h2>Interlúdio</h2><p class="note">3 ações por dia: Realizar Treino (+1 cumulativo), Descansar (−1 exaustão), Fortificar-se (+1 a +4, uma vez por dia), Recuperar-se (12 ações curam um Ferimento Simples), Criar Item (3 ações).</p></div>
+  </section></div>`;
+}
+
+/* ---------- Registro ---------- */
+function vReg(){
+  const f=(k,l,ph='')=>`<label style="margin-top:6px">${l}${ta('reg.'+k,ph)}</label>`;
+  return `<div class="grid">
+  <section class="p c4"><h2>Registro</h2>
+    <label>Idade${inp('reg.idade')}</label><label style="margin-top:6px">Gênero${inp('reg.genero')}</label><label style="margin-top:6px">Altura e peso${inp('reg.altura')}</label>
+    <label style="margin-top:6px">Tendência${inp('reg.tendencia')}</label><label style="margin-top:6px">Cor da Nichirin${inp('reg.cor','text','placeholder="segue a respiração principal"')}</label>${f('aparencia','Aparência')}</section>
+  <section class="p c8"><h2>Aspectos pessoais</h2>
+    ${f('tracos','Traços de personalidade')}${f('ideais','Ideais')}${f('ligacoes','Ligações')}${f('complicacoes','Complicações')}${f('nucleo','Núcleo espiritual')}</section>
+  <section class="p c12"><h2>Inventário <small>espaços ${cv('espOc','')} / ${cv('carga',C.carga)}</small></h2>
+    <div class="scroll"><table><thead><tr><th>Item</th><th class="n">Quant.</th><th class="n">Espaços</th><th>Preço</th><th></th></tr></thead><tbody>
+    ${S.inv.map((it,i)=>`<tr><td>${inp('inv.'+i+'.nome','text','style="min-width:180px"')}</td><td class="n">${inp('inv.'+i+'.qtd','number')}</td><td class="n">${inp('inv.'+i+'.peso','number','step="0.5"')}</td><td>${inp('inv.'+i+'.preco','text','style="min-width:80px"')}</td><td><button class="del" data-act="rmI" data-i="${i}" aria-label="Remover item">×</button></td></tr>`).join('')}
+    </tbody></table></div><button class="sm ghost" data-act="addI" style="margin-top:6px">+ Item</button>
+    <p class="warn" data-show="sobre">Sobrecarregado: −5 Defesa e −4,5 m.</p>
+    <p class="note">Limite = 8 + 2 × mod. de Força. Itens especiais por interlúdio: metade do bônus de treinamento.</p></section>
+  <section class="p c12"><h2>História</h2>${ta('reg.historia')}</section></div>`;
+}
+
+/* ================= EVENTOS ================= */
+const main=$('#main');
+main.addEventListener('input',e=>{
+  const t=e.target;if(t.id==='fq'){F.q=t.value;lim=60;renderCatalog();return}
+  const p=t.dataset.p;if(!p)return;
+  const v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;
+  setP(S,p,v);
+  if(/^(per|tr)\..+\.m$/.test(p)&&v)setP(S,p.replace(/\.m$/,'.t'),true);
+  if(/^classes\.\d+\.esp$/.test(p)){S.classes.forEach(c=>{if(!ESP[c.esp].chave.includes(c.chave))c.chave=ESP[c.esp].chave[0]})}
+  queueSave();
+  if(t.dataset.r!==undefined&&t.dataset.r!=='names'){const sc=scrollY;render();scrollTo(0,sc)}else upd();
+  if(t.dataset.r==='names')refreshChars();
+});
+main.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='fcat'){F.cat=t.value;lim=60;renderCatalog()}else if(t.id==='flvl'){F.lvl=t.value;renderCatalog()}else if(t.id==='fonly'){F.only=t.checked;renderCatalog()}
+  else if(t.id==='fImg'&&t.files[0])loadImg(t.files[0])});
+main.addEventListener('toggle',e=>{const s=e.target.dataset&&e.target.dataset.style;if(s&&e.target.open)openStyle=s},true);
+main.addEventListener('click',e=>{
+  if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]')){if(e.target.closest('summary'))e.preventDefault();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,i=+b.dataset.i;if(b.tagName==='BUTTON')e.preventDefault();
+  const A={
+    addClass(){S.classes.push({esp:'Suporte',nivel:1,chave:'SAB'})},delClass(){S.classes.splice(i,1)},rmImg(){S.imagem=''},
+    descanso(){S.pv.perdidos=0;S.pv.curados=0;S.pv.temp=0;S.pe.perdidos=0;S.pe.curados=0;S.pe.temp=0;S.dvGastos=0;S.morte={s:0,f:0};if(S.exaustao>0)S.exaustao--;S.habs.forEach(h=>{if(h.um!==''&&h.um!=null)h.ua=h.um})},
+    alem(){S.exaustao=Math.min(6,(+S.exaustao||0)+1);const c=calc(S);S.pe.curados=(+S.pe.curados||0)+Math.floor(c.peMax/3);S.pv.curados=(+S.pv.curados||0)+Math.floor(c.pvMax/4)},
+    morte(){const k=b.dataset.k,n=+b.dataset.n;S.morte[k]=S.morte[k]>=n?n-1:n},
+    addHab(){const h=ALL.find(x=>x.id===b.dataset.id);if(!h)return;const pe=(h.d.match(/(\d+)\s?(?:PE|pontos? de energia)/i)||[])[1];
+      S.habs.push({id:h.id,n:h.n,c:h.c,l:h.l||'',p:h.p,d:h.d,nota:h.nota||'',o:/Talento/.test(h.c)?'Tal.':/Dom|Demon|Sede/.test(h.c)?'Orig.':/^Habilidade/.test(h.c)?'Base':'Extra',nv:C.N,ua:'',um:'',custo:pe?pe+' PE':''});status('adicionada: '+h.n)},
+    rmHab(){S.habs.splice(i,1)},custom(){S.habs.push({id:'custom-'+uid(),custom:true,n:'Nova habilidade',c:'Personalizada',p:'',d:'',o:'Extra',nv:C.N,ua:'',um:'',custo:''})},
+    more(){lim+=60},
+    addFormaLivro(){const st=DATA.resp[+b.dataset.s],f=st.formas[+b.dataset.f];if(!S.resp.principal)S.resp.principal=st.n;S.resp.formas.push({resp:st.n,n:f.n,nivel:1,custo:f.pe??'',d:f.d,acao:f.acao,alvo:f.alvo,mov:f.mov});status('forma aprendida: '+f.n)},
+    addForma(){S.resp.formas.push({resp:S.resp.principal||'',n:'',nivel:1,custo:'',d:''})},rmForma(){S.resp.formas.splice(i,1)},
+    ownResp(){const v=$('#ownResp').value.trim();if(v)S.resp.principal=v},
+    addK(){S.kekki.push({n:'',custo:'',acao:'',d:''})},rmK(){S.kekki.splice(i,1)},
+    addRd(){S.rd.push({tipo:'Geral',cond:'-',v:0})},rmRd(){S.rd.splice(i,1)},
+    addA(){S.armas.push({nome:'',bonus:'',dano:'',crit:'',tipo:'',alc:'',props:''})},rmA(){S.armas.splice(i,1)},
+    addI(){S.inv.push({nome:'',qtd:1,peso:1,preco:''})},rmI(){S.inv.splice(i,1)}};
+  if(!A[a])return;A[a]();queueSave();
+  if(a==='more'){renderCatalog();return}
+  const sc=scrollY;render();scrollTo(0,sc);
+});
+function loadImg(file){const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const r=Math.min(1,360/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);S.imagem=cv.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);queueSave();render()};
+  img.onerror=()=>status('imagem inválida');img.src=url}
+addEventListener('hashchange',render);
+$('#charSel').addEventListener('change',e=>{const f=loadLocal().fichas?.[e.target.value];if(f){saveNow();S=migrate(f);const all=loadLocal();all.atual=S.id;saveLocal(all);render();refreshChars()}});
+$('#bNew').addEventListener('click',()=>{saveNow();S=blank();queueSave();render();refreshChars()});
+$('#bDup').addEventListener('click',()=>{saveNow();const c=JSON.parse(JSON.stringify(S));c.id=uid();c.nome=(S.nome||'Ficha')+' (cópia)';S=c;queueSave();render()});
+const dlg=$('#dlgIO');
+$('#bIO').addEventListener('click',()=>{$('#ioMsg').textContent='';$('#tImp').value='';dlg.showModal()});
+$('#bClose').addEventListener('click',()=>dlg.close());
+$('#bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('#ioMsg').textContent='Ficha copiada.'}catch(e){$('#tImp').value=JSON.stringify(S);$('#tImp').select();$('#ioMsg').textContent='Não deu para copiar direto: o texto está na caixa, selecionado.'}});
+function importText(t){try{const f=JSON.parse(t);if(!f||!f.atributos||!f.classes)throw 0;f.id=uid();f.updated=Date.now();S=migrate(f);saveNow();render();dlg.close()}catch(e){$('#ioMsg').textContent='Esse texto não parece uma ficha deste site.'}}
+$('#bImp').addEventListener('click',()=>importText($('#tImp').value));
+$('#fImp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importText(r.result);r.readAsText(f)});
+let delArm=false;
+$('#bDel').addEventListener('click',()=>{
+  if(!delArm){delArm=true;$('#bDel').textContent='Toque de novo para apagar “'+(S.nome||'ficha')+'”';setTimeout(()=>{delArm=false;$('#bDel').textContent='Apagar esta ficha'},4000);return}
+  delArm=false;$('#bDel').textContent='Apagar esta ficha';
+  const all=loadLocal();delete (all.fichas||{})[S.id];
+  if(RB)RB.del(S).catch(()=>{});
+  const rest=Object.values(all.fichas||{});S=rest[0]?migrate(rest[0]):blank();all.atual=S.id;saveLocal(all);dlg.close();render();refreshChars();status('ficha apagada')});
+document.addEventListener('click',e=>{const id=e.target.id;
+  if(id==='bIn'||id==='bIn2')loginGoogle();
+  else if(id==='bOut')logout();
+  else if(id==='bSem'){localStorage.setItem('cd-semconta','1');$('#dlgLogin').close()}});
+let downloads=null;
+$('#bDown').addEventListener('click',async()=>{try{await downloads.save({filename:(S.nome||'ficha').replace(/[^\wÀ-ÿ -]/g,'')+'.json',data:JSON.stringify(S,null,1)});$('#ioMsg').textContent='Arquivo salvo.'}catch(e){$('#ioMsg').textContent='O download foi recusado ou não está disponível aqui.'}});
+
+/* ================= INÍCIO ================= */
+async function start(){
+  const all=loadLocal(),fs=Object.values(all.fichas||{});
+  S=all.fichas&&all.fichas[all.atual]?migrate(all.fichas[all.atual]):fs[0]?migrate(fs[0]):blank();
+  if(window.CD_DATA)DATA=window.CD_DATA;
+  else{try{const r=await fetch('data.json');if(!r.ok)throw 0;DATA=await r.json()}catch(e){$('#main').innerHTML='<p class="warn">Não consegui carregar o livro (arquivos data.js e data.json). Confira se eles estão na mesma pasta que o index.html.</p>';status('erro ao carregar');return}}
+  ALL=DATA.hab;render();refreshChars();status(fs.length?'salvo neste navegador':'ficha nova');
+  if(supaOn())initSupabase();
+  else if(window.claude&&claude.use){initDb();claude.use('downloads').then(d=>{if(d){downloads=d;$('#bDown').classList.remove('hidden')}}).catch(()=>{})}
+}
+start();
+}
+</script>
+</body>
+</html>
